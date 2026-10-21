@@ -1,0 +1,22 @@
+import {createClient} from "npm:@supabase/supabase-js@2.117.1";
+const cors={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'authorization,apikey,content-type,x-client-info'};
+Deno.serve(async req=>{
+ if(req.method==='OPTIONS')return new Response('ok',{headers:cors});
+ const token=req.headers.get('Authorization')||'';
+ const client=createClient(Deno.env.get('SUPABASE_URL')!,Deno.env.get('SUPABASE_ANON_KEY')!,{global:{headers:{Authorization:token}}});
+ const {data:user,error:authError}=await client.auth.getUser();
+ if(authError||!user.user)return Response.json({error:'Sign in required'},{status:401,headers:cors});
+ const {data:access}=await client.rpc('my_access');
+ if(!access||access.profile.is_blocked||!['admin','manager'].includes(access.profile.role))return Response.json({error:'Manager access required'},{status:403,headers:cors});
+ const body=await req.json();if(!['staff','manager','scanner_operator'].includes(body.role))return Response.json({error:'Invalid role'},{status:400,headers:cors});
+ const url=new URL(body.redirectTo);if(!['https:','http:'].includes(url.protocol))return Response.json({error:'Invalid redirect'},{status:400,headers:cors});
+ const admin=createClient(Deno.env.get('SUPABASE_URL')!,Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
+ const {data,error}=await admin.auth.admin.inviteUserByEmail(body.email,{redirectTo:body.redirectTo});
+ if(error)return Response.json({error:error.message},{status:400,headers:cors});
+ const permissions=(body.permissions||[]).filter((x:string)=>['bookings','scanner','reports','pricing','customers','maintenance','venue','staff_management'].includes(x));
+ const updated=await admin.from('profiles').update({role:body.role}).eq('id',data.user.id);
+ if(updated.error)return Response.json({error:'Unable to set staff access'},{status:500,headers:cors});
+ if(permissions.length)await admin.from('staff_permissions').insert(permissions.map((permission:string)=>({user_id:data.user.id,permission})));
+ await admin.from('staff_invites').insert({email:body.email,role:body.role,permissions,created_by:user.user.id});
+ return Response.json({invited:true},{headers:cors});
+});

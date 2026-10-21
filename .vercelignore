@@ -1,0 +1,15 @@
+node_modules
+output
+.git
+docs/verification
+test-results
+tests
+.env*
+supabase
+design/checking-content.html
+.agents
+.codex
+.codex-remote-attachments
+docs/kerala-source
+docs/kerala-source.zip
+playwright-report

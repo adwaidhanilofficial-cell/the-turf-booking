@@ -1,0 +1,34 @@
+# Dependencies and generated output
+node_modules/
+dist/
+output/
+test-results/
+playwright-report/
+coverage/
+
+# Environment values and credentials (commit templates only)
+.env
+.env.*
+!.env.example
+!.env.test.example
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+
+# Machine-specific service links, agent tools and attachments
+.vercel/
+supabase/.temp/
+.agents/
+.codex/
+.codex-remote-attachments/
+skills-lock.json
+
+# Historical screenshots/logs may contain personal data or access links.
+# Retained locally; not needed to build or run the application.
+docs/verification/
+
+.DS_Store
+Thumbs.db
+*.log

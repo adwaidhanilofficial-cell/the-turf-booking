@@ -1,0 +1,4 @@
+/* The utility system used by the supplied Stitch HTML; compiled locally. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
