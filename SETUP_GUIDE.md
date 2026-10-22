@@ -10,7 +10,7 @@ cd the-turf-booking
 npm ci
 ```
 
-After transfer use the recipient's repository URL. Private cloning requires an authorized GitHub account, using Git Credential Manager, SSH or GitHub CLI. GitHub CLI was absent on the handover machine. On Windows, install it with `winget install --id GitHub.cli --exact`, restart the terminal, then run `gh auth login` and `gh auth setup-git`. Follow the official browser/device flow; never paste credentials into documentation or chat. See [GitHub CLI](https://cli.github.com/).
+Use the same owner's existing private repository URL above on the new laptop. Private cloning requires that GitHub account, using Git Credential Manager, SSH or GitHub CLI. GitHub CLI was absent on the old laptop. On Windows, it can be installed with `winget install --id GitHub.cli --exact`; restart the terminal, then run `gh auth login` and `gh auth setup-git` if using it. Follow the official browser/device flow; never paste credentials into documentation or chat. See [NEW_LAPTOP_SETUP.md](NEW_LAPTOP_SETUP.md) for the complete Lenovo LOQ sequence.
 
 ## Environment
 

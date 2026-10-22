@@ -52,6 +52,6 @@ Images accept JPEG/PNG/WebP. User paths and policies restrict uploads/access. Pr
 
 Use an explicitly targeted command after approval, for example `supabase functions deploy invite-staff --project-ref <approved-project-ref>`. Do not disable JWT verification to bypass an authentication problem. No database or function changes were deployed during this handover preparation.
 
-## Transfer
+## Same-owner laptop continuity
 
-Confirm the recipient's organization and source-owner/target-member access. In Supabase project General settings, review Transfer Project and its prerequisites before approving: GitHub integration, project-scoped roles and log drains can block transfer. Check target billing/plan and service availability, then verify the same backend, users, functions, buckets and objects under the recipient. See [official transfer instructions](https://supabase.com/docs/guides/platform/project-transfer). Transfer organization access without sharing personal accounts or passwords.
+Keep using project `srdvbbnmkcymfejbnlzp` in the owner's existing Supabase account and organization. A new laptop needs the same project URL and browser publishable key in its ignored `.env.local`; it does not need a new database or a database export. The project last reported INACTIVE, so inspect its health and live migration history read-only before attempting any change. Do not replay these migrations against production, reset data, or copy Auth/Storage/customer records to GitHub. Function secrets and database credentials stay in Supabase or a private credential manager.

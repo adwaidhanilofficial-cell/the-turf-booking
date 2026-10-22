@@ -1,6 +1,6 @@
 # Source inventory
 
-Candidate runtime/source artifacts, excluding machine-only and sensitive/generated files. The final Git tree is the authoritative upload manifest. The handover guides and generated indexes are additional documentation.
+Initial candidate runtime/source artifacts as of 2026-10-21, excluding machine-only and sensitive/generated files. This historical list predates the new-laptop documentation. The current Git tree is the authoritative upload manifest; use `git ls-files` to inspect it.
 
 - `.env.example` (589 bytes)
 - `.env.test.example` (176 bytes)
