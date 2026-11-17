@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TURF — Home</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#0E6B4E",
+            "primary-container": "#008652",
+            mint: "#EFFAF5",
+            "on-surface": "#111e18",
+            "on-surface-variant": "#3e4941",
+            surface: "#ffffff",
+          },
+          fontFamily: {
+            sans: ["Plus Jakarta Sans", "sans-serif"],
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 20px;
+      line-height: 1;
+      display: inline-block;
+      text-transform: none;
+      letter-spacing: normal;
+      word-wrap: normal;
+      white-space: nowrap;
+      direction: ltr;
+      -webkit-font-smoothing: antialiased;
+      vertical-align: middle;
+    }
+    body {
+      margin: 0;
+      background-color: #f1f5f3;
+      color: #111e18;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-[#f1f5f3] min-h-screen flex justify-center text-[#111e18]">
+<!-- 390 CSS px strict frame -->
+<main class="w-[390px] max-w-[390px] bg-white relative flex flex-col shadow-2xl overflow-hidden pb-6">
+<!-- 1. Top Hero Section (~150-160px): Blank white with only top-right black hamburger menu -->
+<header class="relative bg-white w-full h-[155px] flex flex-col justify-between z-20">
+<!-- Top right menu button only -->
+<div class="w-full px-4 pt-3 flex justify-end items-center">
+<button aria-label="Open navigation menu" class="w-9 h-9 rounded-full flex items-center justify-center text-black hover:bg-black/5 active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-2xl" data-icon="menu">menu</span>
+</button>
+</div>
+<!-- Symmetrical green 2px double wave line at the bottom edge (#0E6B4E) -->
+<div class="w-full leading-none overflow-hidden pb-0.5">
+<svg class="w-full h-[22px] block" fill="none" viewbox="0 0 390 22" xmlns="http://www.w3.org/2000/svg">
+<path d="M0,11 C65,0 130,22 195,11 C260,0 325,22 390,11" fill="none" stroke="#0E6B4E" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</div>
+</header>
+<!-- 2. Overlapping Action Bar Navigation (~55-60px): White strip rounded-b-[20px] overlapping banner by 12px -->
+<section class="relative z-30 -mt-3 px-3">
+<div class="bg-white rounded-b-[20px] shadow-[0_6px_16px_rgba(0,0,0,0.06)] px-3.5 py-2 flex items-center justify-between border-b border-gray-100">
+<!-- Scan QR Pill Button -->
+<a class="h-[38px] bg-[#0E6B4E] text-white rounded-full px-3.5 flex items-center gap-1.5 shadow-sm active:scale-95 transition-all" href="#scan">
+<span class="material-symbols-outlined text-[17px]" data-icon="qr_code_scanner">qr_code_scanner</span>
+<span class="text-xs font-bold whitespace-nowrap">Scan QR</span>
+</a>
+<!-- Location Circle -->
+<a class="flex flex-col items-center group pt-0.5" href="#location">
+<div class="w-[38px] h-[38px] rounded-full bg-[#EFFAF5] flex items-center justify-center text-[#0E6B4E] group-hover:bg-[#dcf4ea] transition-colors">
+<span class="material-symbols-outlined text-[19px]" data-icon="location_on">location_on</span>
+</div>
+<span class="text-[10px] font-semibold text-gray-700 mt-0.5">Location</span>
+</a>
+<!-- Contact Circle -->
+<a class="flex flex-col items-center group pt-0.5" href="#contact">
+<div class="w-[38px] h-[38px] rounded-full bg-[#EFFAF5] flex items-center justify-center text-[#0E6B4E] group-hover:bg-[#dcf4ea] transition-colors">
+<span class="material-symbols-outlined text-[19px]" data-icon="call">call</span>
+</div>
+<span class="text-[10px] font-semibold text-gray-700 mt-0.5">Contact</span>
+</a>
+<!-- My Booking Circle -->
+<a class="flex flex-col items-center group pt-0.5" href="#my-bookings">
+<div class="w-[38px] h-[38px] rounded-full bg-[#EFFAF5] flex items-center justify-center text-[#0E6B4E] group-hover:bg-[#dcf4ea] transition-colors">
+<span class="material-symbols-outlined text-[19px]" data-icon="calendar_month">calendar_month</span>
+</div>
+<span class="text-[10px] font-semibold text-gray-700 mt-0.5">My Booking</span>
+</a>
+</div>
+</section>
+<!-- 3. Maintenance Banner (~188 CSS px) -->
+<section class="relative w-full h-[188px] -mt-2 overflow-hidden bg-black">
+<img alt="Turf maintenance night arena" class="absolute inset-0 w-full h-full object-cover object-right" src="https://lh3.googleusercontent.com/aida/AEtjO1Xg_cHFloKkCvf1NC5sbIG9iDdxoUvggqF4EnarbNuCTm0u2lbgXPsR9N23_NbHSn7xLxYrcbqREaFvXiBwtSStA2UuhAzygWVzX0i8maxGbRrasL4u187jbvmaafHVLtZ6uTpF3cC3xTi12JuDn2VdHZQbOdgDIEuS0ug8xDQMXwSYtfyEGUIVQtIclJFKQqAHHUI7FSYAFZe3-A0Au96zicT3S9UYbOT6Y7YZktSDnCVDjFXFSNo-M5s"/>
+<!-- Dark gradient scrim to protect legibility on left -->
+<div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/75 to-transparent flex flex-col justify-center px-4 py-3 text-white">
+<!-- Red Announcement Badge -->
+<div class="inline-flex items-center gap-1 bg-[#ba1a1a] text-white rounded-full px-2 py-0.5 w-max mb-1 shadow-sm">
+<span class="material-symbols-outlined text-[11px]" data-icon="campaign">campaign</span>
+<span class="text-[9px] font-bold tracking-wider uppercase">ANNOUNCEMENT</span>
+</div>
+<!-- Title -->
+<h2 class="text-[19px] font-extrabold leading-tight tracking-tight text-white">
+          Ground Closed <br/><span class="text-[#FACC15]">for Maintenance</span>
+</h2>
+<!-- Date -->
+<div class="flex items-center gap-1 text-[11px] font-semibold text-gray-200 mt-1">
+<span class="material-symbols-outlined text-xs text-[#FACC15]" data-icon="calendar_today">calendar_today</span>
+<span>1st October 2026 (Wednesday)</span>
+</div>
+<!-- 3-line body copy -->
+<p class="text-[10.5px] leading-snug text-gray-300 mt-1 max-w-[215px]">
+          The turf will be closed for maintenance. Bookings will not be available for this day. Sorry for the inconvenience.
+        </p>
+</div>
+</section>
+<!-- Content Sections Wrapper -->
+<div class="flex flex-col gap-4 px-3.5 pt-3.5 bg-white">
+<!-- 4. Empty Upcoming Booking Mint Card (~185 CSS px) -->
+<section class="bg-[#EFFAF5] border border-[#d6ede3] rounded-[16px] p-3 flex flex-col items-center">
+<!-- Top Title Row -->
+<div class="w-full flex items-center gap-1.5 pb-2 border-b border-[#d8ece2]/80">
+<span class="material-symbols-outlined text-[#0E6B4E] text-[18px]" data-icon="calendar_month">calendar_month</span>
+<h3 class="text-[13px] font-bold text-[#0E6B4E]">Your Upcoming Booking</h3>
+</div>
+<!-- Center Content -->
+<div class="w-full flex items-center justify-between pt-2 pb-0.5 gap-2">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="flex flex-col items-center justify-center bg-white border border-[#d6ede3] rounded-lg px-2 py-1 min-w-[46px] shadow-sm">
+<span class="text-[9px] font-bold text-[#0E6B4E] uppercase tracking-wide leading-none">NOV</span>
+<span class="text-[17px] font-extrabold text-gray-900 leading-tight">10</span>
+<span class="text-[9px] font-medium text-gray-600 leading-none">Tue</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1 text-[11px] font-bold text-gray-900 truncate">
+<span class="material-symbols-outlined text-[#0E6B4E] text-[13px]" data-icon="location_on">location_on</span>
+<span class="truncate">Panchayath Ground, Kannambra</span>
+</div>
+<div class="flex items-center gap-1 text-[10px] text-gray-600 mt-0.5">
+<span class="material-symbols-outlined text-[12px] text-gray-500" data-icon="schedule">schedule</span>
+<span>6:00 PM – 7:00 PM • 1 Hr</span>
+</div>
+<div class="flex items-center gap-2 mt-1">
+<div class="flex items-center gap-0.5 text-[9.5px] text-gray-600">
+<span class="material-symbols-outlined text-[12px] text-gray-500" data-icon="group">group</span>
+<span>10 Players</span>
+</div>
+<span class="inline-flex items-center text-[9px] font-bold bg-[#0E6B4E]/10 text-[#0E6B4E] px-1.5 py-0.5 rounded-full">
+          ✓ Confirmed
+        </span>
+</div>
+</div>
+</div>
+<a class="flex items-center text-[10.5px] font-bold text-[#0E6B4E] bg-white border border-[#d6ede3] rounded-full px-2.5 py-1 shadow-sm hover:bg-[#dcf4ea] active:scale-95 transition-all whitespace-nowrap" href="#booking-detail">
+<span>View</span>
+<span class="material-symbols-outlined text-[12px] ml-0.5" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</section>
+<!-- 5. Gallery Section (~120 CSS px): 4 night turf square photos, no dots -->
+<section class="flex flex-col">
+<div class="flex justify-between items-center mb-2 px-0.5">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[#0E6B4E] text-[17px]" data-icon="photo_camera">photo_camera</span>
+<h3 class="text-[13px] font-bold text-gray-900">Gallery</h3>
+</div>
+</div>
+<!-- 4 Grid Square Thumbnails -->
+<div class="grid grid-cols-4 gap-2">
+<!-- 1: Turf View -->
+<div class="relative w-[84px] h-[84px] rounded-xl overflow-hidden shadow-sm group bg-gray-900">
+<img alt="Turf View" class="w-full h-full object-cover group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida/AEtjO1WJBaJjgcaVb2SLrnzfsxavhrEN5L7XHZ0Kp3hFXparv7HXGzAfaKdq4Mx930qtAqoyJCHTMIHOCi__ZAbS7MCLPP2PGBiEW3mhI0fcAVlziTUu2WsMMg-HenSrlNhNL4MRyw6NEXfzdZ5R7Ef8eFgbawnPcPvK6yogvl4jJQ_RnYehajFG1GIJ8nLxiHNEI9yhZCXJGIHihVbH7jRU4Q5SrswtziVIigcgUkUP5LEo_Ha4O9Fdd-_z-gc"/>
+<div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent pb-1 pt-3 px-1 text-center">
+<span class="text-[9.5px] font-semibold text-white tracking-tight">Turf View</span>
+</div>
+</div>
+<!-- 2: Match Day -->
+<div class="relative w-[84px] h-[84px] rounded-xl overflow-hidden shadow-sm group bg-gray-900">
+<img alt="Match Day" class="w-full h-full object-cover group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida/AEtjO1VJLdjkcUn1f_kl7V4TrKituY9j8IrC-B9oz1QF1YgpogRSy5tZ2_vv6qvElWHJRcxTmTZz9wdvh4fLZAl3IogS3bNfFSBHXesBU8OwppqiHKapd9apQ1hKzRUOf0IXnsGMvFexAELvL-UN2DomeCJ5s3pYdycVgN3E_xKRFCAmYao-Q87rLGuCtlKcBYYVvGqQssfLjM4Jv-qUXHoBGvxZ7jlIu-CsskqT9Xg6QrYCvjaTDG8FiLCuzes"/>
+<div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent pb-1 pt-3 px-1 text-center">
+<span class="text-[9.5px] font-semibold text-white tracking-tight">Match Day</span>
+</div>
+</div>
+<!-- 3: Night Play -->
+<div class="relative w-[84px] h-[84px] rounded-xl overflow-hidden shadow-sm group bg-gray-900">
+<img alt="Night Play" class="w-full h-full object-cover group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida/AEtjO1Unr9N6cmilI6Jn6fTsCdYFQ0cklYNIju0ZqPtUkIT64UAfFiK7dAAwOc-EzxUNJaxleNd9tLLSRG9KX8bWanDJos_exwbrpPSaD_k5nyZf7tAvZfGrlAXQ_3m6rfwkeIH0FYyWupnWXENClAd2XJffMsnuUKXAsCxJ6hu2ctwVJQYttNxbT5enUvuzXxFYbFWNK7KR69y9kOZhi4r1J2vzAPp1--lbgZ6oE9NpTEUo81jqP6CHFSg3aPA"/>
+<div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent pb-1 pt-3 px-1 text-center">
+<span class="text-[9.5px] font-semibold text-white tracking-tight">Night Play</span>
+</div>
+</div>
+<!-- 4: Facilities -->
+<div class="relative w-[84px] h-[84px] rounded-xl overflow-hidden shadow-sm group bg-gray-900">
+<img alt="Facilities" class="w-full h-full object-cover group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida/AEtjO1WfmTkVMynw5kWmgAPIEAinjxLGnmdQHuvTl4WpDCNOmq5h8UVwj7wSNF7Ufx9KSD1vUqyOqhQkZAwBMQdBtePPPL3YC5ecRRgap_OPKSAcmBW7sJM50tFlc9yZnqF7pLnPKm_sWbceUBPEO6dcmmsltaeEfc-IHwQZWUrt65WMLOljbNdUGw3HZ2m9UBOquG3EZJNITHxDmdJv26NWU1JfqLCHRXdh19lFz8nvyky54FDEEnBkmlVxe2M"/>
+<div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent pb-1 pt-3 px-1 text-center">
+<span class="text-[9.5px] font-semibold text-white tracking-tight">Facilities</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. Penalty Shootout Mini-Game Visual Card (~160 CSS px) -->
+<section class="relative w-full h-[160px] rounded-2xl overflow-hidden border border-gray-800 shadow-md bg-black"><!-- Goal Background -->
+<img alt="Penalty Stadium Goal" class="absolute inset-0 w-full h-full object-cover opacity-60" src="https://lh3.googleusercontent.com/aida/AEtjO1WJBaJjgcaVb2SLrnzfsxavhrEN5L7XHZ0Kp3hFXparv7HXGzAfaKdq4Mx930qtAqoyJCHTMIHOCi__ZAbS7MCLPP2PGBiEW3mhI0fcAVlziTUu2WsMMg-HenSrlNhNL4MRyw6NEXfzdZ5R7Ef8eFgbawnPcPvK6yogvl4jJQ_RnYehajFG1GIJ8nLxiHNEI9yhZCXJGIHihVbH7jRU4Q5SrswtziVIigcgUkUP5LEo_Ha4O9Fdd-_z-gc"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-black/80"></div>
+<div class="relative z-10 w-full h-full p-2.5 flex flex-col justify-between">
+<!-- Top Row: Trophy Title, Goalkeeper Turn badge & Score with 2 full hearts + 1 outlined heart -->
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-1 bg-black/60 backdrop-blur-sm px-2 py-0.5 rounded-full border border-white/10">
+<span class="material-symbols-outlined text-[#FACC15] text-[13px]" data-icon="emoji_events" style="font-variation-settings: 'FILL' 1;">emoji_events</span>
+<span class="text-[10px] text-white font-bold tracking-tight">Penalty Shootout</span>
+</div>
+<div class="flex items-center gap-1 bg-[#0E6B4E] text-white px-2 py-0.5 rounded-full shadow-sm text-[9.5px] font-bold">
+<span class="material-symbols-outlined text-[11px]" data-icon="sports_handball">sports_handball</span>
+<span>Goalkeeper Turn</span>
+</div>
+<div class="flex items-center gap-1 bg-black/60 backdrop-blur-sm px-2 py-0.5 rounded-full border border-white/10">
+<span class="text-[9.5px] text-gray-200 font-bold">Score: 1 – 0</span>
+<div class="flex text-[9px] leading-none gap-0.5 items-center">
+<span>❤️</span>
+<span>❤️</span>
+<span class="opacity-60">🤍</span>
+</div>
+</div>
+</div>
+<!-- Mid Field Action Scene: Striker in green, Soccer Ball, Goalkeeper centered in goal -->
+<div class="relative w-full flex-1 flex items-end justify-between px-3 pb-0.5">
+<!-- Left: Striker #10 -->
+<div class="flex flex-col items-center">
+<svg class="w-12 h-16 drop-shadow-md" fill="none" viewbox="0 0 60 80" xmlns="http://www.w3.org/2000/svg">
+<circle cx="28" cy="14" fill="#fbcfe8" r="7"></circle>
+<path d="M22 13 C22 8 34 8 34 13" stroke="#262626" stroke-linecap="round" stroke-width="4"></path>
+<path d="M19 22 L37 22 L35 44 L21 44 Z" fill="#0E6B4E"></path>
+<text fill="#ffffff" font-family="Plus Jakarta Sans" font-size="11" font-weight="bold" text-anchor="middle" x="28" y="36">10</text>
+<path d="M19 24 L10 32 L8 38" stroke="#fbcfe8" stroke-linecap="round" stroke-width="3"></path>
+<path d="M37 24 L46 30 L48 35" stroke="#fbcfe8" stroke-linecap="round" stroke-width="3"></path>
+<path d="M21 44 L35 44 L37 54 L19 54 Z" fill="#ffffff"></path>
+<path d="M23 54 L21 68 L17 72" stroke="#fbcfe8" stroke-linecap="round" stroke-width="3.5"></path>
+<path d="M33 54 L38 65 L46 68" stroke="#fbcfe8" stroke-linecap="round" stroke-width="3.5"></path>
+<path d="M19 66 L17 72" stroke="#0E6B4E" stroke-linecap="round" stroke-width="4"></path>
+<path d="M42 66 L46 68" stroke="#0E6B4E" stroke-linecap="round" stroke-width="4"></path>
+</svg>
+</div>
+<!-- Center: Soccer ball & spot -->
+<div class="flex flex-col items-center mb-1">
+<div class="w-4 h-4 rounded-full bg-white border border-gray-800 shadow-lg flex items-center justify-center relative">
+<div class="w-1.5 h-1.5 bg-gray-900 rounded-sm"></div>
+</div>
+<div class="w-6 h-0.5 bg-white/40 rounded-full mt-0.5"></div>
+</div>
+<!-- Right: Goalkeeper centered in goal ready to dive -->
+<div class="flex flex-col items-center">
+<svg class="w-16 h-18 drop-shadow-md" fill="none" viewbox="0 0 80 85" xmlns="http://www.w3.org/2000/svg">
+<path d="M5 82 L5 12 L75 12 L75 82" stroke="#ffffff" stroke-linecap="round" stroke-width="2.5"></path>
+<path d="M5 25 L75 25 M5 40 L75 40 M5 55 L75 55 M5 70 L75 70" stroke="#ffffff" stroke-opacity="0.3" stroke-width="0.8"></path>
+<path d="M20 12 L20 82 M35 12 L35 82 M50 12 L50 82 M65 12 L65 82" stroke="#ffffff" stroke-opacity="0.3" stroke-width="0.8"></path>
+<circle cx="40" cy="22" fill="#fed7aa" r="6"></circle>
+<path d="M35 20 C35 16 45 16 45 20" stroke="#171717" stroke-linecap="round" stroke-width="3"></path>
+<path d="M32 29 L48 29 L46 48 L34 48 Z" fill="#FACC15"></path>
+<path d="M32 31 L20 25 L14 22" stroke="#fed7aa" stroke-linecap="round" stroke-width="3"></path>
+<circle cx="12" cy="21" fill="#22c55e" r="3.5"></circle>
+<path d="M48 31 L60 25 L66 22" stroke="#fed7aa" stroke-linecap="round" stroke-width="3"></path>
+<circle cx="68" cy="21" fill="#22c55e" r="3.5"></circle>
+<path d="M34 48 L46 48 L48 56 L32 56 Z" fill="#18181b"></path>
+<path d="M35 56 L29 70 L25 74" stroke="#fed7aa" stroke-linecap="round" stroke-width="3"></path>
+<path d="M43 56 L49 70 L53 74" stroke="#fed7aa" stroke-linecap="round" stroke-width="3"></path>
+<path d="M27 70 L25 74" stroke="#eab308" stroke-linecap="round" stroke-width="3.5"></path>
+<path d="M51 70 L53 74" stroke="#eab308" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+</div>
+</div>
+<!-- Mid-Overlay Prompt: Move the goalkeeper to save the goal! -->
+<div class="flex justify-center -mt-1 mb-1">
+<div class="bg-black/70 backdrop-blur-sm border border-white/20 rounded-full px-2.5 py-0.5 text-[9px] font-medium text-gray-200 shadow-sm">
+      Move the goalkeeper to save the goal!
+    </div>
+</div>
+<!-- Bottom Controls: Left and Right interactive buttons -->
+<div class="grid grid-cols-2 gap-1.5 w-full pt-0.5">
+<button class="bg-[#0E6B4E] hover:bg-[#0b543d] border border-white/10 text-white py-1 rounded-full flex items-center justify-center gap-1 active:scale-95 transition-all shadow-md" type="button">
+<span class="material-symbols-outlined text-[13px]" data-icon="arrow_back">arrow_back</span>
+<span class="text-[10px] font-bold">Dive Left</span>
+</button>
+<button class="bg-[#0E6B4E] hover:bg-[#0b543d] border border-white/10 text-white py-1 rounded-full flex items-center justify-center gap-1 active:scale-95 transition-all shadow-md" type="button">
+<span class="text-[10px] font-bold">Dive Right</span>
+<span class="material-symbols-outlined text-[13px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div></section>
+<!-- 7. Frequently Asked Questions Section (~160 CSS px): 5 compact mint accordion rows -->
+<section class="flex flex-col">
+<div class="flex items-center gap-1 mb-2 px-0.5">
+<span class="material-symbols-outlined text-[#0E6B4E] text-[17px]" data-icon="help_outline">help_outline</span>
+<h3 class="text-[13px] font-bold text-gray-900">Frequently Asked Questions</h3>
+</div>
+<div class="flex flex-col gap-1.5">
+<!-- Item 1 -->
+<details class="group bg-[#EFFAF5] border border-[#d6ede3] rounded-lg px-2.5 py-1.5 transition-colors">
+<summary class="flex justify-between items-center cursor-pointer list-none select-none text-[11px] font-semibold text-gray-800">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[#0E6B4E] text-[14px]" data-icon="book_online">book_online</span>
+<span>How do I book a turf?</span>
+</div>
+<span class="material-symbols-outlined text-[#0E6B4E] text-[15px] group-open:rotate-180 transition-transform" data-icon="expand_more">expand_more</span>
+</summary>
+<p class="mt-1 text-[10px] text-gray-600 pt-1 border-t border-[#d8ece2]">
+              Select date, pitch duration, and complete payment.
+            </p>
+</details>
+<!-- Item 2 -->
+<details class="group bg-[#EFFAF5] border border-[#d6ede3] rounded-lg px-2.5 py-1.5 transition-colors">
+<summary class="flex justify-between items-center cursor-pointer list-none select-none text-[11px] font-semibold text-gray-800">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[#0E6B4E] text-[14px]" data-icon="payments">payments</span>
+<span>What are the charges?</span>
+</div>
+<span class="material-symbols-outlined text-[#0E6B4E] text-[15px] group-open:rotate-180 transition-transform" data-icon="expand_more">expand_more</span>
+</summary>
+<p class="mt-1 text-[10px] text-gray-600 pt-1 border-t border-[#d8ece2]">
+              Standard slots start from $30/hr; peak floodlight slots vary.
+            </p>
+</details>
+<!-- Item 3 -->
+<details class="group bg-[#EFFAF5] border border-[#d6ede3] rounded-lg px-2.5 py-1.5 transition-colors">
+<summary class="flex justify-between items-center cursor-pointer list-none select-none text-[11px] font-semibold text-gray-800">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[#0E6B4E] text-[14px]" data-icon="groups">groups</span>
+<span>Can I book for a group or team?</span>
+</div>
+<span class="material-symbols-outlined text-[#0E6B4E] text-[15px] group-open:rotate-180 transition-transform" data-icon="expand_more">expand_more</span>
+</summary>
+<p class="mt-1 text-[10px] text-gray-600 pt-1 border-t border-[#d8ece2]">
+              Yes, league and group recurring slots can be reserved.
+            </p>
+</details>
+<!-- Item 4 -->
+<details class="group bg-[#EFFAF5] border border-[#d6ede3] rounded-lg px-2.5 py-1.5 transition-colors">
+<summary class="flex justify-between items-center cursor-pointer list-none select-none text-[11px] font-semibold text-gray-800">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[#0E6B4E] text-[14px]" data-icon="cancel">cancel</span>
+<span>How do I cancel a booking?</span>
+</div>
+<span class="material-symbols-outlined text-[#0E6B4E] text-[15px] group-open:rotate-180 transition-transform" data-icon="expand_more">expand_more</span>
+</summary>
+<p class="mt-1 text-[10px] text-gray-600 pt-1 border-t border-[#d8ece2]">
+              Cancel via My Booking at least 12h prior for a refund.
+            </p>
+</details>
+<!-- Item 5 -->
+<details class="group bg-[#EFFAF5] border border-[#d6ede3] rounded-lg px-2.5 py-1.5 transition-colors">
+<summary class="flex justify-between items-center cursor-pointer list-none select-none text-[11px] font-semibold text-gray-800">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[#0E6B4E] text-[14px]" data-icon="rainy">rainy</span>
+<span>What if it rains?</span>
+</div>
+<span class="material-symbols-outlined text-[#0E6B4E] text-[15px] group-open:rotate-180 transition-transform" data-icon="expand_more">expand_more</span>
+</summary>
+<p class="mt-1 text-[10px] text-gray-600 pt-1 border-t border-[#d8ece2]">
+              Turfs feature rapid drainage; severe weather gets free rescheduling.
+            </p>
+</details>
+</div>
+</section>
+<!-- 8. Policies & Book Now Section (~135 CSS px) -->
+<footer class="pt-2 flex flex-col items-center">
+<h4 class="text-[10px] font-bold text-gray-600 uppercase tracking-wider mb-1.5">POLICIES</h4>
+<!-- One horizontal row at 390px with all four links -->
+<div class="w-full flex items-center justify-center gap-1.5 text-[9.5px] font-medium text-gray-700 whitespace-nowrap">
+<a class="hover:text-[#0E6B4E]" href="#rules">Turf Rules</a>
+<span class="text-gray-300">|</span>
+<a class="hover:text-[#0E6B4E]" href="#terms">Terms &amp; Conditions</a>
+<span class="text-gray-300">|</span>
+<a class="hover:text-[#0E6B4E]" href="#privacy">Privacy Policy</a>
+<span class="text-gray-300">|</span>
+<a class="hover:text-[#0E6B4E]" href="#refund">Cancellation &amp; Refund</a>
+</div>
+<!-- Centered 240x48px solid dark green pill button -->
+<a class="mt-3 w-[240px] h-[48px] bg-[#0E6B4E] hover:bg-[#0b543d] text-white rounded-full flex items-center justify-center gap-2 shadow-[0_6px_16px_rgba(14,107,78,0.3)] active:scale-95 transition-transform" href="#book-slot">
+<span class="material-symbols-outlined text-lg" data-icon="calendar_month">calendar_month</span>
+<span class="text-sm font-bold tracking-wide">Book Now →</span>
+</a>
+</footer>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,439 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "name": "TURF Dark Page White Card UI Design System",
+  "version": "1.0.0",
+  "interpretation": "Targets selected for consistent implementation, not reverse-engineered pixel-exact screenshot samples. Render black/dark-green page BACKGROUND and WHITE cards/panels/sheets.",
+  "font": {
+    "family": {
+      "ui": "Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Noto Sans, Arial, sans-serif"
+    },
+    "rootPx": 16,
+    "weights": {
+      "regular": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700,
+      "extrabold": 800
+    },
+    "sizesPx": {
+      "micro": 11,
+      "caption": 12,
+      "small": 13,
+      "body": 15,
+      "bodyStrong": 15,
+      "button": 15,
+      "cardHeading": 18,
+      "sectionHeading": 20,
+      "pageTitle": 24,
+      "bookingCode": 28,
+      "heroTitle": 32,
+      "currencyLarge": 26
+    },
+    "lineHeightsPx": {
+      "micro": 14,
+      "caption": 16,
+      "small": 18,
+      "body": 22,
+      "bodyStrong": 22,
+      "button": 22,
+      "cardHeading": 24,
+      "sectionHeading": 26,
+      "pageTitle": 30,
+      "bookingCode": 34,
+      "heroTitle": 38,
+      "currencyLarge": 32
+    },
+    "letterSpacingPx": {
+      "normal": 0,
+      "pageTitle": -0.35,
+      "bookingCode": -0.5,
+      "heroTitle": -0.6
+    },
+    "roles": {
+      "pageTitle": {
+        "fontSizePx": 24,
+        "fontWeight": 700,
+        "lineHeightPx": 30,
+        "colorToken": "textPrimaryInverse"
+      },
+      "sectionOnDark": {
+        "fontSizePx": 20,
+        "fontWeight": 700,
+        "lineHeightPx": 26,
+        "colorToken": "textPrimaryInverse"
+      },
+      "sectionOnWhite": {
+        "fontSizePx": 20,
+        "fontWeight": 700,
+        "lineHeightPx": 26,
+        "colorToken": "textPrimary"
+      },
+      "cardHeading": {
+        "fontSizePx": 18,
+        "fontWeight": 700,
+        "lineHeightPx": 24,
+        "colorToken": "textPrimary"
+      },
+      "body": {
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "lineHeightPx": 22,
+        "colorToken": "textPrimary"
+      },
+      "bodyStrong": {
+        "fontSizePx": 15,
+        "fontWeight": 600,
+        "lineHeightPx": 22,
+        "colorToken": "textPrimary"
+      },
+      "helper": {
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "lineHeightPx": 18,
+        "colorToken": "textSecondary"
+      },
+      "caption": {
+        "fontSizePx": 12,
+        "fontWeight": 500,
+        "lineHeightPx": 16,
+        "colorToken": "textSecondary"
+      },
+      "bookingCode": {
+        "fontSizePx": 28,
+        "fontWeight": 800,
+        "lineHeightPx": 34,
+        "colorToken": "textPrimary"
+      },
+      "currencyKpi": {
+        "fontSizePx": 26,
+        "fontWeight": 700,
+        "lineHeightPx": 32,
+        "colorToken": "textPrimary"
+      }
+    }
+  },
+  "color": {
+    "pageBg": "#061716",
+    "pageBgDeep": "#04100F",
+    "pageBgTop": "#071C19",
+    "surfaceCard": "#FFFFFF",
+    "surfaceSoft": "#F5F7F9",
+    "surfaceInput": "#FAFBFC",
+    "surfaceIcon": "#F3F6F9",
+    "surfaceGreenSoft": "#E7F7EF",
+    "surfaceOrangeSoft": "#FFF0DE",
+    "surfaceRedSoft": "#FFF0F0",
+    "surfaceBlueSoft": "#EBF4FF",
+    "textPrimary": "#101827",
+    "textSecondary": "#697586",
+    "textHint": "#909AAA",
+    "textPrimaryInverse": "#FFFFFF",
+    "textSecondaryInverse": "#CEDAD7",
+    "border": "#E5E9EF",
+    "borderStrong": "#D9E0E8",
+    "divider": "#E7EAEE",
+    "green": "#008F5B",
+    "greenHover": "#007449",
+    "greenDark": "#006F46",
+    "greenDeep": "#005A3A",
+    "orange": "#F97316",
+    "orangeDark": "#C85A02",
+    "red": "#EF262D",
+    "redDark": "#C81922",
+    "blueLink": "#1677F0",
+    "blueDark": "#0F5BC0",
+    "white": "#FFFFFF",
+    "black": "#000000",
+    "disabled": "#A5ADBA",
+    "maintenance": "#8E87C9",
+    "limited": "#E5B700",
+    "paid": "#008F5B",
+    "unpaid": "#F97316",
+    "cancelled": "#EF262D",
+    "confirmed": "#008F5B"
+  },
+  "spacingPx": {
+    "0": 0,
+    "1": 4,
+    "2": 8,
+    "3": 12,
+    "4": 16,
+    "5": 20,
+    "6": 24,
+    "7": 28,
+    "8": 32,
+    "9": 36,
+    "10": 40,
+    "11": 44,
+    "12": 48,
+    "14": 56,
+    "16": 64,
+    "18": 72,
+    "20": 80
+  },
+  "radiiPx": {
+    "xs": 6,
+    "sm": 10,
+    "button": 12,
+    "input": 12,
+    "tile": 16,
+    "card": 24,
+    "sheetTop": 24,
+    "full": 999
+  },
+  "borderWidthPx": {
+    "hairline": 1,
+    "selected": 1.5,
+    "progress": 0
+  },
+  "sizePx": {
+    "pageMaxMobile": 480,
+    "pageMaxDesktop": 1200,
+    "mobileGutter": 16,
+    "tabletGutter": 24,
+    "headerMinHeight": 56,
+    "navBottomHeight": 68,
+    "buttonMinHeight": 48,
+    "buttonLargeHeight": 52,
+    "buttonMediumHeight": 44,
+    "iconTapMin": 44,
+    "inputHeight": 46,
+    "statusPillHeight": 30,
+    "iconContent": 20,
+    "iconHeader": 22,
+    "iconNav": 22,
+    "iconInput": 18,
+    "iconTile": 40,
+    "avatarBooking": 58,
+    "avatarProfile": 72,
+    "bookingQr": 88,
+    "progressTrackHeight": 8,
+    "sheetHandleWidth": 36,
+    "sheetHandleHeight": 5,
+    "sheetMaxDvh": 88,
+    "dayCardWidthMin": 45,
+    "dayCardWidthMax": 54,
+    "dayCardHeight": 76,
+    "daypartHeight": 96,
+    "timeSlotMinHeight": 60,
+    "galleryCardWidth": 120,
+    "galleryCardHeight": 120,
+    "adListThumbnailWidth": 100,
+    "adListThumbnailHeight": 90,
+    "adHomeAspectWidth": 16,
+    "adHomeAspectHeight": 9,
+    "adBookingTopMaxHeightMobile": 220,
+    "adBookingTopMinHeightMobile": 160,
+    "statsBarMinHeight": 95,
+    "statsBarMaxHeight": 115
+  },
+  "shadow": {
+    "card": "0 4px 20px rgba(0,0,0,0.07)",
+    "float": "0 12px 32px rgba(0,0,0,0.16)",
+    "sheet": "0 -10px 35px rgba(0,0,0,0.15)",
+    "none": "none"
+  },
+  "motion": {
+    "sheetOpenMs": 260,
+    "sheetCloseMs": 260,
+    "buttonMs": 120,
+    "carouselAutoRotateMinMs": 6000,
+    "easing": "cubic-bezier(0.2,0.8,0.2,1)",
+    "reducedMotion": "disable nonessential transitions/auto rotation"
+  },
+  "zIndex": {
+    "base": 0,
+    "stickyFooter": 30,
+    "bottomNav": 35,
+    "popover": 40,
+    "backdrop": 80,
+    "modal": 90,
+    "toast": 100
+  },
+  "breakpointsPx": {
+    "phoneMax": 599,
+    "tabletMin": 600,
+    "desktopMin": 1024
+  },
+  "opacity": {
+    "disabled": 0.55,
+    "backdrop": 0.56
+  },
+  "iconSystem": {
+    "library": "lucide-react or equivalent Lucide SVGs",
+    "strokeWidth": 2,
+    "sizesPx": {
+      "compact": 18,
+      "normal": 20,
+      "header": 22,
+      "nav": 22,
+      "large": 24
+    },
+    "useBrandLogoSVGForWhatsAppWhenLicensed": true
+  },
+  "icons": {
+    "back": "arrow-left",
+    "close": "x",
+    "edit": "pencil",
+    "moreOptions": "ellipsis",
+    "calendar": "calendar-days",
+    "time": "clock-3",
+    "duration": "timer",
+    "profile": "user-round",
+    "players": "users-round",
+    "phone": "phone",
+    "whatsappFallback": "message-circle",
+    "email": "mail",
+    "location": "map-pin",
+    "directions": "navigation",
+    "currency": "indian-rupee",
+    "cash": "banknote",
+    "upi": "qr-code",
+    "qr": "qr-code",
+    "confirmed": "circle-check",
+    "pending": "clock-3",
+    "warning": "circle-alert",
+    "cancelBooking": "trash-2",
+    "cancelled": "ban",
+    "blockTime": "calendar-off",
+    "reschedule": "calendar-clock",
+    "notes": "notebook-pen",
+    "history": "history",
+    "add": "plus",
+    "next": "chevron-right",
+    "prev": "chevron-left",
+    "expand": "chevron-down",
+    "search": "search",
+    "filter": "sliders-horizontal",
+    "scanner": "scan-qr-code",
+    "today": "house",
+    "moreNav": "menu",
+    "money": "chart-no-axes-column",
+    "reports": "chart-column-increasing",
+    "export": "download",
+    "venue": "store",
+    "pricing": "tags",
+    "blockedTimes": "calendar-x",
+    "staff": "users",
+    "customerProfiles": "contact-round",
+    "announcement": "megaphone",
+    "promotion": "tag",
+    "reviews": "star",
+    "gallery": "images",
+    "terms": "file-text",
+    "privacy": "shield",
+    "refundPolicy": "info",
+    "faq": "circle-help",
+    "settings": "settings",
+    "security": "lock-keyhole",
+    "logout": "log-out",
+    "changeImage": "image-plus",
+    "preview": "eye",
+    "schedule": "calendar-range",
+    "pause": "pause-circle",
+    "brand": "building-2",
+    "link": "link",
+    "externalLink": "external-link",
+    "night": "moon",
+    "morning": "sunrise",
+    "afternoon": "sun",
+    "evening": "sunset",
+    "star": "star"
+  },
+  "component": {
+    "whiteCard": {
+      "background": "surfaceCard",
+      "radius": "card",
+      "paddingPx": 16,
+      "borderColor": "border",
+      "borderWidthPx": 1,
+      "shadow": "card"
+    },
+    "greenButton": {
+      "heightPx": 48,
+      "radiusPx": 12,
+      "bg": "green",
+      "text": "textPrimaryInverse",
+      "fontRole": "bodyStrong",
+      "iconPx": 20
+    },
+    "dangerButton": {
+      "heightPx": 48,
+      "radiusPx": 12,
+      "bg": "surfaceRedSoft",
+      "border": "red",
+      "text": "red",
+      "fontRole": "bodyStrong"
+    },
+    "input": {
+      "heightPx": 46,
+      "radiusPx": 12,
+      "bg": "surfaceInput",
+      "border": "borderStrong",
+      "text": "textPrimary",
+      "fontRole": "body"
+    },
+    "bottomSheet": {
+      "background": "surfaceCard",
+      "radiusTopPx": 24,
+      "backdropOpacity": 0.56,
+      "maxHeightDvh": 88,
+      "handle": "#CBD0D7"
+    },
+    "statusBadge": {
+      "heightPx": 30,
+      "radiusPx": 999,
+      "fontSizePx": 12,
+      "fontWeight": 600
+    },
+    "bookingActionGrid": {
+      "columnsMobile": 2,
+      "gapPx": 10,
+      "buttonMinHeightPx": 48
+    },
+    "slotProgress": {
+      "heightPx": 8,
+      "background": "border",
+      "upcomingFill": 0,
+      "ongoingFill": "elapsedFraction",
+      "endedFill": 1
+    },
+    "customerActionTile": {
+      "minHeightPx": 64,
+      "radiusPx": 16,
+      "columnsMobile": 4
+    },
+    "adPlacementTile": {
+      "minHeightPx": 118,
+      "radiusPx": 16,
+      "selectedBorder": "green",
+      "columnsMobile": 2
+    }
+  },
+  "semantics": {
+    "bookingStatus": {
+      "confirmed": "green",
+      "cancelled": "red"
+    },
+    "paymentStatus": {
+      "unpaid": "orange",
+      "partial": "orange",
+      "paid": "green",
+      "refund_due": "red",
+      "refunded": "green"
+    },
+    "dayAvailability": {
+      "available": "green",
+      "limited": "limited",
+      "fully_booked": "red",
+      "maintenance": "maintenance"
+    },
+    "adStatus": {
+      "active": "green",
+      "scheduled": "blueLink",
+      "inactive": "disabled",
+      "expired": "textSecondary",
+      "draft": "textSecondary"
+    }
+  }
+}

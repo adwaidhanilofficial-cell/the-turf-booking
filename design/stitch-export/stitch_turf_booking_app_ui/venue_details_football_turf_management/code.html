@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Venue Details - Admin</title>
+<!-- Google Fonts: Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              bg: '#05140E',
+              save: '#10B981',
+              darkGreen: '#0E6B4E',
+              mint: '#E6F8F0',
+              bannerBg: '#0A261C',
+              bannerBorder: '#144936',
+              chipUnselected: '#F8FAFC',
+              chipBorder: '#E5E7EB',
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-typography-and-reset">
+    body {
+      font-family: 'Plus Jakarta Sans', Inter, sans-serif;
+      background-color: #05140E;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Hide scrollbar for clean mobile presentation */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-[#05140E] text-slate-800 flex justify-center min-h-screen">
+<!-- BEGIN: MobileDeviceFrame -->
+<main class="w-full max-w-[420px] min-h-screen px-4 pb-8 pt-2 flex flex-col no-scrollbar">
+<!-- BEGIN: TopAppBar -->
+<header class="flex items-center justify-between py-4 select-none" data-purpose="top-app-bar">
+<!-- Back Button & Page Title Stack -->
+<div class="flex items-center">
+<!-- Circular Back Button -->
+<button aria-label="Go back" class="w-[42px] h-[42px] rounded-full bg-[#11261E] border border-[#1F3A2F] flex items-center justify-center text-white active:scale-95 transition-transform">
+<i class="w-5 h-5 stroke-[2.5]" data-lucide="chevron-left"></i>
+</button>
+<!-- Title and Subtitle Stack -->
+<div class="ml-3 flex flex-col">
+<h1 class="text-white text-[21px] font-bold tracking-tight leading-tight">Venue Details</h1>
+<p class="text-[#8BA397] text-[13px] font-normal leading-tight mt-0.5">Update venue info quickly</p>
+</div>
+</div>
+<!-- Right Action Save Button -->
+<button class="h-[42px] px-4 rounded-[14px] bg-[#10B981] hover:bg-[#0EA271] active:scale-95 transition-all flex items-center gap-2 shadow-sm text-white font-bold text-[14px]" data-purpose="save-action-button">
+<i class="w-4 h-4 stroke-[2.5]" data-lucide="save"></i>
+<span>Save</span>
+</button>
+</header>
+<!-- END: TopAppBar -->
+<!-- Cards Container -->
+<div class="flex flex-col gap-[14px] mt-1">
+<!-- BEGIN: CardBasicIdentity -->
+<section class="bg-white rounded-[20px] p-4 shadow-sm" data-purpose="basic-identity-card">
+<!-- Section Header -->
+<div class="flex items-center mb-[14px]">
+<div class="w-10 h-10 rounded-full bg-[#E6F8F0] flex items-center justify-center flex-shrink-0 text-[#0E6B4E]">
+<i class="w-5 h-5" data-lucide="store"></i>
+</div>
+<div class="ml-3">
+<h2 class="text-[#111827] text-[17px] font-bold leading-tight">Basic Identity</h2>
+<p class="text-[#6B7280] text-[12px] leading-tight mt-0.5">Venue name and location details</p>
+</div>
+</div>
+<!-- Field: Venue Name -->
+<div class="mb-3">
+<label class="block text-[#6B7280] text-[12px] font-medium mb-1.5">Venue Name</label>
+<div class="h-12 border border-[#E5E7EB] rounded-[12px] px-3 flex items-center justify-between bg-white hover:border-slate-300 transition-colors">
+<div class="flex items-center gap-2.5 overflow-hidden">
+<i class="w-4 h-4 text-slate-500 flex-shrink-0" data-lucide="store"></i>
+<span class="text-[14px] text-[#111827] font-normal truncate">Panchayath Ground</span>
+</div>
+<button aria-label="Edit Venue Name" class="text-slate-400 hover:text-slate-600 ml-2">
+<i class="w-4 h-4" data-lucide="pencil"></i>
+</button>
+</div>
+</div>
+<!-- Field: Address -->
+<div>
+<label class="block text-[#6B7280] text-[12px] font-medium mb-1.5">Address</label>
+<div class="h-12 border border-[#E5E7EB] rounded-[12px] px-3 flex items-center justify-between bg-white hover:border-slate-300 transition-colors">
+<div class="flex items-center gap-2.5 overflow-hidden">
+<i class="w-4 h-4 text-slate-500 flex-shrink-0" data-lucide="map-pin"></i>
+<span class="text-[14px] text-[#111827] font-normal truncate">Kannambra-I, Kerala 678686</span>
+</div>
+<button aria-label="Edit Address" class="text-slate-400 hover:text-slate-600 ml-2">
+<i class="w-4 h-4" data-lucide="pencil"></i>
+</button>
+</div>
+</div>
+</section>
+<!-- END: CardBasicIdentity -->
+<!-- BEGIN: CardDirectContact -->
+<section class="bg-white rounded-[20px] p-4 shadow-sm" data-purpose="direct-contact-card">
+<!-- Section Header -->
+<div class="flex items-center mb-[14px]">
+<div class="w-10 h-10 rounded-full bg-[#E6F8F0] flex items-center justify-center flex-shrink-0 text-[#0E6B4E]">
+<i class="w-5 h-5" data-lucide="phone-call"></i>
+</div>
+<div class="ml-3">
+<h2 class="text-[#111827] text-[17px] font-bold leading-tight">Direct Contact</h2>
+<p class="text-[#6B7280] text-[12px] leading-tight mt-0.5">Customer contact and location links</p>
+</div>
+</div>
+<!-- Contact Fields Stack -->
+<div class="flex flex-col gap-2.5">
+<!-- Row 1: Phone -->
+<div class="h-[58px] border border-[#E5E7EB] rounded-[14px] px-3 py-2 flex items-center justify-between">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-full bg-[#E6F8F0] flex items-center justify-center text-[#0E6B4E] flex-shrink-0">
+<i class="w-4 h-4" data-lucide="phone"></i>
+</div>
+<div class="flex flex-col truncate">
+<span class="text-[11px] text-[#6B7280] leading-none mb-1">Phone Number</span>
+<span class="text-[14px] text-[#111827] font-semibold leading-none truncate">+91 98765 43210</span>
+</div>
+</div>
+<button aria-label="Edit Phone Number" class="text-slate-400 hover:text-slate-600 ml-2">
+<i class="w-4 h-4" data-lucide="pencil"></i>
+</button>
+</div>
+<!-- Row 2: WhatsApp -->
+<div class="h-[58px] border border-[#E5E7EB] rounded-[14px] px-3 py-2 flex items-center justify-between">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-full bg-[#E6F8F0] flex items-center justify-center text-[#0E6B4E] flex-shrink-0">
+<i class="w-4 h-4" data-lucide="message-circle"></i>
+</div>
+<div class="flex flex-col truncate">
+<span class="text-[11px] text-[#6B7280] leading-none mb-1">WhatsApp Number</span>
+<span class="text-[14px] text-[#111827] font-semibold leading-none truncate">+91 98765 43210</span>
+</div>
+</div>
+<button aria-label="Edit WhatsApp Number" class="text-slate-400 hover:text-slate-600 ml-2">
+<i class="w-4 h-4" data-lucide="pencil"></i>
+</button>
+</div>
+<!-- Row 3: Google Maps URL -->
+<div class="h-[58px] border border-[#E5E7EB] rounded-[14px] px-3 py-2 flex items-center justify-between">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-full bg-[#E6F8F0] flex items-center justify-center text-[#0E6B4E] flex-shrink-0">
+<i class="w-4 h-4" data-lucide="link"></i>
+</div>
+<div class="flex flex-col truncate">
+<span class="text-[11px] text-[#6B7280] leading-none mb-1">Google Maps URL</span>
+<span class="text-[13px] text-[#111827] font-normal leading-none truncate">https://maps.app.goo.gl/abc123xyz</span>
+</div>
+</div>
+<button aria-label="Edit Google Maps URL" class="text-slate-400 hover:text-slate-600 ml-2">
+<i class="w-4 h-4" data-lucide="pencil"></i>
+</button>
+</div>
+</div>
+</section>
+<!-- END: CardDirectContact -->
+<!-- BEGIN: CardAmenities -->
+<section class="bg-white rounded-[20px] p-4 shadow-sm" data-purpose="amenities-card">
+<!-- Section Header -->
+<div class="flex items-center mb-[14px]">
+<div class="w-10 h-10 rounded-full bg-[#E6F8F0] flex items-center justify-center flex-shrink-0 text-[#0E6B4E]">
+<i class="w-5 h-5" data-lucide="layout-grid"></i>
+</div>
+<div class="ml-3">
+<h2 class="text-[#111827] text-[17px] font-bold leading-tight">Amenities</h2>
+<p class="text-[#6B7280] text-[12px] leading-tight mt-0.5">Select available facilities at your venue</p>
+</div>
+</div>
+<!-- 2x3 Grid of Amenities -->
+<div class="grid grid-cols-3 gap-2">
+<!-- Item 1: Floodlights (Active) -->
+<div class="h-11 rounded-[12px] bg-[#0E6B4E] px-2.5 flex items-center justify-between text-white cursor-pointer select-none">
+<div class="flex items-center gap-1.5 overflow-hidden">
+<i class="w-4 h-4 flex-shrink-0" data-lucide="lightbulb"></i>
+<span class="text-[11px] font-medium truncate">Floodlights</span>
+</div>
+<div class="w-4 h-4 rounded-full bg-white flex items-center justify-center flex-shrink-0 ml-1">
+<i class="w-2.5 h-2.5 text-[#0E6B4E] stroke-[3]" data-lucide="check"></i>
+</div>
+</div>
+<!-- Item 2: Parking (Inactive) -->
+<div class="h-11 rounded-[12px] bg-[#F8FAFC] border border-[#E5E7EB] px-2.5 flex items-center justify-between text-[#111827] cursor-pointer select-none">
+<div class="flex items-center gap-1.5 overflow-hidden">
+<i class="w-4 h-4 text-[#0E6B4E] flex-shrink-0" data-lucide="car"></i>
+<span class="text-[11px] font-medium text-slate-800 truncate">Parking</span>
+</div>
+<div class="w-4 h-4 rounded-full border border-slate-300 flex-shrink-0 ml-1"></div>
+</div>
+<!-- Item 3: Drinking Water (Active) -->
+<div class="h-11 rounded-[12px] bg-[#0E6B4E] px-2 flex items-center justify-between text-white cursor-pointer select-none">
+<div class="flex items-center gap-1 overflow-hidden">
+<i class="w-4 h-4 flex-shrink-0" data-lucide="droplet"></i>
+<span class="text-[11px] font-medium truncate">Drinking Water</span>
+</div>
+<div class="w-4 h-4 rounded-full bg-white flex items-center justify-center flex-shrink-0 ml-1">
+<i class="w-2.5 h-2.5 text-[#0E6B4E] stroke-[3]" data-lucide="check"></i>
+</div>
+</div>
+<!-- Item 4: Washroom (Active) -->
+<div class="h-11 rounded-[12px] bg-[#0E6B4E] px-2.5 flex items-center justify-between text-white cursor-pointer select-none">
+<div class="flex items-center gap-1.5 overflow-hidden">
+<i class="w-4 h-4 flex-shrink-0" data-lucide="users"></i>
+<span class="text-[11px] font-medium truncate">Washroom</span>
+</div>
+<div class="w-4 h-4 rounded-full bg-white flex items-center justify-center flex-shrink-0 ml-1">
+<i class="w-2.5 h-2.5 text-[#0E6B4E] stroke-[3]" data-lucide="check"></i>
+</div>
+</div>
+<!-- Item 5: Changing Room (Inactive) -->
+<div class="h-11 rounded-[12px] bg-[#F8FAFC] border border-[#E5E7EB] px-2 flex items-center justify-between text-[#111827] cursor-pointer select-none">
+<div class="flex items-center gap-1 overflow-hidden">
+<i class="w-4 h-4 text-[#0E6B4E] flex-shrink-0" data-lucide="shirt"></i>
+<span class="text-[11px] font-medium text-slate-800 truncate">Changing Room</span>
+</div>
+<div class="w-4 h-4 rounded-full border border-slate-300 flex-shrink-0 ml-1"></div>
+</div>
+<!-- Item 6: First Aid (Inactive) -->
+<div class="h-11 rounded-[12px] bg-[#F8FAFC] border border-[#E5E7EB] px-2.5 flex items-center justify-between text-[#111827] cursor-pointer select-none">
+<div class="flex items-center gap-1.5 overflow-hidden">
+<i class="w-4 h-4 text-[#0E6B4E] flex-shrink-0" data-lucide="briefcase-medical"></i>
+<span class="text-[11px] font-medium text-slate-800 truncate">First Aid</span>
+</div>
+<div class="w-4 h-4 rounded-full border border-slate-300 flex-shrink-0 ml-1"></div>
+</div>
+</div>
+</section>
+<!-- END: CardAmenities -->
+<!-- BEGIN: CardDefaultTurfPhotos -->
+<section class="bg-white rounded-[20px] p-4 shadow-sm" data-purpose="turf-photos-card">
+<!-- Section Header -->
+<div class="flex items-center mb-[14px]">
+<div class="w-10 h-10 rounded-full bg-[#E6F8F0] flex items-center justify-center flex-shrink-0 text-[#0E6B4E]">
+<i class="w-5 h-5" data-lucide="image"></i>
+</div>
+<div class="ml-3">
+<h2 class="text-[#111827] text-[17px] font-bold leading-tight">Default Turf Photos</h2>
+<p class="text-[#6B7280] text-[12px] leading-tight mt-0.5">These will be shown to customers as gallery/hero content</p>
+</div>
+</div>
+<!-- 5-Column Thumbnail Row -->
+<div class="grid grid-cols-5 gap-1.5 h-[86px]">
+<!-- Thumbnail 1: Turf View -->
+<div class="relative rounded-[10px] overflow-hidden group">
+<img alt="Turf View" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuArmB3w61r0GCzwXzyjZPVWmDJkIsc3Y_1u8tagqPaH3a6kGTGPIUOqgWIs4n8Mfo67rhX3KM0-A_FYL6afjDFILhlc-ooG5PZ9f6gotj7gmxSD6rY5qcxvfTT6-aJndJNJtgq_oJoL0CDk4kQ2R3TnDV-PBxE1omqe_mh9EO-WtPnvIbUDvTYZi8uh_UK5EAdXIBHCd1bq7O5Ux1gyZd7KGZAAYGQfKvl4X9etFE7TPIYiPSs8dvy1"/>
+<!-- Delete Button -->
+<button aria-label="Delete Turf View" class="absolute top-1 right-1 w-4 h-4 rounded-full bg-black/60 flex items-center justify-center text-white">
+<i class="w-2.5 h-2.5" data-lucide="trash-2"></i>
+</button>
+<!-- Label Overlay -->
+<div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent py-1 px-1">
+<p class="text-[9px] text-white font-medium truncate text-center">Turf View</p>
+</div>
+</div>
+<!-- Thumbnail 2: Goal Post -->
+<div class="relative rounded-[10px] overflow-hidden group">
+<img alt="Goal Post" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiTcjijnFPNqBHC36uU-8-0ucv4Lo4zhsHzlFPQIgWE1hsnHQ2jlTBmiCjSAwRkTP3mdlAwA7sGoq7OnPjdUTghqUJtCNnzQovQfAq3Y1TUKAKCc9AFm0ibx3ymLT6BIF3QAQhhRmB9dGXjb_BsDnibACyooYz8VAZe23RhLUwIqKRw8npgmcI24OnVEdiDB9qysyK9bxMG60jTXNnFlocx-Lgk8OKK8qnll5qHms3iuo37CMow31b"/>
+<!-- Delete Button -->
+<button aria-label="Delete Goal Post" class="absolute top-1 right-1 w-4 h-4 rounded-full bg-black/60 flex items-center justify-center text-white">
+<i class="w-2.5 h-2.5" data-lucide="trash-2"></i>
+</button>
+<!-- Label Overlay -->
+<div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent py-1 px-1">
+<p class="text-[9px] text-white font-medium truncate text-center">Goal Post</p>
+</div>
+</div>
+<!-- Thumbnail 3: Night Play -->
+<div class="relative rounded-[10px] overflow-hidden group">
+<img alt="Night Play" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGtbgRHNWM0JglQc6fd2SVR6rl3xWD6ke-OKhQiuusntscDMUKtMYr2R66h3mrNqLqHnUQDWnzdQufzwzyyoEnu4noAY5NG6zaHkIIwF2kuvaRqaKm8KwujqIaTsd1J_3UsmjN6KRR-0yr1RDviTYyPh_E4PDxNIfBYN3TL3wjDmWjmRJEZGWH5dpLJ5aAQPMbfYhVfZeB-JOXGjzfQzjpoy-bvG8EEy_mmt6yBRRZ5ghkvigjd0Q7"/>
+<!-- Delete Button -->
+<button aria-label="Delete Night Play" class="absolute top-1 right-1 w-4 h-4 rounded-full bg-black/60 flex items-center justify-center text-white">
+<i class="w-2.5 h-2.5" data-lucide="trash-2"></i>
+</button>
+<!-- Label Overlay -->
+<div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent py-1 px-1">
+<p class="text-[9px] text-white font-medium truncate text-center">Night Play</p>
+</div>
+</div>
+<!-- Thumbnail 4: Facilities -->
+<div class="relative rounded-[10px] overflow-hidden group">
+<img alt="Facilities" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEkeCPCH_IDdZZGTs3-hRJZweaw1VcxohJqXmO40onU0qLivBaMW4uA_Q-IR8ZOfFu7qyegIYM1jzvd8qIi_EloYDsEq7d1MElJEU2TOvQP1F8QPcFqhgyOdoT4o-0RUJ2ZWoC89uQ8gYiFq0gOeN22j1YSPvi7hG9qqGHSzMIcyzRdKwdbzGcXp7yorhT574YOVgkPCxkrukd8_YssIj7drSYtmmbVX7YyZZSm7a6lWI9CnzWltrz"/>
+<!-- Delete Button -->
+<button aria-label="Delete Facilities" class="absolute top-1 right-1 w-4 h-4 rounded-full bg-black/60 flex items-center justify-center text-white">
+<i class="w-2.5 h-2.5" data-lucide="trash-2"></i>
+</button>
+<!-- Label Overlay -->
+<div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent py-1 px-1">
+<p class="text-[9px] text-white font-medium truncate text-center">Facilities</p>
+</div>
+</div>
+<!-- Thumbnail 5: Add Photo Box -->
+<button aria-label="Add Photo" class="rounded-[10px] border border-dashed border-[#CBD5E1] bg-[#F8FAFC] flex flex-col items-center justify-center p-1 hover:border-[#10B981] transition-colors">
+<div class="w-7 h-7 rounded-full bg-[#E6F8F0] flex items-center justify-center text-[#0E6B4E] mb-1">
+<i class="w-4 h-4 stroke-[2.5]" data-lucide="plus"></i>
+</div>
+<span class="text-[9px] text-[#111827] font-semibold leading-none">Add Photo</span>
+</button>
+</div>
+</section>
+<!-- END: CardDefaultTurfPhotos -->
+<!-- BEGIN: BottomInfoBanner -->
+<footer class="bg-[#0A261C] border border-[#144936] rounded-[14px] px-3.5 py-3 flex items-center" data-purpose="info-banner">
+<!-- Info Icon -->
+<div class="text-white flex-shrink-0">
+<i class="w-5 h-5" data-lucide="info"></i>
+</div>
+<!-- Vertical Divider -->
+<div class="w-px h-6 bg-[#1F4D3C] mx-3 flex-shrink-0"></div>
+<!-- Explanatory Text -->
+<p class="text-[#8BA397] text-[11px] leading-snug">
+          This information updates customer <strong class="text-white font-semibold">Contact, Location,</strong> and fallback <strong class="text-white font-semibold">Gallery/Hero content</strong> for your venue.
+        </p>
+</footer>
+<!-- END: BottomInfoBanner -->
+</div>
+</main>
+<!-- END: MobileDeviceFrame -->
+<!-- Icon Initialization Script -->
+<script data-purpose="lucide-initialization">
+    lucide.createIcons();
+  </script>
+</body></html>

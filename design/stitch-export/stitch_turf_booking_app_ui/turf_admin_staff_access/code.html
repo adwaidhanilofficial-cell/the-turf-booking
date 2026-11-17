@@ -1,0 +1,308 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+<title>TURF Admin — Staff &amp; Access</title>
+<!-- Google Fonts: Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS v3 with forms & container queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              bg: '#06130D',
+              surfaceDark: '#0C2419',
+              inputBg: '#11261C',
+              inputBorder: '#1F3A2F',
+              primary: '#0D8A56',
+              primaryHover: '#0a7548',
+              mint: '#A7F3D0',
+              mintDark: '#064E3B',
+              activeGreen: '#10B981',
+            }
+          }
+        }
+      }
+    }
+  </script>
+<!-- Base Custom Styles -->
+<style data-purpose="base-resets">
+    body {
+      background-color: #06130D;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      margin: 0;
+      padding: 0;
+    }
+    /* Hide scrollbars while allowing touch scrolling */
+    ::-webkit-scrollbar {
+      display: none;
+    }
+    * {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+  </style>
+</head>
+<body class="bg-brand-bg text-white min-h-screen flex justify-center selection:bg-emerald-800 selection:text-white" style="background-color: rgb(0, 0, 0);">
+<!-- Mobile Viewport Wrapper (390px width context) -->
+<main class="w-full max-w-[390px] min-h-screen px-4 pt-4 pb-8 flex flex-col gap-4" data-purpose="mobile-screen-container">
+<!-- BEGIN: TopHeader -->
+<header class="flex items-center gap-3.5 pt-1" data-purpose="header-section">
+<!-- Back Button -->
+<button aria-label="Go back" class="w-10 h-10 rounded-full bg-[#11261E] border border-[#1F3A2F] flex items-center justify-center shrink-0 active:scale-95 transition-transform" type="button">
+<svg class="w-4 h-4 text-white stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M15.75 19.5L8.25 12l7.5-7.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- Title Stack -->
+<div class="flex flex-col justify-center">
+<h1 class="text-[18px] font-bold text-white tracking-tight leading-snug">Staff &amp; Access</h1>
+<p class="text-[12px] text-gray-400 font-normal leading-tight">Manage team members and their access</p>
+</div>
+</header>
+<!-- END: TopHeader -->
+<!-- BEGIN: MainSegmentedNavigation -->
+<nav aria-label="Staff and Access tabs" class="bg-[#0C2419] p-1 rounded-xl flex items-center" data-purpose="segmented-tabs">
+<!-- Active Tab: Staff Members -->
+<button class="flex-1 py-2 px-3 text-center bg-[#A7F3D0] text-[#064E3B] text-[13px] font-bold rounded-lg shadow-sm transition-all" type="button">
+        Staff Members
+      </button>
+<!-- Inactive Tab: Access Roles -->
+<button class="flex-1 py-2 px-3 text-center text-gray-300 hover:text-white text-[13px] font-medium transition-colors" type="button">
+        Access Roles
+      </button>
+</nav>
+<!-- END: MainSegmentedNavigation -->
+<!-- BEGIN: SearchAndFilterRow -->
+<section class="flex items-center gap-2.5" data-purpose="search-filter-controls">
+<!-- Search Input Box -->
+<div class="relative flex-1 flex items-center">
+<div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+<!-- Magnifying glass icon -->
+<svg class="w-4 h-4 text-gray-400 stroke-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<input class="w-full h-[42px] bg-[#11261C] border border-[#1F3A2F] text-white text-[13px] placeholder:text-gray-400 rounded-[10px] pl-10 pr-3.5 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors" placeholder="Search staff by name or phone..." type="search">
+</div>
+<!-- Filter Button -->
+<button aria-label="Filter records" class="w-[42px] h-[42px] bg-white text-[#111827] rounded-[10px] flex items-center justify-center shrink-0 active:scale-95 transition-transform shadow-sm" type="button">
+<!-- Funnel Icon -->
+<svg class="w-4 h-4 fill-none stroke-current stroke-2" viewBox="0 0 24 24">
+<path d="M3 4.5h18m-14 7h10m-7 7h4" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</section>
+<!-- END: SearchAndFilterRow -->
+<!-- BEGIN: PrimaryCTA -->
+<section data-purpose="action-cta">
+<button class="w-full h-[44px] bg-[#0D8A56] hover:bg-[#0b784b] active:scale-[0.99] transition-all text-white font-bold text-[15px] rounded-[10px] flex items-center justify-center gap-1.5 shadow-md" type="button">
+<span class="text-lg leading-none font-semibold mb-0.5">+</span>
+<span class="">Add Staff</span>
+</button>
+</section>
+<!-- END: PrimaryCTA -->
+<!-- BEGIN: ActiveStaffSection -->
+<section class="flex flex-col mt-0.5" data-purpose="active-staff-list">
+<!-- Section Header -->
+<div class="flex items-center justify-between py-1 mb-2.5">
+<div class="flex items-center gap-2">
+<!-- Active Green Indicator -->
+<span class="w-2 h-2 rounded-full bg-[#10B981] inline-block"></span>
+<span class="text-[14px] font-bold text-white tracking-tight">Active Staff (4)</span>
+</div>
+<!-- Collapse/Expand Arrow -->
+<button aria-label="Toggle Active Staff" class="text-white p-1" type="button">
+<svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M4.5 15.75l7.5-7.5 7.5 7.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+<!-- White Card Container -->
+<div class="bg-white rounded-[16px] px-4 py-1 shadow-sm flex flex-col divide-y divide-[#F1F5F9]">
+<!-- Staff Member 1: Alan Shaji -->
+<div class="py-3 flex items-center justify-between" data-purpose="staff-item">
+<div class="flex items-center gap-3">
+<!-- Avatar -->
+<div class="w-[42px] h-[42px] rounded-full bg-[#D1FAE5] text-[#065F46] font-bold text-[14px] flex items-center justify-center shrink-0">
+              AS
+            </div>
+<!-- Staff Details -->
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="text-[14.5px] font-bold text-[#111827] leading-tight">Alan Shaji</span>
+<span class="bg-[#D1FAE5] text-[#065F46] text-[11px] font-semibold px-2 py-0.5 rounded-[6px] leading-tight">Admin</span>
+</div>
+<span class="text-[12.5px] text-[#6B7280] font-normal leading-tight mt-0.5">+91 98765 43210</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
+<span class="text-[11.5px] text-[#6B7280]">Last active: Today, 6:20 PM</span>
+</div>
+</div>
+</div>
+<!-- More Options Menu -->
+<button aria-label="Options for Alan Shaji" class="text-[#6B7280] hover:text-[#111827] p-1.5" type="button">
+<svg class="w-4 h-4 fill-currentColor" viewBox="0 0 24 24">
+<path d="M12 7a2 2 0 100-4 2 2 0 000 4zm0 7a2 2 0 100-4 2 2 0 000 4zm0 7a2 2 0 100-4 2 2 0 000 4z"></path>
+</svg>
+</button>
+</div>
+<!-- Staff Member 2: Rahul K -->
+<div class="py-3 flex items-center justify-between" data-purpose="staff-item">
+<div class="flex items-center gap-3">
+<!-- Avatar -->
+<div class="w-[42px] h-[42px] rounded-full bg-[#EFF6FF] text-[#1E40AF] font-bold text-[14px] flex items-center justify-center shrink-0">
+              RK
+            </div>
+<!-- Staff Details -->
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="text-[14.5px] font-bold text-[#111827] leading-tight">Rahul K</span>
+<span class="bg-[#DBEAFE] text-[#1D4ED8] text-[11px] font-semibold px-2 py-0.5 rounded-[6px] leading-tight">Manager</span>
+</div>
+<span class="text-[12.5px] text-[#6B7280] font-normal leading-tight mt-0.5">+91 98765 43211</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
+<span class="text-[11.5px] text-[#6B7280]">Last active: Today, 4:12 PM</span>
+</div>
+</div>
+</div>
+<!-- More Options Menu -->
+<button aria-label="Options for Rahul K" class="text-[#6B7280] hover:text-[#111827] p-1.5" type="button">
+<svg class="w-4 h-4 fill-currentColor" viewBox="0 0 24 24">
+<path d="M12 7a2 2 0 100-4 2 2 0 000 4zm0 7a2 2 0 100-4 2 2 0 000 4zm0 7a2 2 0 100-4 2 2 0 000 4z"></path>
+</svg>
+</button>
+</div>
+<!-- Staff Member 3: Sreerag N -->
+<div class="py-3 flex items-center justify-between" data-purpose="staff-item">
+<div class="flex items-center gap-3">
+<!-- Avatar -->
+<div class="w-[42px] h-[42px] rounded-full bg-[#F1F5F9] text-[#334155] font-bold text-[14px] flex items-center justify-center shrink-0">
+              SN
+            </div>
+<!-- Staff Details -->
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="text-[14.5px] font-bold text-[#111827] leading-tight">Sreerag N</span>
+<span class="bg-[#E2E8F0] text-[#475569] text-[11px] font-semibold px-2 py-0.5 rounded-[6px] leading-tight">Staff</span>
+</div>
+<span class="text-[12.5px] text-[#6B7280] font-normal leading-tight mt-0.5">+91 98765 43212</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
+<span class="text-[11.5px] text-[#6B7280]">Last active: Today, 1:08 PM</span>
+</div>
+</div>
+</div>
+<!-- More Options Menu -->
+<button aria-label="Options for Sreerag N" class="text-[#6B7280] hover:text-[#111827] p-1.5" type="button">
+<svg class="w-4 h-4 fill-currentColor" viewBox="0 0 24 24">
+<path d="M12 7a2 2 0 100-4 2 2 0 000 4zm0 7a2 2 0 100-4 2 2 0 000 4zm0 7a2 2 0 100-4 2 2 0 000 4z"></path>
+</svg>
+</button>
+</div>
+<!-- Staff Member 4: Midhun V -->
+<div class="py-3 flex items-center justify-between" data-purpose="staff-item">
+<div class="flex items-center gap-3">
+<!-- Avatar -->
+<div class="w-[42px] h-[42px] rounded-full bg-[#F1F5F9] text-[#334155] font-bold text-[14px] flex items-center justify-center shrink-0">
+              MV
+            </div>
+<!-- Staff Details -->
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="text-[14.5px] font-bold text-[#111827] leading-tight">Midhun V</span>
+<span class="bg-[#E2E8F0] text-[#475569] text-[11px] font-semibold px-2 py-0.5 rounded-[6px] leading-tight">Staff</span>
+</div>
+<span class="text-[12.5px] text-[#6B7280] font-normal leading-tight mt-0.5">+91 98765 43213</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
+<span class="text-[11.5px] text-[#6B7280]">Last active: 22 Oct, 9:15 PM</span>
+</div>
+</div>
+</div>
+<!-- More Options Menu -->
+<button aria-label="Options for Midhun V" class="text-[#6B7280] hover:text-[#111827] p-1.5" type="button">
+<svg class="w-4 h-4 fill-currentColor" viewBox="0 0 24 24">
+<path d="M12 7a2 2 0 100-4 2 2 0 000 4zm0 7a2 2 0 100-4 2 2 0 000 4zm0 7a2 2 0 100-4 2 2 0 000 4z"></path>
+</svg>
+</button>
+</div>
+</div>
+</section>
+<!-- END: ActiveStaffSection -->
+<!-- BEGIN: PendingInvitesSection -->
+<section class="flex flex-col" data-purpose="pending-invites-list">
+<!-- Section Header -->
+<div class="flex items-center justify-between py-1 mb-2.5">
+<div class="flex items-center gap-2">
+<!-- Pending Lavender/Blue Indicator -->
+<span class="w-2 h-2 rounded-full bg-[#93C5FD] inline-block"></span>
+<span class="text-[14px] font-bold text-white tracking-tight">Pending Invites (1)</span>
+</div>
+<!-- Collapse/Expand Arrow -->
+<button aria-label="Toggle Pending Invites" class="text-white p-1" type="button">
+<svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M4.5 15.75l7.5-7.5 7.5 7.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+<!-- Pending Card -->
+<div class="bg-white rounded-[16px] px-4 py-3 shadow-sm flex items-center justify-between" data-purpose="pending-item">
+<div class="flex items-center gap-3">
+<!-- Avatar -->
+<div class="w-[42px] h-[42px] rounded-full bg-[#F1F5F9] text-[#334155] font-bold text-[14px] flex items-center justify-center shrink-0">
+            AK
+          </div>
+<!-- Details -->
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="text-[14.5px] font-bold text-[#111827] leading-tight">Akash K</span>
+<span class="bg-[#FEF3C7] text-[#D97706] text-[11px] font-semibold px-2 py-0.5 rounded-[6px] leading-tight">Pending</span>
+</div>
+<span class="text-[11.5px] text-[#6B7280] font-normal leading-tight mt-1">Invited 25 Oct 2026, 5:30 PM</span>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-2">
+<button class="bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB] text-[12px] font-semibold px-3 py-1.5 rounded-[8px] hover:bg-[#dbeafe] active:scale-95 transition-all" type="button">
+            Resend
+          </button>
+<button aria-label="Options for Akash K" class="text-[#6B7280] hover:text-[#111827] p-1" type="button">
+<svg class="w-4 h-4 fill-currentColor" viewBox="0 0 24 24">
+<path d="M12 7a2 2 0 100-4 2 2 0 000 4zm0 7a2 2 0 100-4 2 2 0 000 4zm0 7a2 2 0 100-4 2 2 0 000 4z"></path>
+</svg>
+</button>
+</div>
+</div>
+</section>
+<!-- END: PendingInvitesSection -->
+<!-- BEGIN: InactiveStaffSection -->
+<section data-purpose="inactive-staff-collapsed">
+<button aria-label="Toggle Inactive Staff section" class="w-full bg-[#0C2419] rounded-[12px] px-4 py-3.5 flex items-center justify-between active:bg-[#102d20] transition-colors" type="button">
+<div class="flex items-center gap-2">
+<!-- Inactive Dot -->
+<span class="w-2 h-2 rounded-full bg-[#6B7280] inline-block"></span>
+<span class="text-[14px] font-bold text-white tracking-tight">Inactive Staff (1)</span>
+</div>
+<!-- Down Chevron for collapsed state -->
+<svg class="w-4 h-4 text-white stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M19.5 8.25l-7.5 7.5-7.5-7.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</section>
+<!-- END: InactiveStaffSection -->
+</main>
+
+
+</body></html>

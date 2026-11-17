@@ -3,7 +3,8 @@ import { resolve } from 'node:path';
 import { load } from 'cheerio';
 
 export const designSources = {
-  home: '01-home.html',
+  home: '../stitch/customer-home-selected.html',
+  'scan-qr': '../stitch-export/stitch_turf_booking_app_ui/turf_customer_qr_scanner_check_in/code.html',
   'date-time': '02-date-time.html',
   'customer-details': '03-customer-details.html',
   'review-booking': '04-review-booking.html',
@@ -20,6 +21,26 @@ export function sourceHtml(page) {
 export function integratedHtml(page) {
   const $ = load(sourceHtml(page));
   $('body').attr('data-page', page);
+  if (page === 'home') {
+    $('script').remove();
+    const empty = load(
+      readFileSync(resolve('design/stitch-export/stitch_turf_booking_app_ui/turf_customer_homepage_empty_booking_shootout_refined/code.html'), 'utf8'),
+    );
+    const emptyBooking = empty('main section').filter((_, section) =>
+      empty(section).text().includes('No Upcoming Booking'),
+    ).first().html();
+    if (emptyBooking) $('body').append(`<template id="stitch-empty-booking">${emptyBooking}</template>`);
+    $('head').append('<style>html[data-loading] body{visibility:hidden}</style>');
+    $('html').attr('data-loading', '');
+    $('body').append('<script type="module" src="/src/main.js"></script>');
+    return $.html();
+  }
+  if (page === 'scan-qr') {
+    $('script').remove();
+    $('meta[name="viewport"]').attr('content', 'width=device-width, initial-scale=1');
+    $('body').append('<script type="module" src="/src/pages/stitch-scan.js"></script>');
+    return $.html();
+  }
   if (page === 'booking-checking') {
     $('meta[http-equiv]').remove();
     const content = $('#turf-booking-preview').clone();

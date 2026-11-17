@@ -3,7 +3,7 @@ import { bookingStart } from './finance.js';
 import './customer-profile.css';
 import { operationsSource } from './operations-source.js';
 import { operationShell, actionForm, formAction, unavailable } from './operations-ui.js';
-import { esc, money, field, area } from './ui.js';
+import { esc, money, field, area, modal } from './ui.js';
 import { timeRange } from './bookings-model.js';
 import { received } from './finance.js';
 import { adminUrl, backLink } from './navigation.js';
@@ -32,6 +32,15 @@ export async function bookingDetailPage(id, { preview = false, editor = '' } = {
     u.searchParams.set('return', returnPath);
     return u.pathname + u.search;
   };
+  if (editor === 'edit') {
+    await bookingDetailView(source, data, b, { preview, editUrl, profileURL });
+    modal('Edit Booking', `${field('Customer name', 'name', b.customer_name, 'text', 'required minlength="2" maxlength="100"')}${field('Players', 'players', b.players, 'number', 'required min="2" max="30"')}${area('Notes', 'notes', b.notes || '')}<p>Payment history stays unchanged. Use Reschedule to change dates and available times.</p>`, async values => {
+      if (!data.available) throw Error('Reconnect the existing database before saving.');
+      await source.edit(b, values);
+      location.href = backLink(route('bookings/' + id));
+    }, {label:'Save Changes'});
+    return;
+  }
   if (editor) {
     const reschedule = editor === 'reschedule';
     const app = operationShell(

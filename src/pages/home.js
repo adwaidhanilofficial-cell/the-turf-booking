@@ -1,18 +1,51 @@
 import initializeOriginalHome from 'virtual:design-script/home';
 import { managerPhone, supportSettings } from '../lib/config.js';
 import { navigate } from '../lib/navigation.js';
-import { getMyBookings, findBooking, isDemo } from '../services/bookings.js';
+import { getMyBookings, getNextUpcomingBooking, findBooking, isDemo } from '../services/bookings.js';
 import { saveReceipt } from '../lib/store.js';
-import { dateLabel, money } from '../lib/booking.js';
+import { dateLabel, money, escapeHtml, hourLabel } from '../lib/booking.js';
+import { VENUE } from '../lib/config.js';
+import '../styles/home-upcoming.css';
 
 export function initHome() {
   window.TURF_HOME_CONFIG = { bookingUrl: '/date-time/', managerPhone };
   initializeOriginalHome();
+  const upcomingHost = document.createElement('div');
+  upcomingHost.className = 'home-upcoming-host';
+  document.querySelector('.features')?.before(upcomingHost);
+  let upcomingRequest = 0;
+  async function refreshUpcoming() {
+    const request = ++upcomingRequest;
+    let booking = null;
+    try { booking = await getNextUpcomingBooking(); } catch { /* Keep private details hidden on error. */ }
+    if (request !== upcomingRequest) return;
+    upcomingHost.replaceChildren();
+    if (!booking) return;
+    const start = Number(booking.hours[0]);
+    const end = Number(booking.hours.at(-1)) + (booking.slotDuration || 60) / 60;
+    const date = new Date(booking.date+'T12:00:00+05:30');
+    const duration = (booking.durationMinutes || (end-start)*60)/60;
+    const section = document.createElement('section');
+    section.className = 'home-upcoming';
+    section.setAttribute('aria-label', 'Your upcoming booking');
+    section.innerHTML = `<div class="home-upcoming-heading"><h2>Your Upcoming Booking</h2><button type="button" data-upcoming-all>View All →</button></div><div class="home-upcoming-card"><div class="home-upcoming-date"><b>${new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',month:'short'}).format(date)}</b><strong>${date.getDate()}</strong><span>${new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',weekday:'short'}).format(date)}</span></div><div class="home-upcoming-info"><strong>${escapeHtml(VENUE.name)}</strong><span>${hourLabel(start)} – ${hourLabel(end)} · ${duration} ${duration===1?'hour':'hours'}</span><span>${Number(booking.customer?.players)||0} players</span><em>Confirmed</em></div><button type="button" class="home-upcoming-details" data-upcoming-detail>View Details →</button></div>`;
+    section.querySelector('[data-upcoming-all]').onclick = () => window.dispatchEvent(new Event('turf:my-booking'));
+    section.querySelector('[data-upcoming-detail]').onclick = () => {saveReceipt(booking);navigate('booking-confirmed');};
+    upcomingHost.append(section);
+  }
+  refreshUpcoming();
+  document.addEventListener('visibilitychange', () => {if(!document.hidden) refreshUpcoming();});
+  const upcomingTimer = window.setInterval(() => {if(!document.hidden) refreshUpcoming();},30000);
+  window.addEventListener('pagehide', () => window.clearInterval(upcomingTimer), {once:true});
   document.querySelectorAll('[data-action="scan"],a[href^="/admin"]').forEach((el) => el.remove());
   const profile = document.createElement('a');
   profile.href = '/profile/';
   profile.textContent = 'Profile';
   document.querySelector('#menu').append(profile);
+  const gallery = document.createElement('a');
+  gallery.href = '/gallery/';
+  gallery.textContent = 'Gallery';
+  document.querySelector('#menu').append(gallery);
   const myBookings = document.querySelector('#menu [data-action="my-booking"]');
   if (myBookings) myBookings.textContent = 'My Bookings';
   const help = document.createElement('button');

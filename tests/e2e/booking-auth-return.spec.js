@@ -15,10 +15,10 @@ test('signed-out customer silently signs in as guest and never visits auth or ad
   page,
 }) => {
   test.setTimeout(60000);
-  await mock(page, 'customer');
+  await mock(page, 'customer', { seedSession: false });
   const draft = guestDraft();
   await page.addInitScript((value) => {
-    localStorage.removeItem('sb-srdvbbnmkcymfejbnlzp-auth-token');
+    // A fresh browser context starts signed out; preserve the guest session across navigation.
     sessionStorage.setItem('turf.booking.draft.v1', JSON.stringify(value));
   }, draft);
   await page.route('**/rpc/get_booked_hours', (r) => r.fulfill({ json: [] }));
@@ -70,9 +70,9 @@ test('signed-out customer silently signs in as guest and never visits auth or ad
 });
 
 test('guest session failure stays on checking without showing success', async ({ page }) => {
-  await mock(page, 'customer');
+  await mock(page, 'customer', { seedSession: false });
   await page.addInitScript((draft) => {
-    localStorage.removeItem('sb-srdvbbnmkcymfejbnlzp-auth-token');
+    // A fresh browser context starts signed out; preserve the guest session across navigation.
     sessionStorage.setItem('turf.booking.draft.v1', JSON.stringify(draft));
   }, guestDraft());
   await page.route('**/rpc/get_booked_hours', (r) => r.fulfill({ json: [] }));

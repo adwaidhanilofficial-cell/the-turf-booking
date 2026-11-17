@@ -1,0 +1,240 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>TURF Admin — Add Staff Member (Step 2 of 4)</title>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Custom Font Import (Inter) -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style data-purpose="typography">
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+  </style>
+<style data-purpose="custom-layout">
+    /* Fix viewport to authentic mobile screen dimensions */
+    .mobile-frame {
+      width: 100%;
+      max-width: 390px;
+      min-height: 100vh;
+      background-color: #06130D;
+    }
+  </style>
+</head>
+<body class="bg-[#06130D] flex justify-center items-start min-h-screen p-0 m-0" style="background-color: rgb(0, 0, 0);">
+<!-- Mobile screen container (390px layout) -->
+<div class="mobile-frame flex flex-col justify-between text-white" data-purpose="mobile-viewport-container" style="background-color: rgb(0, 0, 0);">
+<!-- BEGIN: TopHeaderSection -->
+<header class="px-4 pt-5 pb-3">
+<!-- Navigation row with back button and screen title -->
+<div class="flex items-center gap-3.5">
+<!-- Circular dark green back button -->
+<button aria-label="Go back to step 1" class="w-[38px] h-[38px] flex items-center justify-center rounded-full bg-[#11261E] border border-[#1F3A2F] text-white active:scale-95 transition-transform" type="button">
+<svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+<polyline points="15 18 9 12 15 6"></polyline>
+</svg>
+</button>
+<!-- Title & Step label -->
+<div class="flex flex-col">
+<h1 class="text-[18px] font-bold text-white leading-tight">Add Staff Member</h1>
+<span class="text-[12px] font-medium text-[#6EE7B7] tracking-wide mt-0.5">Step 2 of 4</span>
+</div>
+</div>
+</header>
+<!-- END: TopHeaderSection -->
+<!-- BEGIN: HorizontalStepper -->
+<section aria-label="Registration Progress" class="px-5 pt-1 pb-4" data-purpose="stepper-indicator">
+<div class="relative flex items-center justify-between">
+<!-- Background connector lines container -->
+<div class="absolute top-[14px] left-[14px] right-[14px] flex items-center -z-0">
+<!-- Step 1 to 2 connector (Completed - Green) -->
+<div class="flex-1 h-[2px] bg-[#10B981]"></div>
+<!-- Step 2 to 3 connector (Inactive - Dark Green) -->
+<div class="flex-1 h-[2px] bg-[#1F3A2F]"></div>
+<!-- Step 3 to 4 connector (Inactive - Dark Green) -->
+<div class="flex-1 h-[2px] bg-[#1F3A2F]"></div>
+</div>
+<!-- Node 1: Completed (Details) -->
+<div class="flex flex-col items-center z-10">
+<div class="w-7 h-7 rounded-full bg-[#10B981] flex items-center justify-center shadow-[0_0_10px_rgba(16,185,129,0.3)]">
+<svg class="w-3.5 h-3.5 text-white stroke-[3]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+<polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+</div>
+<span class="text-[11px] font-medium text-[#94A3B8] mt-1.5 opacity-0">.</span>
+</div>
+<!-- Node 2: Active (Role) -->
+<div class="flex flex-col items-center z-10">
+<div class="w-7 h-7 rounded-full bg-[#10B981] text-white flex items-center justify-center font-bold text-[13px] shadow-[0_0_12px_rgba(16,185,129,0.4)] ring-2 ring-[#06130D]">
+            2
+          </div>
+<span class="text-[11px] font-semibold text-white mt-1.5 tracking-tight">Role</span>
+</div>
+<!-- Node 3: Upcoming (Permissions) -->
+<div class="flex flex-col items-center z-10">
+<div class="w-7 h-7 rounded-full bg-[#11261E] border border-[#1F3A2F] text-[#64748B] flex items-center justify-center font-semibold text-[13px]">
+            3
+          </div>
+<span class="text-[11px] font-medium text-[#64748B] mt-1.5 tracking-tight">Permissions</span>
+</div>
+<!-- Node 4: Upcoming (Review) -->
+<div class="flex flex-col items-center z-10">
+<div class="w-7 h-7 rounded-full bg-[#11261E] border border-[#1F3A2F] text-[#64748B] flex items-center justify-center font-semibold text-[13px]">
+            4
+          </div>
+<span class="text-[11px] font-medium text-[#64748B] mt-1.5 tracking-tight">Review</span>
+</div>
+</div>
+</section>
+<!-- END: HorizontalStepper -->
+<!-- BEGIN: MainContentCard -->
+<main class="flex-1 px-3 pb-3" data-purpose="role-selection-form">
+<div class="bg-white rounded-[20px] p-4 text-[#0F172A] shadow-xl flex flex-col justify-between min-h-[580px]">
+<div>
+<!-- Section Title & Subtitle -->
+<div class="mb-4">
+<h2 class="text-[18px] font-bold text-[#0F172A] tracking-tight">Select Role</h2>
+<p class="text-[13px] text-[#64748B] mt-0.5">Choose a role for this staff member</p>
+</div>
+<!-- Role Cards Stack -->
+<div aria-label="Staff Role Selection" class="space-y-3" role="radiogroup">
+<!-- Role Option 1: Admin (Unselected) -->
+<label class="block cursor-pointer">
+<input class="sr-only" name="staff_role" type="radio" value="admin">
+<div class="border-[1.5px] border-[#E2E8F0] rounded-[14px] p-3.5 bg-white transition-all hover:border-[#CBD5E1]">
+<!-- Top Row: Icon + Title & Unselected Radio -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<!-- Gold Crown Icon -->
+<span class="text-[#F59E0B] flex items-center justify-center w-5 h-5">
+<svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+<path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"></path>
+</svg>
+</span>
+<span class="text-[15px] font-bold text-[#0F172A]">Admin</span>
+</div>
+<!-- Radio Circle (Unchecked) -->
+<div class="w-5 h-5 rounded-full border-2 border-[#CBD5E1] bg-transparent"></div>
+</div>
+<!-- Description Text -->
+<p class="text-[12px] text-[#64748B] leading-relaxed mt-1.5 mb-2.5">
+                  Full access to all features including staff management
+                </p>
+<!-- Capability Chips -->
+<div class="flex flex-wrap gap-1.5">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#ECFDF5] text-[#065F46]">
+                    All Features
+                  </span>
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#ECFDF5] text-[#065F46]">
+                    Manage Staff
+                  </span>
+</div>
+</div>
+</label>
+<!-- Role Option 2: Manager (Selected) -->
+<label class="block cursor-pointer">
+<input checked="" class="sr-only" name="staff_role" type="radio" value="manager">
+<div class="border-2 border-[#0D8A56] rounded-[14px] p-3.5 bg-[#F0FDF4]/50 shadow-[0_2px_8px_rgba(13,138,86,0.08)]">
+<!-- Top Row: Icon + Title & Selected Radio -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<!-- Blue Team/Users Icon -->
+<span class="text-[#2563EB] flex items-center justify-center w-5 h-5">
+<svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+<path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"></path>
+</svg>
+</span>
+<span class="text-[15px] font-bold text-[#0F172A]">Manager</span>
+</div>
+<!-- Radio Circle (Checked with Emerald Inner Indicator) -->
+<div class="w-5 h-5 rounded-full border-2 border-[#0D8A56] flex items-center justify-center bg-white">
+<div class="w-2.5 h-2.5 rounded-full bg-[#0D8A56]"></div>
+</div>
+</div>
+<!-- Description Text -->
+<p class="text-[12px] text-[#475569] leading-relaxed mt-1.5 mb-2.5">
+                  Can manage bookings, payments and view reports
+                </p>
+<!-- Capability Chips -->
+<div class="flex flex-wrap gap-1.5">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#D1FAE5] text-[#065F46]">
+                    Bookings
+                  </span>
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#D1FAE5] text-[#065F46]">
+                    Payments
+                  </span>
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#D1FAE5] text-[#065F46]">
+                    Reports
+                  </span>
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#D1FAE5] text-[#065F46]">
+                    Customer Management
+                  </span>
+</div>
+</div>
+</label>
+<!-- Role Option 3: Staff (Unselected) -->
+<label class="block cursor-pointer">
+<input class="sr-only" name="staff_role" type="radio" value="staff">
+<div class="border-[1.5px] border-[#E2E8F0] rounded-[14px] p-3.5 bg-white transition-all hover:border-[#CBD5E1]">
+<!-- Top Row: Icon + Title & Unselected Radio -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<!-- Slate Person Icon -->
+<span class="text-[#334155] flex items-center justify-center w-5 h-5">
+<svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+<path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path>
+</svg>
+</span>
+<span class="text-[15px] font-bold text-[#0F172A]">Staff</span>
+</div>
+<!-- Radio Circle (Unchecked) -->
+<div class="w-5 h-5 rounded-full border-2 border-[#CBD5E1] bg-transparent"></div>
+</div>
+<!-- Description Text -->
+<p class="text-[12px] text-[#64748B] leading-relaxed mt-1.5 mb-2.5">
+                  Limited access for daily operations
+                </p>
+<!-- Capability Chips -->
+<div class="flex flex-wrap gap-1.5">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#ECFDF5] text-[#065F46]">
+                    View Bookings
+                  </span>
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#ECFDF5] text-[#065F46]">
+                    Mark Payments
+                  </span>
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#ECFDF5] text-[#065F46]">
+                    Scan Check-in
+                  </span>
+</div>
+</div>
+</label>
+</div>
+</div>
+<!-- BEGIN: ActionButtons -->
+<!-- Footer navigation buttons inside card -->
+<div class="flex items-center gap-3 pt-6">
+<!-- Back Button -->
+<button class="w-[38%] h-12 rounded-xl bg-[#F1F5F9] text-[#0F172A] font-semibold text-[15px] hover:bg-[#E2E8F0] active:scale-[0.98] transition-all flex items-center justify-center" type="button">
+            Back
+          </button>
+<!-- Next Action Button -->
+<button class="w-[62%] h-12 rounded-xl bg-[#0D8A56] text-white font-semibold text-[15px] hover:bg-[#0B7548] active:scale-[0.98] shadow-[0_4px_12px_rgba(13,138,86,0.25)] transition-all flex items-center justify-center gap-1.5" type="button">
+<span class="">Next</span>
+<svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+<line x1="5" x2="19" y1="12" y2="12"></line>
+<polyline points="12 5 19 12 12 19"></polyline>
+</svg>
+</button>
+</div>
+<!-- END: ActionButtons -->
+</div>
+</main>
+<!-- END: MainContentCard -->
+</div>
+
+
+</body></html>

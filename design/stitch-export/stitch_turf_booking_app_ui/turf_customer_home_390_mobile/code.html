@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=390, initial-scale=1.0" name="viewport"/>
+<title>TURF Customer Home — 390 Mobile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-low": "#e7f8ed",
+            "on-tertiary-fixed-variant": "#454747",
+            "on-surface": "#111e18",
+            "on-primary-fixed": "#002111",
+            "on-surface-variant": "#3e4941",
+            "secondary-container": "#d4e7e0",
+            "on-primary-container": "#f6fff5",
+            "error": "#ba1a1a",
+            "surface-container": "#e2f2e7",
+            "surface-bright": "#edfdf2",
+            "inverse-on-surface": "#e5f5ea",
+            "on-secondary-fixed": "#0e1e1b",
+            "primary-container": "#008652",
+            "outline-variant": "#bdcabe",
+            "on-tertiary-fixed": "#1a1c1c",
+            "surface": "#edfdf2",
+            "primary-fixed-dim": "#71db9f",
+            "tertiary-container": "#737575",
+            "tertiary-fixed-dim": "#c6c6c7",
+            "outline": "#6e7a70",
+            "on-secondary-fixed-variant": "#394a45",
+            "secondary-fixed": "#d4e7e0",
+            "on-tertiary-container": "#fcfcfc",
+            "on-primary-fixed-variant": "#005230",
+            "surface-tint": "#006d42",
+            "surface-dim": "#ceded3",
+            "on-secondary": "#ffffff",
+            "on-error-container": "#93000a",
+            "error-container": "#ffdad6",
+            "on-background": "#111e18",
+            "tertiary": "#5a5c5c",
+            "tertiary-fixed": "#e2e2e2",
+            "surface-container-high": "#dcece1",
+            "primary": "#006a40",
+            "surface-container-highest": "#d6e6dc",
+            "background": "#edfdf2",
+            "surface-container-lowest": "#ffffff",
+            "secondary-fixed-dim": "#b8cbc4",
+            "secondary": "#51625d",
+            "on-error": "#ffffff",
+            "inverse-primary": "#71db9f",
+            "primary-fixed": "#8ef8ba",
+            "surface-variant": "#d6e6dc",
+            "on-primary": "#ffffff",
+            "inverse-surface": "#26332c",
+            "on-tertiary": "#ffffff",
+            "on-secondary-container": "#576863"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "gutter": "1rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "margin": "1.25rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "body-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-sm": ["10px", { "lineHeight": "14px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      width: 390px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      color: #111e18;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-white text-on-background antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Section: Clean white background hero -->
+<header class="bg-white px-margin py-space-md flex justify-between items-center w-full relative">
+<div class="text-headline-md font-headline-md font-extrabold text-primary">TURF</div>
+<button aria-label="Menu" class="p-2 text-on-surface hover:bg-surface-container rounded-lg transition-colors">
+<span class="material-symbols-outlined text-2xl">menu</span>
+</button>
+</header>
+<!-- Navigation Tabs -->
+<nav class="bg-white px-margin pb-space-md">
+<div class="flex gap-2 overflow-x-auto no-scrollbar py-1">
+<!-- Active Tab -->
+<a class="flex items-center gap-2 bg-primary-container text-on-primary-container font-label-md px-4 py-2 rounded-full shadow-sm shrink-0" href="#">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">sports_soccer</span>
+        Book a Turf
+      </a>
+<!-- Inactive Tabs -->
+<a class="flex items-center gap-2 bg-surface-container-low text-on-surface-variant font-label-md px-4 py-2 rounded-full shrink-0 hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined text-lg">location_on</span>
+        Location
+      </a>
+<a class="flex items-center gap-2 bg-surface-container-low text-on-surface-variant font-label-md px-4 py-2 rounded-full shrink-0 hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined text-lg">support_agent</span>
+        Contact
+      </a>
+<a class="flex items-center gap-2 bg-surface-container-low text-on-surface-variant font-label-md px-4 py-2 rounded-full shrink-0 hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined text-lg">calendar_month</span>
+        My Booking
+      </a>
+</div>
+</nav>
+<!-- Symmetrical Emerald Wave Divider -->
+<div class="w-full overflow-hidden leading-none bg-white">
+<svg class="block w-full h-4 text-[#0D8A56]" fill="none" viewbox="0 0 390 16" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 16H390V0C390 0 292.5 16 195 16C97.5 16 0 0 0 0V16Z" fill="currentColor"></path>
+</svg>
+</div>
+<!-- Announcement Section: Full-width dark nighttime turf maintenance banner -->
+<section class="relative bg-[#111e18] text-white px-margin py-space-lg overflow-hidden" style="background-image: url('https://lh3.googleusercontent.com/aida/AEtjO1Xg_cHFloKkCvf1NC5sbIG9iDdxoUvggqF4EnarbNuCTm0u2lbgXPsR9N23_NbHSn7xLxYrcbqREaFvXiBwtSStA2UuhAzygWVzX0i8maxGbRrasL4u187jbvmaafHVLtZ6uTpF3cC3xTi12JuDn2VdHZQbOdgDIEuS0ug8xDQMXwSYtfyEGUIVQtIclJFKQqAHHUI7FSYAFZe3-A0Au96zicT3S9UYbOT6Y7YZktSDnCVDjFXFSNo-M5s'); background-size: cover; background-position: center;">
+<div class="absolute inset-0 bg-gradient-to-r from-[#111e18]/95 via-[#111e18]/80 to-transparent"></div>
+<div class="relative z-10 flex flex-col items-start space-y-3">
+<span class="bg-error text-on-error font-label-sm px-2.5 py-1 rounded tracking-wide uppercase">ANNOUNCEMENT</span>
+<h2 class="font-headline-md text-white">
+<span class="block">Ground Closed</span>
+<span class="text-yellow-400">for Maintenance</span>
+</h2>
+<p class="font-body-sm text-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm">event</span>
+        October 1st, 2026 • Panchayath Ground Arena
+      </p>
+</div>
+</section>
+<!-- Content Sheet: Overlapping white rounded content sheet -->
+<main class="bg-white rounded-t-3xl -mt-4 relative z-20 px-margin pt-space-lg pb-24 space-y-6 shadow-lg">
+<!-- YOUR UPCOMING BOOKING -->
+<div class="space-y-3">
+<div class="flex justify-between items-center">
+<h3 class="font-headline-sm text-on-surface">YOUR UPCOMING BOOKING</h3>
+<span class="bg-surface-container-low text-primary font-label-sm px-2.5 py-1 rounded-full border border-primary/20">Confirmed</span>
+</div>
+<!-- Panchayath Ground Card in Soft Mint -->
+<div class="bg-surface p-4 rounded-xl border border-primary/10 space-y-3 shadow-sm">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-headline-sm text-on-surface">Panchayath Ground</h4>
+<p class="font-body-sm text-on-surface-variant">Oct 12 Sun, 6:00 PM - 8:00 PM</p>
+</div>
+<span class="material-symbols-outlined text-primary text-2xl">sports_soccer</span>
+</div>
+<div class="flex items-center gap-4 pt-1 border-t border-primary/10 font-body-sm text-on-surface-variant">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-base">schedule</span> 2 Hours
+          </span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-base">group</span> 8 Players
+          </span>
+</div>
+<button class="w-full bg-primary text-on-primary font-label-md py-2.5 rounded-lg flex items-center justify-center gap-1 hover:bg-primary-container transition-colors">
+          View Details
+          <span class="material-symbols-outlined text-base">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Gallery Section -->
+<div class="space-y-3">
+<div class="flex justify-between items-center">
+<h3 class="font-headline-sm text-on-surface">Gallery</h3>
+<a class="font-label-md text-primary flex items-center gap-1 hover:underline" href="#">
+          View All <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<!-- Thumbnail 1 -->
+<div class="space-y-1">
+<div class="aspect-square rounded-xl overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A square thumbnail of a soccer goalkeeper making a diving save at dusk on an illuminated football pitch, featuring a modern minimalist design with high-clarity layout, soft rounded surfaces, and vibrant emerald green accents against a clean white backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDspt5uPp7qKs7mu6oVk9xtkKlts4EIR5XAHjYxRDRH6GLFhUzxTMonpzPZWx09bkR0r0g1zw00M5Smpr_tfhCevTb6BY7zOZ3IppwBDITklNErA7DwvLZP3pZpCZ1wBfqOuZex4iFE0dBFVHsPnMt1KSMORGO0skyVq0mmhLzPXPHEf-zadEbIocCGuTmZIB0Y7-cEY_ZyQ99awUwer2toZ8hJnv4oObEHjhUGmdtOA17sWDrznrbHmQrukjYQlPPWLmCLYjxOEIc"/>
+</div>
+<span class="font-body-sm text-on-surface-variant block">Turf View</span>
+</div>
+<!-- Thumbnail 2 -->
+<div class="space-y-1">
+<div class="aspect-square rounded-xl overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A sharp, high quality square thumbnail of a nighttime football soccer match on synthetic turf under bright floodlights with players in action, styled with a modern minimalist aesthetic, crisp typographic hierarchy, and nature-inspired emerald green hues." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDklIOufAJvnDmunLyUTkolF53uJOvoAGaB__tS_m9XjKrHutF21Q2Shb3j1lo9pp7SX_rWONKYUyngyDe-YEO_2A1KkBi1py7qQUE4n-PLXu7VoT6Q4yW7hQ6Q6khflhlR1nvaSmRpD3MEEIQgU2WpNvIH5nsBaVoFihdfEAt2MuCslS9jHspDt-_MPeDtku_hi7IDW3P53RN0b6hQJztYuTGdZKzBLRkxg02Ol0L_gwWwk366TXqsOvPjIKzPh4XclvL658BHYPk"/>
+</div>
+<span class="font-body-sm text-on-surface-variant block">Goal Post</span>
+</div>
+<!-- Thumbnail 3 -->
+<div class="space-y-1">
+<div class="aspect-square rounded-xl overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A square thumbnail of a classic soccer football ball on a lush green artificial grass turf field with stadium lights, showcasing a vibrant, accessible, and energetic mobile-first experience with soft rounded surfaces and high-contrast accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDr5I0KXtOkwiT2XdR2FslqNjiYzbiAT7IycnGKPnY--tjd2oYFb41AmRVj29Ci5LStxSCd0Y1ke4_lbEOWqTaa6u__yGKv4PG2qFKBa6Bx2pLT5QsNX3IF5SYI0Nq8z9EBES6dohov-mMJezFxayMr-tfg9yH2-Fh6DNygrku_-xkhG_XUKTH_zQ9Pwzpmvb8frpe-rvULxHtdjrkkuAdU1fyf5gOeYhbS6nM9FrQ22Cue0vNk5730kXIaDKwVmq545OscHdcxCkU"/>
+</div>
+<span class="font-body-sm text-on-surface-variant block">Night Play</span>
+</div>
+<!-- Thumbnail 4 -->
+<div class="space-y-1">
+<div class="aspect-square rounded-xl overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A sharp, high quality square thumbnail of a football soccer goal post with green grass turf and evening lighting, designed with modern minimalist principles, featuring crisp layouts, generous whitespace, and soft emerald-tinted shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDf2nYMOldFLl3FOPciExsWzZlDqn85V-bGKDcxq972Cex3rsLO_P7sB3O0B0-PyT_EE-PWbBPqxbGOA2N2i-z6CEe4IDZG21il8ujEBXuBHUsrfyMf27SEghLYwRiUnvip4leI9-0hF-RpmWxQQUQ-dQnFDWEd8RiV2WZPq9jyM3Y7oZwrilsy0VHRcQgW1Hh3a-RqejHCyqq8PNc8bZnPJJ39TbiZoKKtfQ5OW7D8-sRNXiWpYmkPSDCRhaITGjr7829AfDd9Cs"/>
+</div>
+<span class="font-body-sm text-on-surface-variant block">Facilities</span>
+</div>
+</div>
+</div>
+<!-- Quick Actions Section -->
+<div class="space-y-3">
+<h3 class="font-headline-sm text-on-surface">Quick Actions</h3>
+<div class="space-y-2">
+<a class="flex items-center justify-between p-3.5 bg-surface-container-low rounded-xl hover:bg-surface-container transition-colors" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">event_available</span>
+<span class="font-body-md font-medium text-on-surface">Check Availability</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-3.5 bg-surface-container-low rounded-xl hover:bg-surface-container transition-colors" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">group_add</span>
+<span class="font-body-md font-medium text-on-surface">Book for Group</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-3.5 bg-surface-container-low rounded-xl hover:bg-surface-container transition-colors" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">bookmark</span>
+<span class="font-body-md font-medium text-on-surface">Saved Slots</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-3.5 bg-surface-container-low rounded-xl hover:bg-surface-container transition-colors" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">rule</span>
+<span class="font-body-md font-medium text-on-surface">Turf Rules</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">chevron_right</span>
+</a>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Shell) -->
+<div class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-margin py-space-sm bg-surface shadow-md">
+<!-- Home (Active) -->
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-2">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm">Home</span>
+</div>
+<!-- Bookings -->
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:bg-surface-container hover:text-on-surface rounded-full transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-xl">calendar_month</span>
+<span class="font-label-sm">Bookings</span>
+</div>
+<!-- Explore -->
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:bg-surface-container hover:text-on-surface rounded-full transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-xl">explore</span>
+<span class="font-label-sm">Explore</span>
+</div>
+<!-- Profile -->
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:bg-surface-container hover:text-on-surface rounded-full transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-xl">person</span>
+<span class="font-label-sm">Profile</span>
+</div>
+</div>
+</body></html>

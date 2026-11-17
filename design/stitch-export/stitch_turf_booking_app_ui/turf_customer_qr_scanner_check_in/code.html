@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=390, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>TURF - Scan QR Code</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-variant": "#d6e6dc",
+            "tertiary-fixed-dim": "#c6c6c7",
+            "on-primary": "#ffffff",
+            "error": "#ba1a1a",
+            "surface-container": "#e2f2e7",
+            "tertiary": "#5a5c5c",
+            "secondary": "#51625d",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-fixed": "#1a1c1c",
+            "surface-container-lowest": "#ffffff",
+            "surface": "#edfdf2",
+            "secondary-fixed": "#d4e7e0",
+            "primary-container": "#008652",
+            "inverse-primary": "#71db9f",
+            "on-secondary": "#ffffff",
+            "on-surface-variant": "#3e4941",
+            "outline-variant": "#bdcabe",
+            "on-secondary-fixed-variant": "#394a45",
+            "background": "#edfdf2",
+            "secondary-container": "#d4e7e0",
+            "tertiary-fixed": "#e2e2e2",
+            "on-error": "#ffffff",
+            "surface-container-low": "#e7f8ed",
+            "on-surface": "#111e18",
+            "on-secondary-fixed": "#0e1e1b",
+            "on-secondary-container": "#576863",
+            "on-primary-fixed-variant": "#005230",
+            "on-background": "#111e18",
+            "inverse-on-surface": "#e5f5ea",
+            "primary-fixed": "#8ef8ba",
+            "on-tertiary-fixed-variant": "#454747",
+            "surface-container-highest": "#d6e6dc",
+            "inverse-surface": "#26332c",
+            "surface-dim": "#ceded3",
+            "surface-bright": "#edfdf2",
+            "secondary-fixed-dim": "#b8cbc4",
+            "error-container": "#ffdad6",
+            "on-tertiary-container": "#fcfcfc",
+            "on-error-container": "#93000a",
+            "tertiary-container": "#737575",
+            "on-primary-fixed": "#002111",
+            "surface-tint": "#006d42",
+            "surface-container-high": "#dcece1",
+            "primary-fixed-dim": "#71db9f",
+            "outline": "#6e7a70",
+            "primary": "#006a40",
+            "on-primary-container": "#f6fff5"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "space-xs": "0.25rem",
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "gutter": "1rem",
+            "space-lg": "1.5rem",
+            "margin": "1.25rem",
+            "space-sm": "0.5rem"
+          },
+          fontFamily: {
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"]
+          },
+          fontSize: {
+            "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "label-lg": ["14px", { lineHeight: "20px", fontWeight: "600" }],
+            "body-sm": ["12px", { lineHeight: "16px", fontWeight: "400" }],
+            "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+            "headline-md": ["24px", { lineHeight: "32px", letterSpacing: "-0.01em", fontWeight: "700" }],
+            "label-md": ["12px", { lineHeight: "16px", fontWeight: "600" }],
+            "label-sm": ["10px", { lineHeight: "14px", fontWeight: "600" }],
+            "headline-sm": ["18px", { lineHeight: "24px", fontWeight: "600" }],
+            "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 22px;
+      line-height: 1;
+      display: inline-block;
+      text-transform: none;
+      letter-spacing: normal;
+      word-wrap: normal;
+      white-space: nowrap;
+      direction: ltr;
+    }
+
+    @keyframes scanAnimation {
+      0% {
+        top: 8px;
+        opacity: 0.15;
+      }
+      20% {
+        opacity: 0.95;
+      }
+      80% {
+        opacity: 0.95;
+      }
+      100% {
+        top: calc(100% - 10px);
+        opacity: 0.2;
+      }
+    }
+
+    @keyframes pulseAura {
+      0%, 100% {
+        opacity: 0.35;
+        transform: scale(0.98);
+      }
+      50% {
+        opacity: 0.65;
+        transform: scale(1.02);
+      }
+    }
+
+    .laser-beam {
+      animation: scanAnimation 2.4s ease-in-out infinite alternate;
+    }
+
+    .glow-aura {
+      animation: pulseAura 4s ease-in-out infinite;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-[#06130D] text-white antialiased flex justify-center items-center min-h-screen m-0 p-0 selection:bg-primary-container selection:text-white overflow-hidden">
+<!-- Mobile Viewport Canvas: exactly 390 CSS px, isolated web app companion -->
+<main class="relative w-[390px] h-[844px] max-h-screen bg-[#06130D] overflow-hidden flex flex-col justify-between select-none">
+<!-- Layer 0: Camera Feed Simulation & Stadium Floodlight Ambience -->
+<div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+<!-- High-res turf background simulating raw camera lens feed -->
+<div class="absolute inset-0 bg-cover bg-center scale-105 filter brightness-[0.45] contrast-[1.15] saturate-[1.25]" data-alt="Photorealistic first-person view of an outdoor emerald football turf pitch under dramatic night stadium floodlights. Soft athletic lens bokeh with dewy grass blades in the foreground and blurred bleachers in the distance. Atmospheric dark forest night tones, subtle organic camera grain, and gentle emerald light bleed designed for high-end sports app UI." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDG3NZWSgpRAzZ2MqdUcSQ9Su_FgHNK-0WoyYo8dJXPf2bWEpqM32-S6teQHcvtq7e3d3bCelRn2HESvyBmXEuSYs2rDDQZtec7atABUYZlJDPpskMu1wPifW-FiCuYbzh-kNYJ1ca6RnoncxfMYXSnKNB7rFKoB1DQ4EGhdvT4Fur2pW5-TZZuD7oKFaFcmqsCNyijUJL4Tq4ZDoRfrf3wG_k2S5UfBBN0RHg91zefhkuOLySEaN_OOUuyxeHGJjFZ7BILsXBp_uU')">
+</div>
+<!-- Subtle Stadium Night Floodlight Glow -->
+<div class="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 bg-primary-container/20 rounded-full blur-3xl glow-aura"></div>
+<div class="absolute bottom-10 -right-20 w-80 h-80 bg-primary/25 rounded-full blur-3xl"></div>
+<!-- Vignette and Optical Noise -->
+<div class="absolute inset-0 bg-radial from-transparent via-[#06130D]/40 to-[#06130D]/90"></div>
+</div>
+<!-- Scrim & Cutout Architecture -->
+<!-- Semi-transparent blackout frame with a centered square portal for QR scanning -->
+<div class="absolute inset-0 z-10 flex flex-col pointer-events-none">
+<!-- Top Scrim -->
+<div class="w-full bg-[#06130D]/65 h-[190px]"></div>
+<!-- Mid Row: Left Mask, Cutout (252px), Right Mask -->
+<div class="w-full h-[252px] flex">
+<div class="flex-1 bg-[#06130D]/65"></div>
+<div class="w-[252px] h-[252px] relative bg-transparent">
+<!-- Viewfinder Frame is anchored here -->
+</div>
+<div class="flex-1 bg-[#06130D]/65"></div>
+</div>
+<!-- Bottom Scrim -->
+<div class="w-full bg-[#06130D]/65 flex-1"></div>
+</div>
+<!-- Top Navigation Bar (Linear task context: standard destination nav suppressed per design spec) -->
+<header class="relative z-30 pt-4 px-margin w-full">
+<div class="flex items-center justify-between w-full h-14 px-3 rounded-full bg-[#0E1E1B]/80 backdrop-blur-md border border-white/10 shadow-lg">
+<!-- Back / Dismiss Action Button -->
+<button aria-label="Back to home" class="w-11 h-11 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/15 active:scale-95 text-white transition-all duration-150" onclick="window.history.back()" type="button">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+<!-- Centered Screen Title -->
+<div class="flex items-center space-x-1.5">
+<span class="material-symbols-outlined text-primary-fixed text-[20px]" data-icon="qr_code_scanner">qr_code_scanner</span>
+<h1 class="font-headline-sm text-headline-sm text-white font-bold tracking-tight">Scan QR</h1>
+</div>
+<!-- Help / Permission Info Button -->
+<div class="relative">
+<button aria-label="Scanner help and permissions" class="w-11 h-11 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/15 active:scale-95 text-white transition-all duration-150" id="help-toggle" type="button">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<!-- Active permission status dot -->
+<span class="absolute top-1 right-1 w-2.5 h-2.5 bg-primary-fixed rounded-full ring-2 ring-[#0E1E1B]" title="Camera permission active"></span>
+</div>
+</div>
+</header>
+<!-- Viewfinder Anchor & Interactive Centerpiece -->
+<div class="relative z-20 flex flex-col items-center justify-center flex-1 px-margin pointer-events-none">
+<!-- Precision Optical Viewfinder (252px x 252px) -->
+<div class="relative w-[252px] h-[252px]">
+<!-- Corner Brackets in TURF Emerald (#008652 / #0D8A56) -->
+<!-- Top Left Corner -->
+<div class="absolute -top-1 -left-1 w-8 h-8 border-t-4 border-l-4 border-primary-container rounded-tl-xl shadow-[0_0_12px_rgba(0,134,82,0.6)]"></div>
+<!-- Top Right Corner -->
+<div class="absolute -top-1 -right-1 w-8 h-8 border-t-4 border-r-4 border-primary-container rounded-tr-xl shadow-[0_0_12px_rgba(0,134,82,0.6)]"></div>
+<!-- Bottom Left Corner -->
+<div class="absolute -bottom-1 -left-1 w-8 h-8 border-b-4 border-l-4 border-primary-container rounded-bl-xl shadow-[0_0_12px_rgba(0,134,82,0.6)]"></div>
+<!-- Bottom Right Corner -->
+<div class="absolute -bottom-1 -right-1 w-8 h-8 border-b-4 border-r-4 border-primary-container rounded-br-xl shadow-[0_0_12px_rgba(0,134,82,0.6)]"></div>
+<!-- Subtle White Inner Alignment Reticles -->
+<div class="absolute inset-4 rounded-lg border border-white/20 pointer-events-none"></div>
+<!-- Center Target Dot -->
+<div class="absolute inset-0 flex items-center justify-center opacity-40">
+<div class="w-1.5 h-1.5 rounded-full bg-white"></div>
+</div>
+<!-- Animated Emerald Laser Bar -->
+<div class="laser-beam absolute left-3 right-3 h-[2.5px] bg-gradient-to-r from-transparent via-primary-fixed to-transparent shadow-[0_0_14px_#71db9f,0_0_6px_#008652]"></div>
+</div>
+<!-- Real-time Instructional Copy Block -->
+<div class="mt-8 text-center max-w-[310px] space-y-1.5 pointer-events-auto">
+<p class="font-headline-sm text-[15px] font-semibold text-white tracking-normal">
+          Point your camera at a TURF booking QR code
+        </p>
+<p class="font-body-sm text-body-sm text-[#A3B8AD]">
+          Align QR code within the frame to check in
+        </p>
+</div>
+</div>
+<!-- Bottom Controls & Action Bar -->
+<footer class="relative z-30 pb-7 pt-2 px-margin w-full flex flex-col items-center space-y-3 pointer-events-auto">
+<!-- Primary Utility Controls Row -->
+<div class="w-full flex items-center justify-center space-x-3">
+<!-- Flashlight / Torch Toggle -->
+<button class="flex items-center justify-center space-x-2.5 h-12 px-5 rounded-full bg-[#11241C]/90 hover:bg-[#183529] active:scale-95 border border-white/10 text-white font-label-md text-label-md transition-all duration-150 shadow-md backdrop-blur-md" id="torch-btn" type="button">
+<span class="material-symbols-outlined text-[20px] text-primary-fixed" data-icon="flashlight_on" id="torch-icon">flashlight_on</span>
+<span class="font-medium text-[13px] tracking-wide" id="torch-label">Turn on flashlight</span>
+</button>
+<!-- Quick Upload from Gallery Option -->
+<button aria-label="Upload QR from photo album" class="flex items-center justify-center w-12 h-12 rounded-full bg-[#11241C]/90 hover:bg-[#183529] active:scale-95 border border-white/10 text-white transition-all duration-150 shadow-md backdrop-blur-md" title="Upload image" type="button">
+<span class="material-symbols-outlined text-[20px] text-[#A3B8AD]" data-icon="photo_library">photo_library</span>
+</button>
+</div>
+<!-- Secondary Manual Entry Action Button -->
+<button class="w-full max-w-[330px] h-11 flex items-center justify-center space-x-2 rounded-xl bg-white/5 hover:bg-white/10 active:scale-98 border border-white/15 text-white transition-all duration-150 group" id="manual-code-btn" type="button">
+<span class="material-symbols-outlined text-[19px] text-primary-fixed group-hover:scale-105 transition-transform" data-icon="keyboard">keyboard</span>
+<span class="font-label-md text-label-md font-semibold tracking-wide text-white">Enter booking code instead</span>
+</button>
+<!-- Troubleshooting Micro-Helper Note -->
+<div class="pt-1 text-center">
+<button class="font-body-sm text-[11px] text-[#A3B8AD] hover:text-white transition-colors flex items-center justify-center space-x-1 mx-auto" type="button">
+<span>Having camera trouble?</span>
+<span class="text-primary-fixed underline underline-offset-2 font-medium">Check permissions or retry</span>
+</button>
+</div>
+</footer>
+<!-- Interactive Manual Entry Bottom Sheet Modal (Toggled via JS) -->
+<div class="hidden absolute inset-0 z-50 bg-[#06130D]/85 backdrop-blur-md flex flex-col justify-end transition-opacity duration-300" id="manual-modal">
+<div class="w-full bg-[#11221A] border-t border-white/15 rounded-t-3xl p-margin pb-9 shadow-2xl flex flex-col space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-primary-fixed" data-icon="pin">pin</span>
+<h2 class="font-headline-sm text-headline-sm text-white font-bold">Manual Booking Code</h2>
+</div>
+<button class="w-9 h-9 flex items-center justify-center rounded-full bg-white/10 text-white" id="close-modal-btn" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="close">close</span>
+</button>
+</div>
+<p class="font-body-md text-body-md text-[#A3B8AD]">
+          Enter the 6-character check-in code found in your TURF confirmation SMS or booking email.
+        </p>
+<div class="space-y-2">
+<div class="relative">
+<input class="w-full h-12 bg-black/40 border border-white/20 rounded-xl px-4 text-white text-base tracking-widest placeholder:tracking-normal placeholder:text-white/40 focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container uppercase" maxlength="10" placeholder="e.g. TRF-8821" type="text"/>
+</div>
+<p class="font-body-sm text-body-sm text-[#A3B8AD]">Valid for football, padel, and tennis pitch reservations</p>
+</div>
+<button class="w-full h-12 rounded-xl bg-primary-container hover:bg-[#007044] active:scale-98 text-white font-label-lg text-label-lg font-bold flex items-center justify-center shadow-lg transition-all" type="button">
+          Verify &amp; Check In
+        </button>
+</div>
+</div>
+</main>
+<script>
+    // Lightweight tactile micro-interactions for scanner controls
+    const torchBtn = document.getElementById('torch-btn');
+    const torchIcon = document.getElementById('torch-icon');
+    const torchLabel = document.getElementById('torch-label');
+    let isTorchActive = false;
+
+    if (torchBtn) {
+      torchBtn.addEventListener('click', () => {
+        isTorchActive = !isTorchActive;
+        if (isTorchActive) {
+          torchBtn.classList.add('bg-primary-container', 'border-primary-fixed');
+          torchBtn.classList.remove('bg-[#11241C]/90');
+          torchIcon.textContent = 'flashlight_off';
+          torchLabel.textContent = 'Turn off flashlight';
+        } else {
+          torchBtn.classList.remove('bg-primary-container', 'border-primary-fixed');
+          torchBtn.classList.add('bg-[#11241C]/90');
+          torchIcon.textContent = 'flashlight_on';
+          torchLabel.textContent = 'Turn on flashlight';
+        }
+      });
+    }
+
+    // Modal Sheet toggle for manual entry
+    const manualBtn = document.getElementById('manual-code-btn');
+    const modal = document.getElementById('manual-modal');
+    const closeModal = document.getElementById('close-modal-btn');
+
+    if (manualBtn && modal && closeModal) {
+      manualBtn.addEventListener('click', () => {
+        modal.classList.remove('hidden');
+      });
+      closeModal.addEventListener('click', () => {
+        modal.classList.add('hidden');
+      });
+    }
+  </script>
+</body></html>

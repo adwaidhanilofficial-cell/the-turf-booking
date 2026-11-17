@@ -119,7 +119,7 @@ export const tables = {
   announcements: [],
   exports: [],
 };
-export async function mock(page, role = 'admin') {
+export async function mock(page, role = 'admin', { seedSession = true } = {}) {
   const user = profiles[role === 'admin' ? 0 : 1];
   const token =
     Buffer.from(JSON.stringify({ alg: 'HS256' })).toString('base64url') +
@@ -132,7 +132,7 @@ export async function mock(page, role = 'admin') {
       }),
     ).toString('base64url') +
     '.test';
-  await page.addInitScript(
+  if (seedSession) await page.addInitScript(
     ({ user, token }) =>
       localStorage.setItem(
         'sb-srdvbbnmkcymfejbnlzp-auth-token',

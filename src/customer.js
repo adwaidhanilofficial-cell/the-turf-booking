@@ -17,6 +17,9 @@ async function start() {
   setAccess(customer);
   if (location.pathname.startsWith('/auth')) { location.replace('/profile/'); return; }
   await profilePage(customer.profile.id, false);
+  const uploads = [...document.querySelectorAll('.a-card')].find(card =>
+    card.querySelector('.a-section-title h2')?.textContent.startsWith('Gameplay Uploads'));
+  if (uploads) uploads.innerHTML = '<div class="a-section-title"><h2>Match Gallery</h2><a class="a-btn primary" href="/my-gallery/">Open My Uploads</a></div><p>Upload photos or videos, track reviews, and manage your sharing permission.</p><a href="/gallery/">View Public Gallery →</a>';
   document.addEventListener('click', async (event) => {
     const button = event.target.closest('[data-booking-id]');
     if (!button) return;

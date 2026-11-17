@@ -59,6 +59,7 @@ test('revenue preview switches metrics and never submits a real payment', async 
   await expect(page.getByRole('dialog')).toContainText('No real payment is processed');
   await page.getByLabel('UPI',{exact:false}).check();
   await page.getByRole('button', { name: 'Close' }).click();
+  await page.getByRole('button', {name:'Discard changes',exact:true}).click();
   expect(writes).toEqual([]);
   for (const width of [375, 390, 393, 414, 430]) {
     await page.setViewportSize({ width, height: 844 });
@@ -89,6 +90,7 @@ test('signed-in dashboard renders API data and records only a confirmed collecti
   await page.getByRole('button', { name: 'Collect', exact: true }).click();
   expect(payload).toBeUndefined();
   await page.getByLabel('UPI',{exact:false}).check();
+  await page.locator('[name=\"verified_receipt\"]').check();
   await page.getByRole('button', { name: 'Confirm Payment' }).click();
   await expect(page.getByRole('dialog')).toContainText('Test payment rejected');
   expect(payload.p_method).toBe('upi');

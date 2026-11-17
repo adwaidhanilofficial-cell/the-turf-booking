@@ -18,5 +18,9 @@ export function layout(title, subtitle, body, page, back = true) {
     `<main class="a-content">${body}</main>` +
     (customer ? '<nav class="a-nav" aria-label="Customer navigation"><a href="/">Home</a><a href="/date-time/">Book</a><a href="/profile/">Profile</a></nav>' : nav(page));
   enhance();
-  if(!customer)bindAccountMenu(app,currentAccess.profile,false);
+  if(currentAccess?.preview){
+    app.querySelector('main').insertAdjacentHTML('afterbegin','<p class="ad-preview-label">Local preview · Changes stay in this browser · No live records</p>');
+    app.querySelectorAll('a[href^="/admin"]').forEach(a=>{const u=new URL(a.href);u.searchParams.set('preview','1');a.href=u.pathname+u.search+u.hash;});
+  }
+  if(!customer)bindAccountMenu(app,currentAccess.profile,!!currentAccess.preview);
 }

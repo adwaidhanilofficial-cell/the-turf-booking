@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TURF Admin — Review Media</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #06130D;
+      color: #FFFFFF;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+</head>
+<body class="bg-[#06130D] min-h-screen text-white flex flex-col items-center justify-start antialiased">
+<!-- Mobile Container strictly 390px wide -->
+<div class="w-[390px] min-h-screen bg-[#06130D] flex flex-col relative pb-28">
+<!-- Top Header -->
+<header class="px-4 pt-5 pb-3 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<button aria-label="Go back" class="w-10 h-10 rounded-full bg-[#10241A] border border-[#1B3829] flex items-center justify-center text-white/90 active:scale-95 transition-transform">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+<path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<div>
+<h1 class="text-[19px] font-bold text-white tracking-tight leading-tight">Review Media</h1>
+<p class="text-[12px] text-[#8EA397] font-medium leading-none mt-0.5">Review this upload before approval</p>
+</div>
+</div>
+<button aria-label="More actions" class="w-10 h-10 rounded-full bg-[#10241A] border border-[#1B3829] flex items-center justify-center text-white/80 active:scale-95 transition-transform">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" fill="currentColor" r="1.5"></circle>
+<circle cx="12" cy="5" fill="currentColor" r="1.5"></circle>
+<circle cx="12" cy="19" fill="currentColor" r="1.5"></circle>
+</svg>
+</button>
+</header>
+<!-- Main Content Flow -->
+<main class="px-4 flex flex-col gap-3.5 mt-1">
+<!-- Large Media Viewer (Night Turf Football Video scene) -->
+<section class="relative w-full rounded-2xl overflow-hidden bg-[#0A1D14] border border-[#193B2B] shadow-lg group">
+<!-- Media Poster / Image -->
+<div class="relative w-full aspect-[4/3] max-h-[290px] overflow-hidden">
+<img alt="Night football match under bright floodlights with players in action" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AEtjO1XnGdTaFYfS07-UIumINB3K52lIAV9JWG2-OKo7cFYRzohx0z3mnpbcBYrIXlutoOrxp8uhqfknUmN7bMHcjx9tKvHX7Njb_QHJdv--_2mDOYxGwAVJnqNCouM-LY_-HIOMu9dd1wIsMBbaZygiL_llSmkUqFD8Ech2aTH0A-SDYto4eqJOFam11ipBTFOLBjnG2s-de6WHo6wyl809xgHjKvEROjK0ww5jkF93e67eP4Chgx2qmqZRtA"/>
+<!-- Ambient Overlay for controls visibility -->
+<div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/30 pointer-events-none"></div>
+<!-- Video Badge Top-Left -->
+<!-- Pending Pill Top-Right -->
+<!-- Centered Play Button -->
+<button aria-label="Play video" class="absolute inset-0 m-auto w-14 h-14 rounded-full bg-black/55 backdrop-blur-md border border-white/25 flex items-center justify-center text-white active:scale-90 transition-transform shadow-xl hover:bg-black/70">
+<svg class="w-6 h-6 ml-1 text-white" fill="currentColor" viewbox="0 0 24 24">
+<path d="M8 5v14l11-7z"></path>
+</svg>
+</button>
+<!-- Bottom Video Player Controls Bar -->
+<div class="absolute bottom-0 inset-x-0 px-3.5 pb-2.5 pt-4 flex flex-col gap-1.5">
+<!-- Progress Bar -->
+<div class="w-full h-1 bg-white/25 rounded-full overflow-hidden relative">
+<div class="h-full bg-[#10B981] rounded-full w-[38%]"></div>
+</div>
+<div class="flex items-center justify-between text-white text-[12px] font-medium pt-0.5">
+<div class="flex items-center gap-2">
+<button aria-label="Play" class="text-white hover:text-[#34D399]">
+<svg class="w-4 h-4 fill-current" viewbox="0 0 24 24">
+<path d="M8 5v14l11-7z"></path>
+</svg>
+</button>
+<span class="text-[11px] text-white/90 font-mono tracking-tight">0:00 / 0:24</span>
+</div>
+<div class="flex items-center gap-3">
+<!-- Sound Toggle (default muted per requirement) -->
+<button aria-label="Mute / Unmute" class="text-white/80 hover:text-white">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- Fullscreen -->
+<button aria-label="Fullscreen" class="text-white/80 hover:text-white">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M4 8V4m0 0h4M4 4l5 5m11-5h-4m4 0v4m0-4l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Customer and Booking Detail Card (Crisp White Container) -->
+<section class="bg-white rounded-2xl p-4 text-[#111827] shadow-md border border-[#E5E7EB]">
+<!-- Top Row: Uploader Info & WhatsApp CTA -->
+<div class="flex items-center justify-between pb-3.5 border-b border-[#F3F4F6]">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-full bg-[#E8F5E9] border border-[#C8E6C9] flex items-center justify-center font-bold text-[#0D8A56] text-[15px] shadow-sm">
+              AK
+            </div>
+<div>
+<div class="flex items-center gap-1.5">
+<h2 class="font-bold text-[16px] text-[#0F172A] leading-tight">Arjun K</h2>
+</div>
+<p class="text-[13px] text-[#64748B] font-medium leading-normal mt-0.5">+91 98765 43210</p>
+</div>
+</div>
+<!-- WhatsApp Action Button -->
+<a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#E8F8F0] hover:bg-[#D4F2E4] border border-[#B6EAD0] text-[#0D8A56] text-[12px] font-bold active:scale-95 transition-all" href="#">
+<svg class="w-3.5 h-3.5 fill-[#0D8A56]" viewbox="0 0 24 24">
+<path d="M12.031 2C6.51 2 2.016 6.494 2.016 12.015c0 1.956.565 3.784 1.547 5.337L2 22l4.823-1.517a9.988 9.988 0 005.208 1.458c5.521 0 10.015-4.494 10.015-10.015S17.552 2 12.031 2zm5.787 14.195c-.244.686-1.218 1.285-1.996 1.453-.532.115-1.228.207-3.565-.76-2.985-1.235-4.908-4.269-5.056-4.468-.148-.198-1.205-1.603-1.205-3.056 0-1.453.762-2.167 1.034-2.457.272-.29.593-.362.791-.362.198 0 .396.002.57.01.184.009.431-.07.674.512.248.594.845 2.062.919 2.211.074.148.124.321.025.518-.099.198-.148.321-.296.495-.148.173-.312.387-.446.52-.148.148-.303.31-.13.606.173.296.77 1.267 1.65 2.051 1.134 1.011 2.09 1.324 2.387 1.472.297.148.47.123.643-.075.173-.198.742-.865.94-1.162.198-.297.396-.247.668-.148.272.099 1.729.816 2.026.964.297.148.495.223.569.346.074.124.074.717-.17 1.403z"></path>
+</svg>
+<span>WhatsApp</span>
+</a>
+</div>
+<!-- Detail Rows with Outlined Icons -->
+<div class="pt-3.5 flex flex-col gap-3">
+<!-- Booking Row -->
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-center shrink-0 text-[#64748B] mt-0.5">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<rect height="18" rx="2" ry="2" width="18" x="3" y="4"></rect>
+<line x1="16" x2="16" y1="2" y2="6"></line>
+<line x1="8" x2="8" y1="2" y2="6"></line>
+<line x1="3" x2="21" y1="10" y2="10"></line>
+</svg>
+</div>
+<div class="flex-1">
+<p class="text-[11px] font-semibold text-[#94A3B8] uppercase tracking-wider">Booking Slot</p>
+<p class="text-[14px] font-bold text-[#1E293B] mt-0.5">12 Oct 2026, 6:00 PM – 8:00 PM</p>
+</div>
+</div>
+<!-- Venue Row -->
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-center shrink-0 text-[#64748B] mt-0.5">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div class="flex-1">
+<p class="text-[11px] font-semibold text-[#94A3B8] uppercase tracking-wider">Venue</p>
+<p class="text-[14px] font-bold text-[#1E293B] mt-0.5">Panchayath Ground, Kannambra-I</p>
+</div>
+</div>
+<!-- Caption Row -->
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-center shrink-0 text-[#64748B] mt-0.5">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div class="flex-1">
+<p class="text-[11px] font-semibold text-[#94A3B8] uppercase tracking-wider">Caption</p>
+<p class="text-[14px] font-semibold text-[#0F172A] mt-0.5 bg-[#F8FAFC] border border-[#EEF2F6] rounded-lg p-2.5 leading-snug">
+                “Great match with friends! ⚽”
+              </p>
+</div>
+</div>
+<!-- Uploaded Timestamp Info -->
+</div>
+</section>
+<!-- Safety / Moderation Note Card -->
+</main>
+<!-- Bottom Sticky Decision Bar -->
+<div class="fixed bottom-0 w-[390px] bg-[#06130D]/95 backdrop-blur-md border-t border-[#122A1E] px-4 pt-3 pb-6 flex items-center gap-3 z-30">
+<!-- Reject Button (Light red background with clear red outline and icon) -->
+<button class="flex-1 h-[50px] rounded-xl bg-[#FEE2E2] border border-[#EF4444] hover:bg-[#FCD8D8] active:scale-[0.98] transition-all flex items-center justify-center gap-2 text-[#DC2626] font-bold text-[15px] shadow-sm"><svg class="w-5 h-5 text-[#DC2626]" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M5.5 5.5l13 13" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Reject</span></button>
+<!-- Approve Button (Solid Emerald Green with white checkmark) -->
+<button class="flex-1 h-[50px] rounded-xl bg-[#0D8A56] hover:bg-[#0B7A4C] active:scale-[0.98] transition-all flex items-center justify-center gap-2 text-white font-bold text-[15px] shadow-md shadow-[#0D8A56]/20">
+<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Approve</span>
+</button>
+</div>
+</div>
+</body>
+</html>

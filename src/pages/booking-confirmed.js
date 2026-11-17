@@ -594,6 +594,7 @@ export function initConfirmation() {
         maxZoom: map.getMaxZoom(),
         center: map.getCenter(),
         bounds: map.options.maxBounds,
+        routeVisible: map.getBounds().contains(target) && (!customerLocation || map.getBounds().contains([customerLocation.lat,customerLocation.lng])),
       }),
     });
 

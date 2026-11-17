@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TURF Admin — Approved Media</title>
+<!-- Tailwind CSS CDN with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandDark: '#000000',
+            brandGreenMint: '#A7F3D0',
+            brandGreenText: '#064E3B',
+            brandGreenSubtitle: '#6EE7B7',
+            cardBg: '#0F1E19',
+          }
+        }
+      }
+    }
+  </script>
+<!-- Custom Styles for Mobile Shell and Tweaks -->
+<style data-purpose="mobile-viewport-layout">
+    body {
+      background-color: #000000;
+      color: #FFFFFF;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+    }
+    .mobile-container {
+      width: 100%;
+      max-width: 390px;
+      min-height: 100vh;
+      background-color: #000000;
+      padding-bottom: 2.5rem;
+    }
+  </style>
+</head>
+<body style="background-color: #06130D; color: #FFFFFF;">
+<!-- BEGIN: MobileContainer -->
+<div class="mobile-container flex flex-col px-4 pt-6" data-purpose="main-mobile-screen" style="background-color: #06130D;">
+<!-- BEGIN: TopBar -->
+<header class="flex items-center gap-3.5 mb-5" data-purpose="app-header">
+<!-- Back Button -->
+<button aria-label="Go Back" class="w-10 h-10 rounded-full bg-[#11241C] flex items-center justify-center text-[#86EFAC] active:opacity-75 transition-opacity" data-purpose="back-navigation-button" type="button">
+<svg class="w-5 h-5 stroke-current stroke-2" fill="none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M15.75 19.5L8.25 12l7.5-7.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- Page Titles -->
+<div class="flex flex-col">
+<h1 class="text-xl font-bold text-white leading-tight tracking-tight">Approved Media</h1>
+<p class="text-xs font-medium text-[#6EE7B7]/90 leading-tight mt-0.5">Manage approved photos and videos</p>
+</div>
+</header>
+<!-- END: TopBar -->
+<!-- BEGIN: FilterTabs -->
+<nav class="w-full bg-[#0A1A14] p-1 rounded-full flex items-center justify-between mb-4 border border-[#163628]" data-purpose="media-type-segmented-tabs">
+<!-- Active Tab: All -->
+<button class="flex-1 py-1.5 px-3 rounded-full bg-[#A7F3D0] text-[#064E3B] font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all" data-purpose="tab-filter-all" type="button">
+<span>All</span>
+<span class="text-[11px] font-extrabold opacity-90">24</span>
+</button>
+<!-- Tab: Photos -->
+<button class="flex-1 py-1.5 px-3 rounded-full text-slate-300 font-medium text-xs flex items-center justify-center gap-1.5 hover:text-white transition-colors" data-purpose="tab-filter-photos" type="button">
+<span>Photos</span>
+<span class="text-[11px] text-slate-400">18</span>
+</button>
+<!-- Tab: Videos -->
+<button class="flex-1 py-1.5 px-3 rounded-full text-slate-300 font-medium text-xs flex items-center justify-center gap-1.5 hover:text-white transition-colors" data-purpose="tab-filter-videos" type="button">
+<span>Videos</span>
+<span class="text-[11px] text-slate-400">6</span>
+</button>
+</nav>
+<!-- END: FilterTabs -->
+<!-- BEGIN: SearchAndFilterRow -->
+<div class="flex items-center gap-2.5 mb-5" data-purpose="search-and-filter-bar"><!-- Search Input Container -->
+<div class="relative flex-1">
+<div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-emerald-400">
+<svg class="w-4 h-4 stroke-current stroke-2" fill="none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<input class="w-full bg-[#081812] border border-[#133023] text-sm text-white placeholder-[#3E6B56] pl-11 pr-4 py-2.5 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors" data-purpose="search-input-field" placeholder="Search approved media..." style="padding-left: 2.75rem;" type="text"/>
+</div>
+<!-- Trailing Filter Icon Button -->
+<button aria-label="Filter Options" class="w-11 h-11 bg-white rounded-xl flex items-center justify-center text-slate-900 active:scale-95 transition-transform shrink-0 shadow-sm" data-purpose="filter-options-button" type="button">
+<svg class="w-5 h-5 fill-slate-900 stroke-none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M10 18h4v-2h-4v2zM3 6v2h18V6H3zm3 7h12v-2H6v2z"></path>
+</svg>
+</button></div>
+<!-- END: SearchAndFilterRow -->
+<!-- BEGIN: MediaGrid -->
+<main class="grid grid-cols-2 gap-3" data-purpose="media-gallery-grid"><!-- Card 1: 5-a-side match (Video) -->
+<article class="relative aspect-square rounded-2xl overflow-hidden bg-slate-900 group shadow-md" data-purpose="media-card">
+<img alt="Amateur 5-a-side football match under floodlights" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AEtjO1XnGdTaFYfS07-UIumINB3K52lIAV9JWG2-OKo7cFYRzohx0z3mnpbcBYrIXlutoOrxp8uhqfknUmN7bMHcjx9tKvHX7Njb_QHJdv--_2mDOYxGwAVJnqNCouM-LY_-HIOMu9dd1wIsMBbaZygiL_llSmkUqFD8Ech2aTH0A-SDYto4eqJOFam11ipBTFOLBjnG2s-de6WHo6wyl809xgHjKvEROjK0ww5jkF93e67eP4Chgx2qmqZRtA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none"></div>
+<div class="absolute bottom-2.5 left-2.5 bg-black/70 backdrop-blur-sm px-2 py-0.5 rounded-full flex items-center gap-1 text-[11px] font-semibold text-white">
+<svg class="w-2.5 h-2.5 fill-current" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"></path></svg>
+<span>0:24</span>
+</div>
+<button aria-label="Media options" class="absolute bottom-2.5 right-2 text-white/90 p-1 hover:text-white active:scale-90 transition-transform" type="button">
+<svg class="w-4 h-4 fill-current" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"></path></svg>
+</button>
+</article>
+<!-- Card 2: Goal Post (Photo) -->
+<article class="relative aspect-square rounded-2xl overflow-hidden bg-slate-900 group shadow-md" data-purpose="media-card">
+<img alt="Football goal post at evening lighting" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AEtjO1U42pqmnpsRdBP3vvbvuo8uV1Vy3bUzjkB1FEyoMIWyzDr_wD_5f8ivCp8l0aNBBJkBCM_2t2-WbW9B2rQBP31vOzVfQX2QmIsClrbtwy5OX5i8KG0p9Hmn7E8nHgiclgwCYd3-v3UzjUOXoEq6UZ00hHZ3RX7hf116Qk_A-ZWjpqd3_KH3MFZB8OE_z8qzk99VzZSDas-ZfCPy2Be_YJQfX1azUtgYpThCElVb6LMkz_KR3bRJU4X5ISQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none"></div>
+<div class="absolute bottom-2.5 left-2.5 text-white/90 p-1">
+<svg class="w-3.5 h-3.5 stroke-current stroke-2 fill-none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect height="18" rx="2" ry="2" width="18" x="3" y="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="M21 15l-5-5L5 21"></path></svg>
+</div>
+<button aria-label="Media options" class="absolute bottom-2.5 right-2 text-white/90 p-1 hover:text-white active:scale-90 transition-transform" type="button">
+<svg class="w-4 h-4 fill-current" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"></path></svg>
+</button>
+</article>
+<!-- Card 3: Players Competing (Video) -->
+<article class="relative aspect-square rounded-2xl overflow-hidden bg-slate-900 group shadow-md" data-purpose="media-card">
+<img alt="Amateur players competing for ball on synthetic turf under floodlights" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AEtjO1X3N9dNIUZalrwOGH8xVJUV9uUH1_-77I6exIr_Uc5omLG7G9B6jy8wxoFxd0pe3CFbB_2uZU3QCR7DGi_IHoSn5AI3rModRvhLetMRIYyoUwtd1_Bj-lim-ArrFtCMWonOcvsPhRF0M7Via3lDt_fSQYGArtvO3xPAdA9L4ZGjFoR3YKHc-ilJXf-c5ty-SX0P6UMKGzcExiyYNXn-PoUARivG48FEq9MpLiV_Zi2zPwGy7gScDplE0g"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none"></div>
+<div class="absolute bottom-2.5 left-2.5 bg-black/70 backdrop-blur-sm px-2 py-0.5 rounded-full flex items-center gap-1 text-[11px] font-semibold text-white">
+<svg class="w-2.5 h-2.5 fill-current" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"></path></svg>
+<span>0:42</span>
+</div>
+<button aria-label="Media options" class="absolute bottom-2.5 right-2 text-white/90 p-1 hover:text-white active:scale-90 transition-transform" type="button">
+<svg class="w-4 h-4 fill-current" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"></path></svg>
+</button>
+</article>
+<!-- Card 4: Ball on Turf (Photo) -->
+<article class="relative aspect-square rounded-2xl overflow-hidden bg-slate-900 group shadow-md" data-purpose="media-card">
+<img alt="Soccer ball on artificial grass turf" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AEtjO1UXVD5YZN7cWv8jv0w1Il5CSB_8ciV7264s5x2jTNvWDO-nY0puuu9nYC0CBmmXoKXYT8yIY7fL8FjD0tKwnjvguDvRiJ-pxTbiGkLFqZlLn8nYsEtfdpUF8Vq0Flhpg79GsbKrh5bgESyER6jT9rYs8iZH3_NKUKknWxt6JADZZiRShvB7BOsvdlbghLUeIEfGePFcJBVC4XvVfDP0UCAeXkXbr-gDkDGCptLibUiVtDaEiur36a0YBV4"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none"></div>
+<div class="absolute bottom-2.5 left-2.5 text-white/90 p-1">
+<svg class="w-3.5 h-3.5 stroke-current stroke-2 fill-none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect height="18" rx="2" ry="2" width="18" x="3" y="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="M21 15l-5-5L5 21"></path></svg>
+</div>
+<button aria-label="Media options" class="absolute bottom-2.5 right-2 text-white/90 p-1 hover:text-white active:scale-90 transition-transform" type="button">
+<svg class="w-4 h-4 fill-current" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"></path></svg>
+</button>
+</article>
+<!-- Card 5: Youth Goalkeeper (Video) -->
+<article class="relative aspect-square rounded-2xl overflow-hidden bg-slate-900 group shadow-md" data-purpose="media-card">
+<img alt="Youth goalkeeper making diving save on synthetic turf" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AEtjO1XQMrFwyEpMzQet7oqxGCEGgH2w7iIOR76EN88HBN76p2IzE-DIt4Rjd3oIWXqyRTo87HxSqGYZJSfl2QWEPZvAsQC6vVnpDb_S_GXMA0Kaa--vNVCAPS42RI0qUdAwBUwyeXtn_yDMZVNyDjcikkRaEsnXBEb9vOsFAwe4MO0hyLcHTyR2O407oR3htQT3Pfu5RCf6XldG_6SwvgRLyOIO9hpiUV4AAovsLjTDbFo8V-brBwJeNjT2UeY"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none"></div>
+<div class="absolute bottom-2.5 left-2.5 bg-black/70 backdrop-blur-sm px-2 py-0.5 rounded-full flex items-center gap-1 text-[11px] font-semibold text-white">
+<svg class="w-2.5 h-2.5 fill-current" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"></path></svg>
+<span>0:15</span>
+</div>
+<button aria-label="Media options" class="absolute bottom-2.5 right-2 text-white/90 p-1 hover:text-white active:scale-90 transition-transform" type="button">
+<svg class="w-4 h-4 fill-current" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"></path></svg>
+</button>
+</article>
+<!-- Card 6: Goalkeeper Diving at Dusk (Photo) -->
+<article class="relative aspect-square rounded-2xl overflow-hidden bg-slate-900 group shadow-md" data-purpose="media-card">
+<img alt="Goalkeeper diving at dusk" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AEtjO1UeJxmrEihpWbI6HYnFUVnYMhGURIK-9T_hHTGsJJsosE8cwDEMRpMrFVRe74RJoF4yxKavvKzS2bjP0RXtMf3n653DGW4pODvyAHwI9b6xLRo5Jcrfo7KonnNgF5M6s0_DcQep3HOldKnh51OiBRN5ZtdanArSDfZNVrrNhxzzTAOPCdKGevVwTQG_S0u_Lej0RDgEW_R4LSe2Up9QwrXqbMRxjFARDSCLrXDEkltTuJpIZDYm-hnVWuc"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none"></div>
+<div class="absolute bottom-2.5 left-2.5 text-white/90 p-1">
+<svg class="w-3.5 h-3.5 stroke-current stroke-2 fill-none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect height="18" rx="2" ry="2" width="18" x="3" y="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="M21 15l-5-5L5 21"></path></svg>
+</div>
+<button aria-label="Media options" class="absolute bottom-2.5 right-2 text-white/90 p-1 hover:text-white active:scale-90 transition-transform" type="button">
+<svg class="w-4 h-4 fill-current" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"></path></svg>
+</button>
+</article>
+<!-- Card 7: Team Celebrating (Photo) -->
+<article class="relative aspect-square rounded-2xl overflow-hidden bg-slate-900 group shadow-md" data-purpose="media-card">
+<img alt="Team celebrating winning goal on turf" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AEtjO1XMGMAHgdsAjlqdpdv9qclgQDZu2LdMNwpuKWBNZixK4eZNsshpwYjkiiwlX6P1MfXCGFuF6rrBb9dkXPxwr5DMdbDvBIT7nlv10vfdiQXRLNI6ZeaRGDuGe_Apt5j6Q6b8sAAQu8D2A4oLSvzCxg56--0O85WgvraUT5YOpBghG7CpnL4tRlXFyyBTMuFPyhdokz2m7p4YdxsH2mq60i-hbCtmZeTCpChb1Myg4GDe3hmotpyjNBo07RQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none"></div>
+<div class="absolute bottom-2.5 left-2.5 text-white/90 p-1">
+<svg class="w-3.5 h-3.5 stroke-current stroke-2 fill-none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect height="18" rx="2" ry="2" width="18" x="3" y="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="M21 15l-5-5L5 21"></path></svg>
+</div>
+<button aria-label="Media options" class="absolute bottom-2.5 right-2 text-white/90 p-1 hover:text-white active:scale-90 transition-transform" type="button">
+<svg class="w-4 h-4 fill-current" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"></path></svg>
+</button>
+</article>
+<!-- Card 8: Nighttime Match Action (Video) -->
+<article class="relative aspect-square rounded-2xl overflow-hidden bg-slate-900 group shadow-md" data-purpose="media-card">
+<img alt="Nighttime football match on synthetic turf" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AEtjO1WW-HhYlOcbgsC50pQN2v0mVI2ZiIFjv9ILQDsJ0azJUIm3JUUyEXfNJ2K79B5xNlnmRfF6K4WA5h5WadIYGNEkEUxZowDmNfitWsYWwNg64cqdHrBsOuuFUMdqXf2xhovhTcvszg1AKIxuJpthTRaI9tCKfDFI4BwSHE4uol8Wgu5nILSCHAiN2lqn_SqF5muzOUvQBZcR96pDsGn4HOlv_f3V-RLSADzMDw6ekEchRcZkx2iir7MOLvY"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none"></div>
+<div class="absolute bottom-2.5 left-2.5 bg-black/70 backdrop-blur-sm px-2 py-0.5 rounded-full flex items-center gap-1 text-[11px] font-semibold text-white">
+<svg class="w-2.5 h-2.5 fill-current" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"></path></svg>
+<span>0:38</span>
+</div>
+<button aria-label="Media options" class="absolute bottom-2.5 right-2 text-white/90 p-1 hover:text-white active:scale-90 transition-transform" type="button">
+<svg class="w-4 h-4 fill-current" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"></path></svg>
+</button>
+</article></main>
+<!-- END: MediaGrid -->
+</div>
+<!-- END: MobileContainer -->
+</body></html>

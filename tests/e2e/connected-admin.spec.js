@@ -29,5 +29,6 @@ test('all connected preview screens fit requested widths and capture actual scre
 test('backend failure does not show payment confirmation or mark paid',async({page})=>{
   await mock(page);await page.route('**/rest/v1/bookings*',r=>r.fulfill({json:[{...tables.bookings[0],notes:'',updated_at:'2026-10-01T00:00:00Z'}]}));
   await page.route('**/rpc/record_collection',r=>r.fulfill({status:409,json:{message:'Payment rejected by ledger'}}));
-  await page.goto(origin+'/admin/bookings/'+tables.bookings[0].id);await page.getByRole('button',{name:'Add Payment',exact:true}).click();await page.getByRole('button',{name:'Confirm Payment',exact:true}).click();await expect(page.getByRole('dialog')).toContainText('Payment rejected by ledger');await expect(page.getByRole('heading',{name:'Payment Confirmed'})).toHaveCount(0);
+  await page.goto(origin+'/admin/bookings/'+tables.bookings[0].id);await page.getByRole('button',{name:'Add Payment',exact:true}).click();await page.locator('[name=\"verified_receipt\"]').check();
+  await page.getByRole('button',{name:'Confirm Payment',exact:true}).click();await expect(page.getByRole('dialog')).toContainText('Payment rejected by ledger');await expect(page.getByRole('heading',{name:'Payment Confirmed'})).toHaveCount(0);
 });

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>TURF Admin — Approved Media Details</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              bg: '#06130D',
+              surface: '#0B1E15',
+              card: '#FFFFFF',
+              emerald: '#0D8A56',
+              mint: '#DCFCE7',
+              mintText: '#166534',
+              accentMint: '#4ADE80',
+              border: '#153224',
+              subtleDivider: '#F1F5F9',
+              muted: '#64748B',
+              darkText: '#0F172A',
+            }
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      background-color: #06130D;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Hide scrollbar for smooth visual */
+    ::-webkit-scrollbar {
+      display: none;
+    }
+    * {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-100 bg-black antialiased">
+<!-- 390px Native Mobile Web Container -->
+<div class="w-full max-w-[390px] min-h-screen flex flex-col px-4 pt-4 pb-10">
+<!-- Top Header -->
+<header class="flex items-center gap-3.5 mb-4">
+<button aria-label="Back to Approved Media" class="w-10 h-10 rounded-full bg-[#122A1E] hover:bg-[#183929] active:scale-95 transition flex items-center justify-center text-emerald-400 border border-emerald-900/40 shrink-0" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<div class="flex flex-col">
+<h1 class="text-[19px] font-bold text-white tracking-tight leading-snug">Media Details</h1>
+<p class="text-[12px] font-medium text-emerald-400/80">Full details and current usage</p>
+</div>
+<!-- Quick More options icon on far right for neatness -->
+<div class="ml-auto">
+<button aria-label="More options" class="w-9 h-9 rounded-full bg-[#122A1E]/80 hover:bg-[#183929] transition flex items-center justify-center text-slate-300" type="button">
+<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<circle cx="12" cy="5" r="1.75"></circle>
+<circle cx="12" cy="12" r="1.75"></circle>
+<circle cx="12" cy="19" r="1.75"></circle>
+</svg>
+</button>
+</div>
+</header>
+<!-- Large Rounded Video / Photo Preview Container -->
+<section class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-black shadow-lg border border-[#163826] mb-3.5 group">
+<!-- High Quality Night Turf Football Image from DataStore -->
+<img alt="Nighttime football action under floodlights" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AEtjO1XnGdTaFYfS07-UIumINB3K52lIAV9JWG2-OKo7cFYRzohx0z3mnpbcBYrIXlutoOrxp8uhqfknUmN7bMHcjx9tKvHX7Njb_QHJdv--_2mDOYxGwAVJnqNCouM-LY_-HIOMu9dd1wIsMBbaZygiL_llSmkUqFD8Ech2aTH0A-SDYto4eqJOFam11ipBTFOLBjnG2s-de6WHo6wyl809xgHjKvEROjK0ww5jkF93e67eP4Chgx2qmqZRtA"/>
+<!-- Gradient overlay for controls contrast -->
+<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-black/30 pointer-events-none"></div>
+<!-- Center Play Button (for video viewer) -->
+<div class="absolute inset-0 flex items-center justify-center">
+<button aria-label="Play video" class="w-14 h-14 rounded-full bg-black/55 backdrop-blur-md border border-white/30 text-white flex items-center justify-center hover:scale-105 active:scale-95 transition shadow-2xl pl-1" type="button">
+<svg class="w-7 h-7 text-white fill-white" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M8 5v14l11-7z"></path>
+</svg>
+</button>
+</div>
+<!-- Top Tag (Video indicator) -->
+<!-- Bottom controls bar (Duration & Fullscreen) -->
+<div class="absolute bottom-3 left-3 right-3 flex items-center justify-between pointer-events-auto">
+<!-- 0:24 duration pill -->
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/75 backdrop-blur-md text-white text-[12px] font-semibold tracking-wide border border-white/10 shadow-sm">
+<svg class="w-3.5 h-3.5 text-emerald-400 fill-emerald-400" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M8 5v14l11-7z"></path>
+</svg>
+<span>0:24</span>
+</div>
+<!-- Fullscreen icon button -->
+<button aria-label="Fullscreen view" class="w-8 h-8 rounded-lg bg-black/75 backdrop-blur-md text-white flex items-center justify-center hover:bg-black/90 active:scale-95 transition border border-white/10 shadow-sm" type="button">
+<svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 8V4m0 0h4M4 4l5 5m11-5h-4m4 0v4m0-4l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+</section>
+<!-- Large Rounded White Details Card -->
+<main class="w-full bg-white text-slate-800 p-4 shadow-xl border border-white/20 flex flex-col rounded-2xl">
+<!-- 1. Uploader Row -->
+<div class="flex items-center justify-between pb-3.5 border-b border-slate-100">
+<div class="flex items-center gap-3">
+<!-- Circular AK Initials Avatar -->
+<div class="w-11 h-11 rounded-full bg-[#E8F5E9] text-[#0D8A56] font-extrabold text-[15px] flex items-center justify-center border border-[#C8E6C9] shrink-0">
+            AK
+          </div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="text-[16px] font-bold text-slate-900 leading-tight">Arjun K</span>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Customer</span>
+</div>
+<span class="text-[12px] font-medium text-slate-500 mt-0.5 tracking-tight">+91 98765 43210</span>
+</div>
+</div>
+<!-- WhatsApp Pill/Button -->
+<a class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#E8F8F0] hover:bg-[#D5F2E2] active:scale-95 text-[#0D8A56] font-semibold text-[12px] transition border border-[#BDE8D2]" href="tel:+919876543210">
+<svg class="w-3.5 h-3.5 fill-[#0D8A56]" viewbox="0 0 24 24">
+<path d="M12.031 2C6.516 2 2.02 6.495 2.02 12.008c0 1.905.534 3.684 1.458 5.201L2 22l4.947-1.428c1.474.839 3.174 1.32 4.985 1.32 5.515 0 10.01-4.495 10.01-10.008C21.942 6.495 17.546 2 12.031 2zm5.727 14.184c-.238.67-1.378 1.285-1.906 1.365-.494.075-1.127.106-3.327-.803-2.673-1.106-4.382-3.83-4.515-4.008-.133-.178-1.077-1.433-1.077-2.733 0-1.3.682-1.94.924-2.196.241-.257.527-.321.703-.321.176 0 .352.002.505.01.162.008.38-.061.593.45.22.527.747 1.821.814 1.954.066.133.11.288.022.464-.088.176-.132.286-.264.44-.132.154-.278.344-.397.462-.132.132-.27.275-.116.539.154.264.686 1.13 1.472 1.83 1.013.9 1.867 1.18 2.132 1.312.264.132.418.11.572-.066.154-.176.66-.77 836-.1.034.176.264.385.583.473.319.088.583.187.671.242.088.055.088.352-.15.992z"></path>
+</svg>
+<span>WhatsApp</span>
+</a>
+</div>
+<!-- Icon-Led Metadata List -->
+<div class="flex flex-col py-1 text-[13px]">
+<!-- Caption -->
+<div class="flex items-start gap-3 py-2.5 border-b border-slate-100">
+<div class="w-8 h-8 rounded-lg bg-slate-50 flex items-center justify-center text-slate-500 shrink-0 mt-0.5 border border-slate-100">
+<svg class="w-4 h-4 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M7 8h10M7 12h6m-9 8l2-3h12a2 2 0 002-2V6a2 2 0 00-2-2H4a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div class="flex flex-col flex-1">
+<span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Caption</span>
+<p class="text-[13.5px] font-medium text-slate-800 mt-0.5">“Great match with friends! ⚽”</p>
+</div>
+</div>
+<!-- Uploaded On -->
+<div class="flex items-center gap-3 py-2.5 border-b border-slate-100">
+<div class="w-8 h-8 rounded-lg bg-slate-50 flex items-center justify-center text-slate-500 shrink-0 border border-slate-100">
+<svg class="w-4 h-4 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div class="flex flex-col flex-1">
+<span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Uploaded On</span>
+<span class="text-[13px] font-semibold text-slate-800 mt-0.5">12 Oct 2026, 7:14 PM</span>
+</div>
+</div>
+<!-- Booking -->
+<!-- Venue -->
+<!-- Status -->
+<div class="flex items-center justify-between py-2.5 border-b border-slate-100">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-700 shrink-0 border border-emerald-100">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div class="flex flex-col">
+<span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Status</span>
+<span class="text-[13px] font-semibold text-slate-800">Approved for Venue</span>
+</div>
+</div>
+<!-- Emerald tick & mint Approved chip -->
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#DCFCE7] text-[#166534] border border-[#BBF7D0]">
+<svg class="w-3.5 h-3.5 text-[#166534]" fill="none" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-[11.5px] font-bold tracking-tight">Approved</span>
+</div>
+</div>
+<!-- Current Usage Section -->
+<div class="pt-3 pb-1 flex flex-col gap-2"><div class="flex items-center justify-between"><span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Current Usage</span><span class="text-[11px] font-semibold text-slate-500">0 Locations Active</span></div><div class="flex flex-wrap items-center gap-2 pt-0.5"><span class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-50 text-slate-600 text-[12px] font-medium border border-slate-200/80"><svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" stroke-linecap="round" stroke-linejoin="round"></path></svg>Not Featured</span><span class="inline-flex items-center px-2 py-1 rounded text-[11px] font-medium bg-slate-100 text-slate-500">Not set as Homepage or Booking Hero</span></div><div class="mt-1 pt-2 border-t border-slate-100 text-[11.5px] text-slate-400 font-medium flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span><span>In Admin Collection only • Placement not configured</span></div></div>
+</div>
+</main>
+<!-- Subtle helper notice / breadcrumb info at bottom -->
+</div>
+</body>
+</html>

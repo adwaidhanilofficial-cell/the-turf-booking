@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=390, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>TURF Admin — Reject Media</title>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandDark: '#0A120E',
+            brandGreen: '#16A34A',
+            brandRed: '#DC2626',
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-layout">
+    /* Lock body strictly to mobile portrait dimensions */
+    body {
+      width: 100%;
+      max-width: 390px;
+      min-height: 100vh;
+      margin: 0 auto;
+      position: relative;
+      background-color: #060B08;
+      overflow-x: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+  </style>
+</head>
+<body class="flex flex-col justify-between min-h-screen text-slate-100 select-none" style="width: 390px; height: 824px; min-height: 824px; max-height: 824px; overflow: hidden; position: relative; margin: 0 auto; background-color: #06130D;">
+<!-- BEGIN: DimmedBackgroundScreen -->
+<!-- Simulated Screen 02 (Review Media) in the background with dimmed overlay -->
+<div class="absolute inset-0 z-0 flex flex-col pointer-events-none pb-28">
+<!-- Top Bar matching Review Media (Screen 14) -->
+<header class="px-4 pt-5 pb-3 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-[#10241A] border border-[#1B3829] flex items-center justify-center text-white/90">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+<path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div>
+<h1 class="text-[19px] font-bold text-white tracking-tight leading-tight">Review Media</h1>
+<p class="text-[12px] text-[#8EA397] font-medium leading-none mt-0.5">Review this upload before approval</p>
+</div>
+</div>
+<div class="w-10 h-10 rounded-full bg-[#10241A] border border-[#1B3829] flex items-center justify-center text-white/80">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" fill="currentColor" r="1.5"></circle>
+<circle cx="12" cy="5" fill="currentColor" r="1.5"></circle>
+<circle cx="12" cy="19" fill="currentColor" r="1.5"></circle>
+</svg>
+</div>
+</header>
+<!-- Media Preview Section matching Screen 14 with IMAGE_42 -->
+<div class="px-4 mt-1">
+<div class="relative w-full rounded-2xl overflow-hidden bg-[#0A1D14] border border-[#193B2B] shadow-lg aspect-[4/3] max-h-[260px]">
+<img alt="Night football match" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AEtjO1WW-HhYlOcbgsC50pQN2v0mVI2ZiIFjv9ILQDsJ0azJUIm3JUUyEXfNJ2K79B5xNlnmRfF6K4WA5h5WadIYGNEkEUxZowDmNfitWsYWwNg64cqdHrBsOuuFUMdqXf2xhovhTcvszg1AKIxuJpthTRaI9tCKfDFI4BwSHE4uol8Wgu5nILSCHAiN2lqn_SqF5muzOUvQBZcR96pDsGn4HOlv_f3V-RLSADzMDw6ekEchRcZkx2iir7MOLvY"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/30 pointer-events-none"></div>
+<!-- Center Play Button -->
+<div class="absolute inset-0 m-auto w-14 h-14 rounded-full bg-black/55 backdrop-blur-md border border-white/25 flex items-center justify-center text-white shadow-xl">
+<svg class="w-6 h-6 ml-1 text-white" fill="currentColor" viewbox="0 0 24 24">
+<path d="M8 5v14l11-7z"></path>
+</svg>
+</div>
+<!-- Video Controls Bar with Scrubber -->
+<div class="absolute bottom-0 inset-x-0 px-3.5 pb-2.5 pt-4 flex flex-col gap-1.5">
+<div class="w-full h-1 bg-white/25 rounded-full overflow-hidden relative">
+<div class="h-full bg-[#10B981] rounded-full w-[38%]"></div>
+</div>
+<div class="flex items-center justify-between text-white text-[12px] font-medium pt-0.5">
+<div class="flex items-center gap-2">
+<svg class="w-4 h-4 fill-current" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+<span class="text-[11px] text-white/90 font-mono tracking-tight">0:00 / 0:24</span>
+</div>
+<div class="flex items-center gap-3">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" stroke-linecap="round" stroke-linejoin="round"></path><path d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M4 8V4m0 0h4M4 4l5 5m11-5h-4m4 0v4m0-4l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</div>
+</div>
+</div>
+</div>
+<!-- Customer Card Preview Header -->
+<div class="bg-white rounded-2xl p-4 text-[#111827] mt-3 opacity-90">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-[#E8F5E9] border border-[#C8E6C9] flex items-center justify-center font-bold text-[#0D8A56] text-[14px]">AK</div>
+<div>
+<div class="font-bold text-[15px] text-[#0F172A]">Arjun K</div>
+<div class="text-[12px] text-[#64748B]">+91 98765 43210</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- END: DimmedBackgroundScreen -->
+<!-- Full Dim Overlay -->
+<div class="fixed inset-0 bg-black/45 z-10 backdrop-blur-[1px]"></div>
+<!-- BEGIN: RejectMediaBottomSheet -->
+<!-- Modal Bottom Sheet strictly hugging the bottom -->
+<section class="relative z-20 mt-auto bg-white rounded-t-[28px] shadow-2xl flex flex-col pt-3 px-5 pb-8 w-full" data-purpose="reject-reason-sheet"><!-- Centered drag handle pill -->
+<div class="flex justify-center mb-2.5">
+<div aria-hidden="true" class="w-9 h-1 bg-slate-300 rounded-full"></div>
+</div>
+<!-- Sheet Header -->
+<header class="flex items-start justify-between mb-3">
+<div>
+<h2 class="text-[19px] font-bold text-slate-900 tracking-tight leading-tight">Reject Media</h2>
+<p class="text-[13px] text-slate-500 mt-0.5 font-normal leading-tight">Choose a reason (optional)</p>
+</div>
+<!-- Close Button -->
+<button aria-label="Close dialog" class="w-7 h-7 rounded-full bg-slate-100 active:bg-slate-200 flex items-center justify-center text-slate-500 transition-colors" type="button">
+<span class="text-xs font-bold leading-none">✕</span>
+</button>
+</header>
+<!-- Reason Options List: radio on LEFT -->
+<fieldset class="divide-y divide-slate-100 mb-3">
+<legend class="sr-only">Select rejection reason</legend>
+<!-- Option 1: Not related to turf (SELECTED) -->
+<label class="flex items-center gap-3 py-2.5 cursor-pointer select-none">
+<div class="w-5 h-5 rounded-full border-2 border-emerald-600 flex items-center justify-center bg-white shrink-0">
+<div class="w-2.5 h-2.5 rounded-full bg-emerald-600"></div>
+</div>
+<span class="text-[14px] text-slate-900 font-semibold">Not related to turf</span>
+<input checked="" class="sr-only" name="rejection_reason" type="radio" value="not_related"/>
+</label>
+<!-- Option 2: Low quality (UNSELECTED) -->
+<label class="flex items-center gap-3 py-2.5 cursor-pointer select-none">
+<div class="w-5 h-5 rounded-full border border-slate-300 flex items-center justify-center bg-white shrink-0"></div>
+<span class="text-[14px] text-slate-700 font-normal">Low quality</span>
+<input class="sr-only" name="rejection_reason" type="radio" value="low_quality"/>
+</label>
+<!-- Option 3: Inappropriate content (UNSELECTED) -->
+<label class="flex items-center gap-3 py-2.5 cursor-pointer select-none">
+<div class="w-5 h-5 rounded-full border border-slate-300 flex items-center justify-center bg-white shrink-0"></div>
+<span class="text-[14px] text-slate-700 font-normal">Inappropriate content</span>
+<input class="sr-only" name="rejection_reason" type="radio" value="inappropriate"/>
+</label>
+<!-- Option 4: Duplicate (UNSELECTED) -->
+<label class="flex items-center gap-3 py-2.5 cursor-pointer select-none">
+<div class="w-5 h-5 rounded-full border border-slate-300 flex items-center justify-center bg-white shrink-0"></div>
+<span class="text-[14px] text-slate-700 font-normal">Duplicate</span>
+<input class="sr-only" name="rejection_reason" type="radio" value="duplicate"/>
+</label>
+<!-- Option 5: Other (UNSELECTED) -->
+<label class="flex items-center gap-3 py-2.5 cursor-pointer select-none">
+<div class="w-5 h-5 rounded-full border border-slate-300 flex items-center justify-center bg-white shrink-0"></div>
+<span class="text-[14px] text-slate-700 font-normal">Other</span>
+<input class="sr-only" name="rejection_reason" type="radio" value="other"/>
+</label>
+</fieldset>
+<!-- Notes input: Restrained optional textarea -->
+<div class="relative mb-3.5">
+<textarea class="w-full text-[13px] bg-slate-50 text-slate-900 placeholder-slate-400 border border-slate-200 rounded-xl p-3 pb-6 focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 resize-none font-normal min-h-[64px]" maxlength="200" placeholder="Add a reason..." rows="2"></textarea>
+<div class="absolute bottom-2 right-3 text-[11px] text-slate-400 font-normal pointer-events-none">0/200</div>
+</div>
+<!-- Bottom actions: Cancel & Reject buttons -->
+<div class="grid grid-cols-2 gap-3 mb-1.5">
+<!-- Cancel Button -->
+<button class="h-11 w-full bg-slate-100 active:bg-slate-200 text-slate-700 text-[14px] font-semibold rounded-xl flex items-center justify-center transition-colors" type="button">
+    Cancel
+  </button>
+<!-- Reject Button with Ban / No-entry icon -->
+<button class="h-11 w-full bg-[#DC2626] active:bg-red-700 text-white text-[14px] font-bold rounded-xl flex items-center justify-center gap-1.5 shadow-sm transition-colors" type="button">
+<svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="9"></circle>
+<path d="M5.5 5.5l13 13" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Reject</span>
+</button>
+</div>
+<!-- iOS Home Indicator -->
+<div class="w-full flex justify-center pt-1.5">
+<div aria-hidden="true" class="w-32 h-1 bg-slate-200 rounded-full"></div>
+</div></section>
+<!-- END: RejectMediaBottomSheet -->
+</body></html>

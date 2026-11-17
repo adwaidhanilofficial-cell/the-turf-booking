@@ -202,9 +202,11 @@ test('sample add, block, payment, check in and cancellation are synchronized and
   await expect(page.getByRole('dialog')).not.toBeVisible();
   await page.getByRole('button', { name: 'View booking for Akhil', exact: true }).click();
   await page.getByRole('button', { name: 'Add Payment', exact: true }).click();
+  await page.locator('[name=\"verified_receipt\"]').check();
   await page.getByRole('button', { name: 'Confirm Payment', exact: true }).click();
   await page.getByRole('link', { name: 'View Booking Details', exact: true }).click();
-  await expect(page.locator('.flow-top')).toContainText('Paid');
+  await expect(page.locator('.flow-top')).toContainText('Confirmed');
+  await expect(page.locator('.flow-info')).toContainText('Paid');
   await page.getByRole('button', { name: 'Booking actions', exact: true }).click();
   await page.getByRole('button', { name: 'Check In', exact: true }).click();
   await page.getByRole('button', { name: 'Check in', exact: true }).click();
@@ -238,6 +240,7 @@ test('live routes keep auth, server errors and scanner navigation', async ({ pag
   await page.getByRole('button', { name: 'Confirm cancellation' }).click();
   await expect(page.getByRole('dialog')).toContainText('Test cancellation rejected');
   await page.getByRole('button', { name: 'Close', exact: true }).click();
+  await page.getByRole('button', { name: 'Discard changes', exact: true }).click();
   await page.getByRole('link', { name: 'Back', exact: true }).click();
   await expect(page.locator('.bk-booking')).toHaveCount(1);
   await page.getByRole('navigation').getByRole('link', { name: 'More', exact: true }).click();

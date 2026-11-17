@@ -7,6 +7,8 @@ import { paymentsPage } from './payments-page.js';
 import { restoreScroll } from './navigation.js';
 import './admin.css';
 import './reference.css';
+import './design-system.css';
+import { adsPage } from './ads-page.js';
 import { db, access, result } from '../services/supabase.js';
 import { header, nav, enhance, field, btn, modal, message, esc } from './ui.js';
 import { bookingDetails } from './bookings.js';
@@ -16,6 +18,7 @@ import { dashboard } from './dashboard.js';
 import { management } from './management.js';
 import { more } from './more-page.js';
 import { profilePage } from './profile.js';
+import { galleryPage } from './gallery-page.js';
 import { currentAccess, setAccess, can, layout } from './context.js';
 const app = document.querySelector('#admin-app');
 export async function refresh() {
@@ -25,6 +28,7 @@ export async function login() {
   app.className = 'a-login';
   app.innerHTML = `<div class="a-login-brand"><img class="a-ball" src="/assets/images/turf-mark.svg" alt=""><h1>THE TURF</h1><p>KUNNAMKULAM</p></div><form class="a-login-card"><h1>Admin Login</h1><p>Sign in to manage bookings, reports and turf operations.</p>${field('Email or Phone', 'identity', '', 'text', 'required autocomplete="username"')}${field('Password', 'password', '', 'password', 'required autocomplete="current-password" minlength="8"')}<div class="a-login-options"><label><input type="checkbox" name="remember" checked> Remember me</label><button type="button" data-action="forgot">Forgot Password?</button></div><button class="a-btn primary" type="submit">Login →</button><p class="error" role="alert"></p><footer>♧ Staff & Admin Access Only</footer></form>`;
   const form = app.querySelector('form');
+  if(!db){form.querySelector('[role="alert"]').textContent='Admin sign-in needs the existing Supabase environment configuration.';form.querySelector('button[type="submit"]').disabled=true;}
   for (const [name, label, ic] of [
     ['identity', 'Email or Phone', 'mail'],
     ['password', 'Password', 'lock-keyhole'],
@@ -119,6 +123,8 @@ async function verifyMfa() {
 async function start() {
   if (import.meta.env.DEV && new URLSearchParams(location.search).get('preview') === '1') {
     const parts=location.pathname.replace(/^\/admin\/?/,'').split('/');
+    if(parts[0]==='announcements') {await adsPage({preview:true});return;}
+    if(parts[0]==='gallery') {await galleryPage({preview:true});return;}
     if(parts[0]==='bookings' && parts[1]) {await bookingDetailPage(parts[1],{preview:true,editor:parts[2]||''});return;}
     if(parts[0]==='payments') {if(parts[2]==='confirmation')await paymentConfirmation(parts[1],{preview:true});else await paymentsPage({preview:true,id:parts[1]});return;}
     if(['customers','account','notifications','security','scanner'].includes(parts[0])) {const { previewManagement }=await import('./preview-management.js');await previewManagement(parts[0],parts[1]);return;}
@@ -135,12 +141,17 @@ async function start() {
       await mountBookings(createBookingsPreviewSource());
       return;
     }
+    if(parts[0] && !['dashboard'].includes(parts[0])) {const { previewManagement }=await import('./preview-management.js');await previewManagement(parts[0],parts[1]);return;}
     const { startDashboardPreview } = await import('./dashboard-preview.js');
     await startDashboardPreview();
     return;
   }
   if (location.pathname.startsWith('/policies')) {
     const slug = new URLSearchParams(location.search).get('slug') || 'terms-and-conditions';
+    if (!db) {
+      app.innerHTML = '<main class="a-content"><a href="/">← Home</a><h1>Policies</h1><p>Venue policies are available when connected to the booking service.</p></main>';
+      return;
+    }
     if(slug==='faqs'){const list=await (await import('../services/supabase.js')).rows('faqs',q=>q.eq('is_published',true).order('position'));app.innerHTML='<main class="a-content"><a href="/">← Home</a><h1>Frequently asked questions</h1>'+list.map(r=>'<details class="a-card"><summary>'+esc(r.question)+'</summary><p>'+esc(r.answer)+'</p></details>').join('')+'</main>';return;}
     const policy = await result(
       db
@@ -193,6 +204,7 @@ async function start() {
     maintenance: 'maintenance',
     staff: 'staff_management',
     customers: 'customers',
+    gallery: 'customers',
     reviews: 'customers',
     announcements: 'customers',
     exports: 'reports',
@@ -218,6 +230,8 @@ async function start() {
   else if(page==='payments') {if(path.split('/')[2]==='confirmation')await paymentConfirmation(path.split('/')[1]);else await paymentsPage({id:path.split('/')[1]});}
   else if (page === 'reports') await reports();
   else if (page === 'more') await more();
+  else if(page==='announcements' && new URLSearchParams(location.search).get('view')!=='messages') await adsPage();
+  else if(page==='gallery') await galleryPage();
   else if(page==='customers') await customerPage(path.split('/')[1]);
   else if(page==='account') await accountPage();
   else if(page==='faqs')await faqsPage();

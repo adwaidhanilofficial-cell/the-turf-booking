@@ -30,10 +30,11 @@ export function recordPayment(source, data, b) {
   if (done === current || sessionStorage.getItem('turf.return:' + done) === null)
     sessionStorage.setItem('turf.return:' + done, String(scrollY));
   const dialog = actionForm(
-    'Mark Payment',
-    `<div class="pay-booking"><strong>${esc(bookingRef(b))}</strong><div class="op-toolbar"><span class="op-avatar">${esc(initials(b.customer_name))}</span><span><b>${esc(b.customer_name)}</b><small>${timeRange(b.hours[0], bookingEnd(b))}</small></span><span><b>${money(due)}</b><small>Amount due</small></span></div></div><fieldset class="pay-methods"><legend>Select Payment Method</legend><label><input type="radio" name="method" value="upi" checked><span>${icon('indian-rupee')}<b>UPI</b><small>Received via UPI<br>(GPay, PhonePe, etc.)</small></span></label><label><input type="radio" name="method" value="cash"><span>${icon('banknote')}<b>Cash</b><small>Received in cash</small></span></label></fieldset>${field('Amount', 'amount', due, 'number', `required min="0.01" max="${due}" step="0.01"`)}${area('Optional Notes', 'notes')}<details class="pay-extra"><summary>Receipt details & verification</summary><label class="a-field">Received by<select name="receiver">${staff.map((p) => `<option value="${p.id}" ${p.id === source.profile.id ? 'selected' : ''}>${esc(p.full_name || p.email)}</option>`).join('')}</select></label>${field('Transaction reference (optional)', 'reference', '', 'text')}<label class="pay-check"><input type="checkbox" name="claim"> Payment claim — awaiting verification</label><p>Record only money actually received. UPI claims from staff require authorized verification.</p></details>${source.preview ? '<p class="flow-preview">Simulation · No real payment is processed</p>' : ''}`,
+    'Accept Payment',
+    `<div class="pay-booking"><strong>${esc(bookingRef(b))}</strong><div class="op-toolbar"><span class="op-avatar">${esc(initials(b.customer_name))}</span><span><b>${esc(b.customer_name)}</b><small>${timeRange(b.hours[0], bookingEnd(b))}</small></span><span><b>${money(due)}</b><small>Amount due</small></span></div></div><fieldset class="pay-methods"><legend>Select Payment Method</legend><label><input type="radio" name="method" value="upi"><span>${icon('indian-rupee')}<b>UPI</b><small>Received via UPI<br>(GPay, PhonePe, etc.)</small></span></label><label><input type="radio" name="method" value="cash" checked><span>${icon('banknote')}<b>Cash</b><small>Received in cash</small></span></label></fieldset>${field('Amount', 'amount', due, 'number', `required min="0.01" max="${due}" step="0.01"`)}${area('Optional Notes', 'notes')}<details class="pay-extra"><summary>Receipt details & verification</summary><label class="a-field">Received by<select name="receiver">${staff.map((p) => `<option value="${p.id}" ${p.id === source.profile.id ? 'selected' : ''}>${esc(p.full_name || p.email)}</option>`).join('')}</select></label>${field('Transaction reference (optional)', 'reference', '', 'text')}<label class="pay-check"><input type="checkbox" name="claim"> Payment claim — awaiting verification</label><p>Record only money actually received. UPI claims from staff require authorized verification.</p></details>${source.preview ? '<p class="flow-preview">Simulation · No real payment is processed</p>' : ''}`,
     'Confirm Payment',
     async (values) => {
+      if(!values.verified_receipt) throw Error('Confirm receipt or submit a claim for review.');
       const payment = await source.collect({ ...values, booking: b.id, requestId });
       if (!payment?.id)
         throw Error('The server did not return a payment record. Retry safely with this form.');
@@ -46,6 +47,10 @@ export function recordPayment(source, data, b) {
     },
   );
   dialog.classList.add('pay-dialog');
+  const methods=dialog.querySelector('.pay-methods');
+  const cash=methods.querySelector('[value="cash"]').closest('label');
+  methods.insertBefore(cash,methods.querySelector('label'));
+  const confirm=document.createElement('label');confirm.className='pay-check';confirm.innerHTML='<input type="checkbox" name="verified_receipt" required> I have received this payment (or am submitting a claim for review).';dialog.querySelector('.a-dialog-content').append(confirm);
   dialog.querySelector('textarea').rows = 2;
   dialog.querySelector('textarea').placeholder = 'e.g. Paid via GPay, cash received, etc.';
 }

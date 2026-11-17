@@ -1,4 +1,5 @@
-import { db, rows, result, save, remove, upload, imageUrl } from '../services/supabase.js';
+import * as liveServices from '../services/supabase.js';
+let { db, rows, result, save, remove, upload, imageUrl } = liveServices;
 import { currentAccess, can, layout } from './context.js';
 import {
   area,
@@ -20,6 +21,7 @@ import {
 import { mountVenueMap } from './venue-map.js';
 import { hourLabel } from '../lib/booking.js';
 import { exportPage } from './exports.js';
+import { uploadOfficialMedia, galleryPlacements } from '../services/gallery.js';
 function act(name, fn) {
   document
     .querySelector(`[data-action="${name}"]`)
@@ -43,7 +45,7 @@ async function venue() {
     'View and manage your venue information.',
     card(
       '',
-      `<img class="a-photo" src="${images[0] || '/assets/images/admin-venue.jpg'}"><div class="a-section-title"><div><h2>${esc(v.name)}</h2><small>${esc(v.address)}</small></div>${btn('✎ Edit', 'edit-venue', 'soft')}</div><div class="a-grid"><div class="a-venue-contact"><span class="a-icon">${icon('phone')}</span><div><span>Phone</span>${esc(v.phone || 'Not supplied')}</div></div><div class="a-venue-contact"><span class="a-icon">${icon('mail')}</span><div><span>Email</span>${esc(v.email || 'Not supplied')}</div></div></div><div class="a-venue-address"><span class="a-icon">${icon('map-pin')}</span><div>Address<p class="muted">${esc(v.address)}</p></div></div>`,
+      `<img class="a-photo" src="${images[gallery.findIndex(g=>g.media_type!=='video')] || '/assets/images/admin-venue.jpg'}"><div class="a-section-title"><div><h2>${esc(v.name)}</h2><small>${esc(v.address)}</small></div>${btn('✎ Edit', 'edit-venue', 'soft')}</div><div class="a-grid"><div class="a-venue-contact"><span class="a-icon">${icon('phone')}</span><div><span>Phone</span>${esc(v.phone || 'Not supplied')}</div></div><div class="a-venue-contact"><span class="a-icon">${icon('mail')}</span><div><span>Email</span>${esc(v.email || 'Not supplied')}</div></div></div><div class="a-venue-address"><span class="a-icon">${icon('map-pin')}</span><div>Address<p class="muted">${esc(v.address)}</p></div></div>`,
     ) +
       card(
         'Operating Hours',
@@ -66,9 +68,9 @@ async function venue() {
       ) +
       card(
         'Gallery',
-        `<div class="a-gallery">${gallery.map((g, i) => `<div><img src="${images[i]}" alt="Venue photo"><button class="a-btn" data-delete-photo="${g.id}">Delete</button></div>`).join('') || empty('No venue photos uploaded.')}</div><input id="venue-upload" type="file" accept="image/jpeg,image/png,image/webp" hidden>`,
+        `<p><a href="/admin/gallery">Review customer uploads →</a></p><div class="a-gallery">${gallery.map((g, i) => `<div>${g.media_type==='video'?`<video src="${esc(images[i])}" controls preload="metadata" aria-label="${esc(g.alt_text||'Venue video')}"></video>`:`<img src="${esc(images[i])}" alt="${esc(g.alt_text||'Venue photograph')}">`}<p>${esc(g.caption||'Venue media')} · ${g.is_published===false?'Draft':'Published'}${g.placements?.length?' · '+g.placements.map(p=>esc(galleryPlacements[p]||p)).join(', '):''}</p><button class="a-btn" data-edit-photo="${g.id}">Edit details</button><button class="a-btn" data-delete-photo="${g.id}">Delete</button></div>`).join('') || empty('No venue media uploaded.')}</div><input id="venue-upload" type="file" accept="image/jpeg,image/png,image/webp,video/mp4" hidden>`,
         btn(icon('settings') + 'Manage', 'manage-gallery', 'soft') +
-          btn('＋ Add Photos', 'upload', 'primary'),
+          btn('＋ Add Media', 'upload', 'primary'),
       ),
     'more',
   );
@@ -99,7 +101,7 @@ async function venue() {
       },
     ),
   );
-  act('hours', () => (location.href = '/admin/pricing'));
+  act('hours', () => (location.href = '/admin/pricing'+(currentAccess.preview?'?preview=1':'')));
   act('features', () =>
     modal(
       'Turf features',
@@ -119,13 +121,19 @@ async function venue() {
   act('upload', () => document.querySelector('#venue-upload').click());
   document.querySelector('#venue-upload').onchange = async (e) => {
     try {
-      const path = await upload('venue-gallery', e.target.files[0], v.id);
-      await save('venue_gallery', { venue_id: v.id, storage_path: path, position: gallery.length });
+      await uploadOfficialMedia({file:e.target.files[0],venueId:v.id,position:gallery.length});
       reload();
     } catch (e) {
       message(e.message, true);
     }
   };
+  document.querySelectorAll('[data-edit-photo]').forEach(button=>button.onclick=()=>{
+    const g=gallery.find(photo=>photo.id===button.dataset.editPhoto);
+    modal('Venue media',field('Caption','caption',g.caption||'','text','maxlength="200"')+field('Image description','alt_text',g.alt_text||'Venue media','text','required maxlength="200"')+field('Tags (comma separated)','tags',(g.tags||[]).join(', '))+field('Display position','position',g.position,'number','required min="0" max="1000"')+`<label><input type="checkbox" name="published" ${g.is_published!==false?'checked':''}> Publish in customer gallery</label>${Object.entries(galleryPlacements).map(([key,label])=>`<label><input type="checkbox" name="placement_${key}" ${g.placements?.includes(key)?'checked':''}> ${label}</label>`).join('')}<p>Hero placement is available only for published media. Unpublishing clears all hero placements.</p>`,async values=>{
+      const published=!!values.published;
+      await save('venue_gallery',{...g,caption:values.caption.trim(),alt_text:values.alt_text.trim(),tags:values.tags.split(',').map(t=>t.trim()).filter(Boolean),position:Number(values.position),is_published:published,placements:published?Object.keys(galleryPlacements).filter(key=>values['placement_'+key]):[]});reload();
+    });
+  });
   document.querySelectorAll('[data-delete-photo]').forEach(
     (b) =>
       (b.onclick = () =>
@@ -220,8 +228,8 @@ async function pricing() {
 async function maintenance() {
   const blocks = await rows('maintenance_blocks', (q) => q.order('start_at'));
   layout(
-    'Maintenance',
-    'Block slots for maintenance.',
+    'Blocked Times',
+    'Manage unavailable slots and maintenance periods.',
     btn('＋ Create block', 'add', 'primary') +
       card(
         'Upcoming Blocks',
@@ -865,7 +873,8 @@ async function scanner() {
     );
   });
 }
-export async function management(page) {
+export async function management(page, {source=liveServices}={}) {
+  ({db,rows,result,save,remove,upload,imageUrl}=source);
   const screens = {
     venue,
     pricing,

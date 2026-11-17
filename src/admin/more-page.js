@@ -9,7 +9,7 @@ const groups = [
       ['Venue Details', 'Address, map, images, contact info', 'venue', 'store', 'green'],
       ['Pricing & Slots', 'Set prices, time slots and advance days', 'pricing', 'tags', 'purple'],
       [
-        'Blocked Slots',
+        'Blocked Times',
         'Manage unavailable slots and special blocks',
         'maintenance',
         'calendar-days',
@@ -30,14 +30,14 @@ const groups = [
     'Manage the information shown to customers',
     [
       [
-        'Announcements',
-        'Show important notices to customers',
+        'Announcements & Ads',
+        'Publish notices and partner promotions',
         'announcements',
         'megaphone',
         'orange',
       ],
       ['Reviews', 'View and manage customer reviews', 'reviews', 'star', 'pink'],
-      ['Gallery', 'Manage venue photos', 'venue#gallery', 'images', 'cyan'],
+      ['Gallery', 'Review customer uploads and placements', 'gallery', 'images', 'cyan'],
     ],
   ],
   [
@@ -128,7 +128,7 @@ export async function more({ preview = false } = {}) {
     venue = venues[0] || venue;
     name = currentAccess.profile.full_name || 'Admin';
   }
-  const content = `<section class="mp-venue"><img src="/assets/images/admin-venue.jpg" alt="Floodlit football turf"><div><h2>${esc(venue.name)}</h2><p>${esc(venue.address)}</p></div><div class="mp-venue-actions"><button data-more-action="call">${icon('phone')}Call</button><button data-more-action="location">${icon('map-pin')}Location</button>${adminLink('venue', icon('pencil') + 'Edit')}</div></section><section class="mp-operations"><div class="mp-section-heading"><h2>Daily Operations</h2><p>Quick access to common tasks</p></div><div class="mp-tiles">${tile('Today’s Schedule', 'View and manage today’s bookings', 'bookings?view=day', 'calendar-days', 'green')}${tile('Add Booking', 'Create a new booking (walk-in)', 'bookings?action=add', 'plus', 'green')}${tile('Scan Booking', 'Scan QR or enter reference', 'scanner', 'scan-qr-code', 'blue')}${tile('Block Slot', 'Block unavailable time slots', 'bookings?action=block', 'ban', 'red')}</div><div class="mp-section-heading management"><h2>Management</h2><p>Manage customers, payments and content</p></div><div class="mp-tiles">${tile('Customers', 'View and manage customer profiles', 'customers', 'users-round', 'purple')}${tile('Payments', 'Collect payments, view dues and history', 'payments', 'indian-rupee', 'orange')}</div></section>${groups.map(([title, subtitle, items]) => `<section class="mp-group"><div class="mp-section-heading"><h2>${title}</h2><p>${subtitle}</p></div><div class="mp-group-card">${rows(items)}</div></section>`).join('')}<button class="mp-logout" data-more-action="logout">${icon('log-out')}Log Out</button>`;
+  const content = `<section class="mp-venue"><img src="/assets/images/admin-venue.jpg" alt="Floodlit football turf"><div><h2>${esc(venue.name)}</h2><p>${esc(venue.address)}</p></div><div class="mp-venue-actions"><button data-more-action="call">${icon('phone')}Call</button><button data-more-action="location">${icon('map-pin')}Location</button>${adminLink('venue', icon('pencil') + 'Edit')}</div></section><section class="mp-operations"><div class="mp-section-heading"><h2>Daily Operations</h2><p>Quick access to common tasks</p></div><div class="mp-tiles">${tile('Today’s Schedule', 'View and manage today’s bookings', 'bookings?view=day', 'calendar-days', 'green')}${tile('Add Booking', 'Create a new booking (walk-in)', 'bookings?action=add', 'plus', 'green')}${tile('Scan Booking', 'Scan QR or enter reference', 'scanner', 'scan-qr-code', 'blue')}${tile('Block Time', 'Block unavailable time slots', 'bookings?action=block', 'ban', 'red')}</div><div class="mp-section-heading management"><h2>Management</h2><p>Manage customers, payments and content</p></div><div class="mp-tiles">${tile('Customers', 'View and manage customer profiles', 'customers', 'users-round', 'purple')}${tile('Payments', 'Collect payments, view dues and history', 'payments', 'indian-rupee', 'orange')}</div></section>${groups.map(([title, subtitle, items]) => `<section class="mp-group"><div class="mp-section-heading"><h2>${title}</h2><p>${subtitle}</p></div><div class="mp-group-card">${rows(items)}</div></section>`).join('')}<button class="mp-logout" data-more-action="logout">${icon('log-out')}Log Out</button>`;
   const app = pageShell('more', 'More', 'Manage your turf, team and settings.', content, {
     preview,
     name,

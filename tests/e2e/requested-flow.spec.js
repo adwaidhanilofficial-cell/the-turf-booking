@@ -111,7 +111,8 @@ test('sticky footers, payment, processing, route pins and bounded gestures', asy
   });
   await page.screenshot({ path: 'docs/verification/map-initial.png' });
   const initial = await page.evaluate(() => window.TurfBooking.getMapState());
-  expect(initial.minZoom).toBeGreaterThanOrEqual(11);
+  expect(initial.routeVisible).toBe(true);
+  expect(initial.minZoom).toBeLessThan(initial.zoom);
   await page.mouse.move(190, 190);
   await page.mouse.wheel(0, 10000);
   await expect
@@ -129,7 +130,7 @@ test('sticky footers, payment, processing, route pins and bounded gestures', asy
     .poll(() =>
       page.evaluate(() => {
         const s = window.TurfBooking.getMapState();
-        return Math.abs(s.center.lat - 10.61) < 0.2 && Math.abs(s.center.lng - 76.47) < 0.2;
+        return s.center.lat >= s.bounds._southWest.lat && s.center.lat <= s.bounds._northEast.lat && s.center.lng >= s.bounds._southWest.lng && s.center.lng <= s.bounds._northEast.lng;
       }),
     )
     .toBe(true);

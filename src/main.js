@@ -4,14 +4,18 @@ import { validSelection, customerErrors } from './lib/booking.js';
 import { navigate, message, routePaths } from './lib/navigation.js';
 import { managerPhone, loadVenueConfig } from './lib/config.js';
 
+let venueConnectionFailed = false;
 try {
   await loadVenueConfig();
 } catch (error) {
-  document.documentElement.removeAttribute('data-loading');
-  document.body.innerHTML =
-    '<main style="padding:32px;font-family:Arial"><h1>Connection unavailable</h1><p>We could not load the venue’s current settings.</p><button id="retry-venue">Try again</button></main>';
-  document.querySelector('#retry-venue').onclick = () => location.reload();
-  throw error;
+  if (document.body.dataset.page === 'home') venueConnectionFailed = true;
+  else {
+    document.documentElement.removeAttribute('data-loading');
+    document.body.innerHTML =
+      '<main style="padding:32px;font-family:Arial"><h1>Connection unavailable</h1><p>We could not load the venue’s current settings.</p><button id="retry-venue">Try again</button></main>';
+    document.querySelector('#retry-venue').onclick = () => location.reload();
+    throw error;
+  }
 }
 const page = document.body.dataset.page;
 const legacy = location.hash.match(/^#\/([a-z-]+)$/)?.[1];
@@ -41,7 +45,7 @@ if (redirect) {
       else await import('./styles/jakarta.css');
     }
     const controllers = {
-      home: () => import('./pages/home.js').then((m) => m.initHome()),
+      home: () => import('./pages/stitch-home.js').then((m) => m.initHome({ offline: venueConnectionFailed })),
       'date-time': () => import('./pages/date-time.js').then((m) => m.initDateTime()),
       'customer-details': () =>
         import('./pages/customer-details.js').then((m) => m.initCustomerDetails()),
@@ -51,6 +55,18 @@ if (redirect) {
         import('./pages/booking-confirmed.js').then((m) => m.initConfirmation()),
     };
     await controllers[page]();
+    if (venueConnectionFailed) {
+      const status = document.createElement('div');
+      status.className = 'stitch-connection-status';
+      status.setAttribute('role', 'alert');
+      status.innerHTML = 'Development connection unavailable. Live booking data cannot load. <button type="button">Retry</button>';
+      status.querySelector('button').onclick = () => location.reload();
+      document.querySelector('main')?.prepend(status);
+    }
+    if(['home','date-time'].includes(page)) {
+      const { mountCustomerAds } = await import('./components/ad-banner.js');
+      mountCustomerAds(page, { offline: venueConnectionFailed });
+    }
     await document.fonts.ready;
   } catch (error) {
     console.error(error);

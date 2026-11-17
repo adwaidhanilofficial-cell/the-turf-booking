@@ -2,7 +2,11 @@ import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 import { mock, tables } from '../helpers/admin-fixture.js';
 const origin = 'http://127.0.0.1:5176',
-  directory = 'docs/verification/mobile-flow';
+  testOrigin = 'http://127.0.0.1:5177',
+  directory = 'docs/verification/mobile-flow',
+  connectedBrowser = ['VITE_SUPABASE_URL', 'VITE_SUPABASE_PUBLISHABLE_KEY'].every((name) =>
+    new RegExp('^' + name + '=.+$', 'm').test(fs.readFileSync('.env.test', 'utf8')),
+  );
 const url = (path) => origin + '/admin/' + path + (path.includes('?') ? '&' : '?') + 'preview=1';
 test.beforeEach(async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -34,37 +38,44 @@ test('six reference states connect and persist payment and customer edits', asyn
   await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '53');
   await capture('02-unpaid');
   await page.getByRole('button', { name: 'Add Payment', exact: true }).click();
-  await expect(page.getByRole('dialog')).toContainText('Mark Payment');
+  await expect(page.getByRole('dialog')).toContainText('Accept Payment');
   await expect(page.getByLabel('Amount', { exact: true })).toHaveValue('500');
   await page.getByLabel('Optional Notes').fill('Paid via GPay');
+  await page.locator('[name="method"][value="upi"]').check();
   await capture('03-payment-modal');
   await page.getByLabel('Amount', { exact: true }).fill('');
   await page.getByRole('button', { name: 'Close', exact: true }).click();
+  await page.getByRole('button', { name: 'Discard changes', exact: true }).click();
   await expect(page.getByRole('dialog')).not.toBeVisible();
   await expect(page.locator('.flow-empty')).toContainText('No payments yet');
   await page.getByRole('button', { name: 'Add Payment', exact: true }).click();
   await page.getByLabel('Optional Notes').fill('Paid via GPay');
+  await page.locator('[name="method"][value="upi"]').check();
+  await page.locator('[name="verified_receipt"]').check();
   await page.getByRole('button', { name: 'Confirm Payment', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Payment Confirmed', exact: true })).toBeVisible();
   await expect(page.locator('.pay-confirm-person')).toContainText('Paid');
   await capture('04-confirmation');
   await page.getByRole('link', { name: 'View Booking Details', exact: true }).click();
   await expect(page.locator('.flow-top')).toContainText('Paid');
+  await expect(page.locator('.flow-info')).toContainText('Paid');
   await expect(page.getByRole('button', { name: 'Add Payment', exact: true })).toHaveCount(0);
-  await expect(page.locator('.flow-inline-history')).toContainText('₹500 (UPI)');
+  await expect(page.locator('.flow-payment')).toContainText('₹500 · UPI');
   await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '53');
   await capture('05-paid');
   await page.locator('.op-person').click();
   await expect(page.getByRole('heading', { name: 'Customer Profile', exact: true })).toBeVisible();
   await expect(page.getByRole('tab')).toHaveCount(4);
   await expect(page.locator('.cp-identity')).toContainText('Akhil');
-  await expect(page.getByRole('link', { name: 'Directions', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Location', exact: true })).toBeVisible();
   await capture('06-profile-overview');
-  await page.getByRole('tab', { name: 'Bookings', exact: true }).click();
-  await expect(page.locator('.cp-booking')).toHaveCount(1);
-  await page.getByRole('button', { name: 'TRF1235 booking actions' }).click();
+  await expect(page.getByRole('tab', { name: 'Bookings', exact: true })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
+  await expect(page.locator('.cp-history-row')).toHaveCount(1);
   await capture('07-profile-bookings');
-  await page.getByRole('button', { name: 'View Details', exact: true }).click();
+  await page.getByRole('button', { name: 'Open TRF1235 booking details' }).click();
   await page.getByRole('link', { name: 'Back', exact: true }).click();
   await expect(page.getByRole('tab', { name: 'Bookings', exact: true })).toHaveAttribute(
     'aria-selected',
@@ -72,7 +83,7 @@ test('six reference states connect and persist payment and customer edits', asyn
   );
   await page.getByRole('tab', { name: 'Payments', exact: true }).click();
   await expect(page.locator('.cp-content')).toContainText('₹500');
-  await expect(page.locator('.cp-payment')).toContainText('Recorded by Admin');
+  await expect(page.locator('.cp-payment-row')).toContainText('Recorded by Admin');
   await capture('08-profile-payments');
   await page.getByRole('tab', { name: 'Notes', exact: true }).click();
   await page.getByRole('button', { name: '+ Add Note', exact: true }).click();
@@ -93,7 +104,8 @@ test('six reference states connect and persist payment and customer edits', asyn
   await expect(page.locator('.cp-category')).toHaveText('Blocked');
   await page.getByRole('button', { name: 'Unblock Customer', exact: true }).click();
   await page.getByRole('button', { name: 'Unblock', exact: true }).click();
-  await page.getByRole('button', { name: 'Edit', exact: true }).click();
+  await page.getByRole('button', { name: 'Customer actions', exact: true }).click();
+  await page.getByRole('button', { name: 'Edit Profile', exact: true }).click();
   await page.getByLabel('Full name').fill('Akhil Updated');
   await page.getByRole('button', { name: 'Save Profile', exact: true }).click();
   await page.reload();
@@ -109,33 +121,34 @@ test('profile payment returns to its Bookings tab and partial balances remain du
 }) => {
   await page.clock.setFixedTime(new Date('2026-09-29T06:45:00+05:30'));
   await page.goto(url('customers/customer-1?tab=Bookings'));
-  await expect(page.getByRole('button', { name: 'Upcoming', exact: true })).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  );
-  await expect(page.getByRole('button', { name: 'Accept Payment', exact: true })).toBeVisible();
+  await expect(page.getByLabel('Booking order')).toHaveValue('latest');
+  await page.getByRole('button', { name: 'Open TRF1235 booking details' }).click();
   await expect(page.locator('.flow-progress')).toContainText('Starts in 15 min');
   await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '0');
-  await page.getByRole('button', { name: 'Accept Payment', exact: true }).click();
+  await page.getByRole('button', { name: 'Mark as Paid', exact: false }).click();
   await page.getByLabel('Amount', { exact: true }).fill('200');
   await page.getByLabel('Cash', { exact: false }).check();
+  await page.locator('[name="verified_receipt"]').check();
   await page.getByRole('button', { name: 'Confirm Payment', exact: true }).click();
   await expect(page.locator('.pay-confirmation')).toContainText('Outstanding: ₹300');
   await page.getByRole('link', { name: 'Done', exact: true }).click();
   await expect(page).toHaveURL(/customers\/customer-1.*tab=Bookings/);
-  await expect(page.locator('.cp-booking')).toContainText('Part paid');
-  await page.getByRole('button', { name: 'Accept Payment', exact: true }).click();
+  await expect(page.locator('.cp-history-row')).toContainText('Part paid');
+  await page.getByRole('button', { name: 'Open TRF1235 booking details' }).click();
+  await page.getByRole('button', { name: 'Mark as Paid', exact: false }).click();
   await expect(page.getByLabel('Amount', { exact: true })).toHaveValue('300');
+  await page.locator('[name="verified_receipt"]').check();
   await page.getByRole('button', { name: 'Confirm Payment', exact: true }).click();
   await page.getByRole('link', { name: 'Done', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Accept Payment', exact: true })).toHaveCount(0);
-  await expect(page.locator('.cp-stats>div').last()).toContainText('0');
+  await expect(page.locator('.cp-history-row')).toContainText('Paid');
+  await page.getByRole('button', { name: 'Open TRF1235 booking details' }).click();
   await page.getByRole('button', { name: 'Cancel Booking', exact: true }).click();
-  await page.getByLabel('Cancellation reason').fill('Customer requested cancellation');
-  await page.getByRole('button', { name: 'Confirm cancellation', exact: true }).click();
-  await page.getByRole('button', { name: 'Cancelled', exact: true }).click();
-  await expect(page.locator('.cp-booking')).toHaveCount(1);
-  await expect(page.locator('.cp-stats>div').nth(2)).toContainText('1');
+  await page.getByLabel('Cancellation reason / optional notes').fill(
+    'Customer requested cancellation',
+  );
+  await page.getByRole('button', { name: 'Confirm Cancellation', exact: true }).click();
+  await page.getByRole('link', { name: 'Back', exact: true }).click();
+  await expect(page.locator('.cp-history-row')).toContainText('Cancelled');
   await page.getByRole('tab', { name: 'Payments', exact: true }).click();
   await expect(page.locator('.cp-finance')).toContainText('₹500');
 });
@@ -150,6 +163,7 @@ test('mobile widths retain black surfaces and centred mobile layout', async ({ p
     'customers/customer-1?tab=Bookings',
     'customers/customer-1?tab=Payments',
     'customers/customer-1?tab=Notes',
+    'customers/customer-1?tab=Photos',
   ]) {
     await page.goto(url(path));
     await page.locator('#admin-app').waitFor();
@@ -168,18 +182,71 @@ test('mobile widths retain black surfaces and centred mobile layout', async ({ p
     if (path.includes('customers')) {
       expect(
         await page.locator('.cp-content').evaluate((el) => getComputedStyle(el).backgroundColor),
-      ).toBe('rgb(3, 8, 8)');
+      ).toBe('rgb(255, 255, 255)');
       expect(
         await page.locator('.cp-header').evaluate((el) => getComputedStyle(el).backgroundColor),
-      ).toBe('rgb(3, 8, 8)');
+      ).toBe('rgb(3, 16, 15)');
       await expect(page.getByRole('tab')).toHaveCount(4);
     }
   }
   expect(errors).toEqual([]);
 });
+test('visible profile and booking actions keep their real routes and safe dialogs', async ({
+  page,
+}) => {
+  await page.goto(url('customers/customer-1'));
+  await expect(page.getByRole('link', { name: 'Call', exact: true })).toHaveAttribute(
+    'href',
+    /tel:/,
+  );
+  await expect(page.getByRole('link', { name: 'WhatsApp', exact: true })).toHaveAttribute(
+    'href',
+    /wa\.me/,
+  );
+  await expect(page.getByRole('link', { name: 'Email', exact: true })).toHaveAttribute(
+    'href',
+    /mailto:/,
+  );
+  await expect(page.getByRole('link', { name: 'Location', exact: true })).toHaveAttribute(
+    'href',
+    /google\.com\/maps/,
+  );
+  await page.getByLabel('Booking order').selectOption('oldest');
+  await expect(page).toHaveURL(/sort=oldest/);
+  await page.getByRole('link', { name: 'Add Booking', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Add Booking', exact: true })).toBeVisible();
+
+  await page.goto(url('bookings/sample-1'));
+  await expect(page.getByRole('link', { name: /Call Akhil/ })).toHaveAttribute('href', /tel:/);
+  await expect(page.getByRole('link', { name: /WhatsApp Akhil/ })).toHaveAttribute(
+    'href',
+    /wa\.me/,
+  );
+  await expect(page.getByRole('link', { name: 'Edit Booking', exact: true })).toHaveAttribute(
+    'href',
+    /\/edit/,
+  );
+  await expect(page.getByRole('link', { name: 'Reschedule', exact: true })).toHaveAttribute(
+    'href',
+    /\/reschedule/,
+  );
+  await page.getByRole('button', { name: 'Block This Time', exact: true }).click();
+  await expect(page.getByRole('dialog')).toContainText('Cancel or reschedule');
+  await page.getByRole('button', { name: 'Close', exact: true }).click();
+  await page.getByRole('button', { name: 'Cancel Booking', exact: true }).click();
+  await expect(page.getByRole('dialog')).toContainText('Recorded payments remain');
+  await page.getByRole('button', { name: 'Keep Booking', exact: true }).click();
+  await page.getByRole('button', { name: 'Booking actions', exact: true }).click();
+  await expect(page.getByRole('link', { name: 'View Customer Profile', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Booking Activity', exact: true })).toBeVisible();
+});
 test('a failed backend receipt cannot produce success and duplicate submits are disabled', async ({
   page,
 }) => {
+  test.skip(
+    !connectedBrowser,
+    'A connected browser environment is required to exercise mocked Supabase RPC failure.',
+  );
   await mock(page);
   await page.route('**/rest/v1/bookings*', (r) =>
     r.fulfill({ json: [{ ...tables.bookings[0], notes: '', updated_at: '2026-10-01T00:00:00Z' }] }),
@@ -190,8 +257,9 @@ test('a failed backend receipt cannot produce success and duplicate submits are 
     await new Promise((resolve) => setTimeout(resolve, 400));
     await r.fulfill({ status: 409, json: { message: 'Receipt rejected by ledger' } });
   });
-  await page.goto(origin + '/admin/bookings/' + tables.bookings[0].id);
+  await page.goto(testOrigin + '/admin/bookings/' + tables.bookings[0].id);
   await page.getByRole('button', { name: 'Add Payment', exact: true }).click();
+  await page.locator('[name="verified_receipt"]').check();
   await page.getByRole('button', { name: 'Confirm Payment', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Confirm Payment', exact: true })).toBeDisabled();
   await expect(page.getByRole('dialog')).toContainText('Receipt rejected by ledger');

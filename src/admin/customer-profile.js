@@ -3,12 +3,12 @@ import { recordPayment } from './payment-workflow.js';
 import { refreshProgress } from './slot-progress.js';
 import { operationsSource } from './operations-source.js';
 import { actionForm } from './operations-ui.js';
-import { esc, field, area, modal, enhance, message } from './ui.js';
+import { esc, field, area, modal, enhance, message, icon } from './ui.js';
 import { adminUrl, backLink, openBooking } from './navigation.js';
 import { bookingStatus } from './bookings.js';
 import { db, rows, result, save, remove, imageUrl } from '../services/supabase.js';
-import './customer-profile.css';
 import './mobile-flow.css';
+import './customer-profile.css';
 
 export async function mountCustomerProfile(id, { preview = false } = {}) {
   const source = await operationsSource(preview),
@@ -29,24 +29,17 @@ export async function mountCustomerProfile(id, { preview = false } = {}) {
   }
   const bookings = data.bookings.filter((b) => b.user_id === id),
     payments = data.payments.filter((p) => p.customer_id === id);
-  const joined = person.created_at
-    ? new Date(person.created_at).toLocaleDateString('en-IN', {
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric',
-      })
-    : 'Not recorded';
   const returnTo = backLink(route('customers')),
     query = new URLSearchParams(location.search),
-    tabs = ['Overview', 'Bookings', 'Payments', 'Notes'];
-  let tab = tabs.includes(query.get('tab')) ? query.get('tab') : 'Overview',
-    filter =
-      query.get('filter') ||
-      (bookings.some((b) => bookingStatus(b) === 'upcoming') ? 'upcoming' : 'all'),
+    tabs = ['Bookings', 'Payments', 'Notes', 'Photos'];
+  let tab = tabs.includes(query.get('tab')) ? query.get('tab') : 'Bookings',
+    filter = query.get('filter') || 'all',
     search = query.get('search') || '',
+    sort = query.get('sort') === 'oldest' ? 'oldest' : 'latest',
     limit = 20,
     notes = [],
     photos = [],
+    photoUrls = new Map(),
     communications = [],
     notesError = '',
     communicationError = '',
@@ -73,7 +66,17 @@ export async function mountCustomerProfile(id, { preview = false } = {}) {
     ]);
     if (loaded[0].status === 'fulfilled') notes = loaded[0].value;
     else notesError = 'Notes could not be loaded. Refresh to retry.';
-    if (loaded[1].status === 'fulfilled') photos = loaded[1].value;
+    if (loaded[1].status === 'fulfilled') {
+      photos = loaded[1].value;
+      const urls = await Promise.allSettled(
+        photos.map((photo) => imageUrl('gameplay-photos', photo.storage_path)),
+      );
+      photoUrls = new Map(
+        photos.flatMap((photo, index) =>
+          urls[index].status === 'fulfilled' ? [[photo.id, urls[index].value]] : [],
+        ),
+      );
+    }
     if (loaded[2].status === 'fulfilled' && Array.isArray(loaded[2].value))
       communications = loaded[2].value;
     else
@@ -94,13 +97,14 @@ export async function mountCustomerProfile(id, { preview = false } = {}) {
       tab,
       filter,
       search,
+      sort,
       limit,
-      expanded,
       notes,
       notesError,
       communications,
       communicationError,
-      joined,
+      photos,
+      photoUrls,
     });
   function render() {
     const app = document.querySelector('#admin-app');
@@ -108,7 +112,9 @@ export async function mountCustomerProfile(id, { preview = false } = {}) {
     app.className = 'td-app cp-app';
     app.innerHTML =
       customerHeader({ person, avatar, returnTo, bookings, payments, tab, tabs }) +
-      `<main class="a-content cp-content" id="cp-panel" role="tabpanel" aria-labelledby="cp-tab-${tab}">${content()}${preview ? '<p class="flow-preview">Simulation · Local sample customer</p>' : ''}</main>`;
+      `<main class="a-content cp-content" id="cp-panel" role="tabpanel" aria-labelledby="cp-tab-${tab}">${content()}
+        ${tab === 'Notes' && source.can('customers') ? `<section class="cp-admin-actions" aria-label="Admin actions"><h2>Admin Actions</h2><div><button type="button" data-block class="${person.is_blocked ? '' : 'danger'}">${icon(person.is_blocked ? 'shield-check' : 'ban')}${person.is_blocked ? 'Unblock Customer' : 'Block Customer'}</button></div></section>` : ''}
+        ${preview ? '<p class="flow-preview">Simulation · Local sample customer</p>' : ''}</main>`;
     if (preview)
       app
         .querySelectorAll('[data-dash-route]')
@@ -117,6 +123,7 @@ export async function mountCustomerProfile(id, { preview = false } = {}) {
     const u = new URL(location.href);
     u.searchParams.set('tab', tab);
     u.searchParams.set('filter', filter);
+    u.searchParams.set('sort', sort);
     if (search) u.searchParams.set('search', search);
     else u.searchParams.delete('search');
     history.replaceState({}, '', u);
@@ -151,6 +158,10 @@ export async function mountCustomerProfile(id, { preview = false } = {}) {
           render();
         }),
     );
+    app.querySelector('[data-sort]')?.addEventListener('change', (event) => {
+      sort = event.target.value === 'oldest' ? 'oldest' : 'latest';
+      render();
+    });
     app.querySelector('[type="search"]')?.addEventListener('input', (e) => {
       search = e.target.value;
       render();
@@ -165,15 +176,15 @@ export async function mountCustomerProfile(id, { preview = false } = {}) {
       limit += 20;
       render();
     });
-    app.querySelector('[data-edit]').onclick = edit;
     app.querySelector('[data-menu]').onclick = () => {
       const d = modal(
         'Customer actions',
-        '<button type="button" class="a-btn" data-edit-menu>Edit Profile</button><button type="button" class="a-btn" data-more-menu>Notes & Customer Management</button><button type="button" class="a-btn" data-gallery-menu>Gameplay Photos</button>',
+        `<button type="button" class="a-btn" data-edit-menu>Edit Profile</button><button type="button" class="a-btn" data-more-menu>Notes & Customer Management</button><button type="button" class="a-btn" data-gallery-menu>Gameplay Photos</button>${source.can('customers') ? `<button type="button" class="a-btn ${person.is_blocked ? '' : 'danger'}" data-block-menu>${person.is_blocked ? 'Unblock Customer' : 'Block Customer'}</button>` : ''}`,
       );
       d.querySelector('[data-gallery-menu]').onclick = () => {
         d.close();
-        showPhotos();
+        tab = 'Photos';
+        render();
       };
       d.querySelector('[data-edit-menu]').onclick = edit;
       d.querySelector('[data-more-menu]').onclick = () => {
@@ -181,8 +192,15 @@ export async function mountCustomerProfile(id, { preview = false } = {}) {
         tab = 'Notes';
         render();
       };
+      d.querySelector('[data-block-menu]')?.addEventListener('click', () => {
+        d.close();
+        toggleBlock();
+      });
     };
-    app.querySelector('[data-more-menu]').onclick = app.querySelector('[data-menu]').onclick;
+    app.querySelector('[data-more-menu]')?.addEventListener(
+      'click',
+      app.querySelector('[data-menu]').onclick,
+    );
     app.querySelectorAll('[data-expand]').forEach(
       (el) =>
         (el.onclick = () => {
@@ -290,20 +308,7 @@ export async function mountCustomerProfile(id, { preview = false } = {}) {
         },
       ),
     );
-    app.querySelector('[data-block]')?.addEventListener('click', () =>
-      actionForm(
-        person.is_blocked ? 'Unblock Customer?' : 'Block Customer?',
-        '<p>Existing bookings and payments are preserved.</p>',
-        person.is_blocked ? 'Unblock' : 'Block',
-        async () => {
-          if (!preview)
-            await result(db.rpc('manage_profile', { p_id: id, p_blocked: !person.is_blocked }));
-          person.is_blocked = !person.is_blocked;
-          if (preview) persistPerson();
-          render();
-        },
-      ),
-    );
+    app.querySelector('[data-block]')?.addEventListener('click', toggleBlock);
     app
       .querySelector('[data-communication]')
       ?.addEventListener('click', () =>
@@ -355,6 +360,20 @@ export async function mountCustomerProfile(id, { preview = false } = {}) {
         message(e.message, true);
       }
     };
+  }
+  function toggleBlock() {
+    actionForm(
+      person.is_blocked ? 'Unblock Customer?' : 'Block Customer?',
+      '<p>Existing bookings and payments are preserved.</p>',
+      person.is_blocked ? 'Unblock' : 'Block',
+      async () => {
+        if (!preview)
+          await result(db.rpc('manage_profile', { p_id: id, p_blocked: !person.is_blocked }));
+        person.is_blocked = !person.is_blocked;
+        if (preview) persistPerson();
+        render();
+      },
+    );
   }
   function edit() {
     actionForm(

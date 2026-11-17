@@ -40,27 +40,38 @@ export function message(text, error = false) {
   el.textContent = text;
   el.className = error ? 'error' : 'success';
 }
-export function modal(title, body, onSubmit) {
+export function modal(title, body, onSubmit, {label='Save', danger=false, cancelLabel='Cancel'}={}) {
   const dialog = document.querySelector('#app-dialog');
+  const previousFocus = document.activeElement;
+  let dirty=false, busy=false;
   dialog.className = '';
-  dialog.innerHTML = `<form method="dialog"><header><h2>${esc(title)}</h2><button class="a-close" value="cancel" formnovalidate aria-label="Close">×</button></header><div class="a-dialog-content">${body}</div>${onSubmit ? '<button class="a-btn primary" type="submit" value="save">Save</button>' : ''}<p class="error" role="alert"></p></form>`;
+  dialog.setAttribute('aria-labelledby','sheet-title');
+  dialog.innerHTML = `<form method="dialog"><div class="sheet-handle" aria-hidden="true"></div><header><h2 id="sheet-title">${esc(title)}</h2><button class="a-close" type="button" value="cancel" formnovalidate aria-label="Close">×</button></header><div class="a-dialog-content">${body}</div><p class="error" role="alert"></p>${onSubmit ? `<div class="sheet-actions"><button class="a-btn ${danger?'destructive':'primary'}" type="submit" value="save">${esc(label)}</button><button class="a-btn" type="button" data-dismiss>${esc(cancelLabel)}</button></div>` : ''}</form>`;
+  const form=dialog.querySelector('form');
+  const close=()=>{if(busy)return;if(dirty&&onSubmit){if(!form.querySelector('.sheet-discard')){const warning=document.createElement('div');warning.className='sheet-discard';warning.innerHTML='<p>You have unsaved changes. Discard them?</p><button type="button" data-keep>Keep editing</button><button type="button" data-discard>Discard changes</button>';form.append(warning);warning.querySelector('[data-keep]').onclick=()=>warning.remove();warning.querySelector('[data-discard]').onclick=()=>{dirty=false;close();};warning.querySelector('button').focus();}return;}dialog.close();previousFocus?.focus();};
+  form.addEventListener('input',()=>{dirty=true;});
   dialog.showModal();
   enhance();
   dialog.onclick = (e) => {
-    if (e.target === dialog) dialog.close();
+    if (e.target === dialog) {const rect=dialog.getBoundingClientRect();if(e.clientY<rect.top||e.clientX<rect.left||e.clientX>rect.right)close();}
   };
-  dialog.querySelector('form').onsubmit = async (e) => {
-    if (!onSubmit || e.submitter.value === 'cancel') return;
+  dialog.oncancel=e=>{e.preventDefault();close();};
+  dialog.querySelector('.a-close').onclick=close;
+  dialog.querySelector('[data-dismiss]')?.addEventListener('click',close);
+  form.onsubmit = async (e) => {
+    if (!onSubmit) return;
     e.preventDefault();
-    const button = e.submitter;
-    button.disabled = true;
+    if(busy)return;
+    const button = e.submitter || form.querySelector('[value="save"]');
+    button.disabled = true;busy=true;
     try {
       await onSubmit(Object.fromEntries(new FormData(e.target)));
-      dialog.close();
+      // A callback may replace this dialog with the next confirmation step.
+      if(dialog.querySelector('form')===form){dirty=false;busy=false;close();}
     } catch (err) {
-      dialog.querySelector('.error').textContent = err.message;
+      form.querySelector('.error').textContent = err.message;
     } finally {
-      button.disabled = false;
+      button.disabled = false;busy=false;
     }
   };
   return dialog;

@@ -1,6 +1,6 @@
 import { bookingStart } from './finance.js';
 import { timeRange, bookingEnd } from './bookings-model.js';
-import { esc } from './ui.js';
+import { esc, icon } from './ui.js';
 
 export function slotTiming(booking, now = Date.now()) {
   const start = bookingStart(booking),
@@ -31,8 +31,17 @@ export function slotTiming(booking, now = Date.now()) {
   };
 }
 export function slotProgress(booking, paid, heading = true) {
-  const timing = slotTiming(booking);
-  return `<section class="flow-progress ${paid ? 'paid' : 'unpaid'}" data-progress="${esc(booking.id)}">${heading ? '<h3>Slot Progress</h3>' : ''}<div class="flow-track" role="progressbar" aria-label="Elapsed booking time" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(timing.percent)}"><span style="width:${timing.percent}%"></span><i style="left:${timing.percent}%"></i></div><div class="flow-progress-labels"><span>${timeRange(booking.hours[0], bookingEnd(booking)).split(' – ')[0]}</span><strong>${esc(timing.label)}</strong><span>${timeRange(booking.hours[0], bookingEnd(booking)).split(' – ')[1]}</span></div></section>`;
+  const timing = slotTiming(booking),
+    state =
+      booking.status === 'cancelled'
+        ? 'Cancelled'
+        : Date.now() < timing.start
+          ? 'Upcoming'
+          : Date.now() >= timing.end
+            ? 'Completed'
+            : 'Ongoing',
+    [start, end] = timeRange(booking.hours[0], bookingEnd(booking)).split(' – ');
+  return `<section class="flow-progress ${paid ? 'paid' : 'unpaid'}" data-progress="${esc(booking.id)}">${heading ? `<div class="flow-progress-heading"><h3>Slot Progress</h3><span>${icon(state === 'Completed' ? 'circle-check' : state === 'Cancelled' ? 'circle-x' : 'clock-3')}${state}</span></div>` : ''}<div class="flow-track" role="progressbar" aria-label="Elapsed booking time" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(timing.percent)}"><span style="width:${timing.percent}%"></span><i style="left:${timing.percent}%"></i></div><div class="flow-progress-labels"><span><strong>${start}</strong><small>Start</small></span><b data-progress-copy>${esc(timing.label)}</b><span><strong>${end}</strong><small>End</small></span></div></section>`;
 }
 export function refreshProgress(root, bookings) {
   const timer = setInterval(
@@ -45,7 +54,7 @@ export function refreshProgress(root, bookings) {
         track.setAttribute('aria-valuenow', Math.round(timing.percent));
         track.querySelector('span').style.width = timing.percent + '%';
         track.querySelector('i').style.left = timing.percent + '%';
-        el.querySelector('strong').textContent = timing.label;
+        el.querySelector('[data-progress-copy]').textContent = timing.label;
       }),
     30000,
   );

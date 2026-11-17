@@ -1,6 +1,7 @@
 import { VENUE } from '../lib/config.js';
 import { customerErrors, validSelection, total, normalizeMobile, indiaToday } from '../lib/booking.js';
 import { boundedRequest, logBookingError } from '../lib/request.js';
+import { nextUpcomingBooking } from '../lib/upcoming-booking.js';
 const url = import.meta.env?.VITE_SUPABASE_URL;
 const key = import.meta.env?.VITE_SUPABASE_PUBLISHABLE_KEY;
 export const isDemo = !url && !key;
@@ -155,6 +156,21 @@ export async function getMyBookings() {
   return data.map(fromDatabase);
 }
 
+// Read only the signed-in customer's next confirmed reservation. The date filter
+// narrows the request, while the start-time check handles today's elapsed slots.
+export async function getNextUpcomingBooking() {
+  if (isDemo) return null;
+  const db = await client();
+  const { data: auth, error: authError } = await db.auth.getUser();
+  if (authError || !auth.user) return null;
+  const today = indiaToday();
+  const { data, error } = await db.from('bookings').select('*')
+    .eq('user_id', auth.user.id).eq('status', 'confirmed')
+    .gte('booking_date', today).order('booking_date').order('created_at').limit(100);
+  if (error) throw new Error('Unable to load your upcoming booking.');
+  return nextUpcomingBooking(data.map(fromDatabase));
+}
+
 export async function availableSlots(date) {
   if (isDemo) return null;
   const db = await client();
@@ -167,7 +183,7 @@ export async function findBooking(id, phone) {
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id) || !/^[6-9]\d{9}$/.test(phone))
     throw new Error('Enter the full booking ID from your QR pass and your 10-digit mobile number.');
   if (isDemo) {
-    const receipt = readLocal().find((booking) => booking.id === id && booking.customer.phone === phone);
+    const receipt = readLocal().find((booking) => booking.id === id && booking.customer?.phone === phone);
     if (!receipt) throw new Error('No matching booking found. Check your booking ID and mobile number.');
     return receipt;
   }
@@ -182,7 +198,7 @@ export const DAILY_LIMIT_MESSAGE = "You've reached the daily booking limit of 5 
 export async function getDailyLimit(phone, requestId = null) {
   phone = normalizeMobile(phone);
   if (isDemo) {
-    const used = readLocal().filter(b => normalizeMobile(b.customer.phone) === phone && b.status !== 'cancelled' && indiaToday(new Date(b.createdAt)) === indiaToday()).length;
+    const used = readLocal().filter(b => b.customer?.phone && b.createdAt && normalizeMobile(b.customer.phone) === phone && indiaToday(new Date(b.createdAt)) === indiaToday()).length;
     return { used, remaining: Math.max(0, 5-used), already_created: !!readLocal().find(b => b.id === requestId) };
   }
   const db = await bookingClient();

@@ -1,0 +1,12 @@
+.home-upcoming-host:empty { display:none; }
+.home-upcoming { margin:14px 0; padding:14px; border-radius:18px; background:#eafaf5; color:#091824; font-family:Inter,Arial,sans-serif; }
+.home-upcoming-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px; }
+.home-upcoming-heading h2 { margin:0; font-size:clamp(15px,4vw,19px); font-weight:800; line-height:1.2; }
+.home-upcoming-heading button { border:0; background:none; color:#007b5f; font:inherit; font-size:13px; font-weight:750; min-height:44px; white-space:nowrap; cursor:pointer; }
+.home-upcoming-card { display:flex; align-items:center; gap:10px; min-width:0; }
+.home-upcoming-date { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:6px 10px 6px 0; min-width:52px; border-right:1px solid #cce6dd; text-transform:capitalize; }
+.home-upcoming-date b,.home-upcoming-date span { font-size:12px; }.home-upcoming-date strong { font-size:28px; line-height:1; }
+.home-upcoming-info { display:flex; flex:1; min-width:0; flex-direction:column; gap:4px; font-size:12px; line-height:1.25; }
+.home-upcoming-info strong { font-size:13px; }.home-upcoming-info span { color:#65748a; }.home-upcoming-info em { align-self:flex-start; border-radius:20px; padding:3px 8px; background:#bdf3de; color:#006d52; font-style:normal; font-weight:750; }
+.home-upcoming-details { border:0; border-radius:30px; padding:9px; min-height:44px; background:#d7f7e9; color:#006f54; font:inherit; font-size:12px; font-weight:800; cursor:pointer; white-space:nowrap; }
+@media(max-width:355px){.home-upcoming-card{flex-wrap:wrap}.home-upcoming-details{margin-left:62px}}

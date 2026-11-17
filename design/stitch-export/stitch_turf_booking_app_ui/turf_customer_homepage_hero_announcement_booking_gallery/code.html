@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TURF Customer Homepage — Hero, Announcement, Booking, Gallery</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#06130D',
+              emerald: '#0D8A56',
+              emeraldActive: '#008B61',
+              mint: '#E7FAF3',
+              mintSoft: '#F2FCF8',
+              slate: '#8790AC',
+              charcoal: '#1A2520'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Reset and pure mobile page styling */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #06130D;
+      font-family: 'Plus Jakarta Sans', Inter, sans-serif;
+      color: #111827;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .mobile-container {
+      width: 100%;
+      max-width: 390px;
+      min-height: 1080px;
+      background-color: #06130D;
+      position: relative;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    /* Hide scrollbar for gallery track while keeping horizontal swipe */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-[#06130D]">
+  <!-- Clean mobile web page viewport (390px wide) -->
+  <main class="mobile-container mx-auto relative shadow-2xl">
+    
+    <!-- 1) TOP: BLANK WHITE DYNAMIC HERO MEDIA SLOT (approx 280px high) -->
+    <!-- Variable media container intentionally clean white with top-right hamburger & emerald/mint wavy contour bottom -->
+    <header class="relative w-full h-[280px] bg-white overflow-hidden z-20 flex flex-col justify-between">
+      
+      <!-- Top Right 3-line hamburger button (44px touch target) -->
+      <div class="w-full flex justify-end items-center px-4 pt-3 z-30">
+        <button 
+          type="button" 
+          aria-label="Open Navigation Menu" 
+          class="w-11 h-11 flex flex-col items-center justify-center gap-1.5 rounded-full hover:bg-black/5 active:bg-black/10 transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-500"
+        >
+          <span class="w-6 h-[2.5px] bg-[#111827] rounded-full"></span>
+          <span class="w-6 h-[2.5px] bg-[#111827] rounded-full"></span>
+          <span class="w-6 h-[2.5px] bg-[#111827] rounded-full"></span>
+        </button>
+      </div>
+
+      <!-- Intentionally empty dynamic white media slot container -->
+      <div class="flex-1 flex items-center justify-center">
+        <!-- Variable media container placeholder ready for dynamic slot insertion -->
+      </div>
+
+      <!-- Smooth symmetrical double wave lower edge with thin bright emerald outline -->
+      <div class="relative w-full h-[24px] pointer-events-none -mb-[1px]">
+        <svg class="w-full h-full block" viewBox="0 0 390 24" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Double wave path: dips at left and right, gently arcs up at center -->
+          <path d="M0 0 C65 24 130 6 195 6 C260 6 325 24 390 0 L390 24 L0 24 Z" fill="#FFFFFF"/>
+          <path d="M0 0 C65 24 130 6 195 6 C260 6 325 24 390 0" stroke="#008B61" stroke-width="1.5" fill="none"/>
+        </svg>
+      </div>
+    </header>
+
+    <!-- 2) QUICK NAVIGATION STRIP (approx 105px high, soft rounded LOWER corners, subtle overlap over dark banner) -->
+    <nav class="relative w-full bg-white rounded-b-[24px] shadow-md z-20 px-3 pt-1 pb-3 -mt-[1px]" aria-label="Main Quick Navigation">
+      <div class="grid grid-cols-4 gap-1 items-start text-center">
+        
+        <!-- Tab 1: Book a Turf (Active) -->
+        <button type="button" class="group flex flex-col items-center justify-center focus:outline-none py-1">
+          <div class="w-12 h-12 rounded-full bg-[#0D8A56] flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+              <path d="M9 16l2 2 4-4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="text-[12px] font-bold text-[#111827] mt-1.5 leading-tight">Book a Turf</span>
+          <!-- Short emerald active indicator underline -->
+          <span class="w-6 h-[2.5px] bg-[#008B61] rounded-full mt-1"></span>
+        </button>
+
+        <!-- Tab 2: Location -->
+        <button type="button" class="group flex flex-col items-center justify-center focus:outline-none py-1">
+          <div class="w-12 h-12 rounded-full bg-[#E7FAF3] flex items-center justify-center group-hover:bg-[#d6f5ea] transition-colors">
+            <svg class="w-6 h-6 text-[#0D8A56]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+          </div>
+          <span class="text-[12px] font-medium text-[#8790AC] mt-1.5 leading-tight">Location</span>
+          <span class="w-6 h-[2.5px] bg-transparent rounded-full mt-1"></span>
+        </button>
+
+        <!-- Tab 3: Contact -->
+        <button type="button" class="group flex flex-col items-center justify-center focus:outline-none py-1">
+          <div class="w-12 h-12 rounded-full bg-[#E7FAF3] flex items-center justify-center group-hover:bg-[#d6f5ea] transition-colors">
+            <svg class="w-6 h-6 text-[#0D8A56]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+            </svg>
+          </div>
+          <span class="text-[12px] font-medium text-[#8790AC] mt-1.5 leading-tight">Contact</span>
+          <span class="w-6 h-[2.5px] bg-transparent rounded-full mt-1"></span>
+        </button>
+
+        <!-- Tab 4: My Booking -->
+        <button type="button" class="group flex flex-col items-center justify-center focus:outline-none py-1">
+          <div class="w-12 h-12 rounded-full bg-[#E7FAF3] flex items-center justify-center group-hover:bg-[#d6f5ea] transition-colors">
+            <svg class="w-6 h-6 text-[#0D8A56]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+            </svg>
+          </div>
+          <span class="text-[12px] font-medium text-[#8790AC] mt-1.5 leading-tight">My Booking</span>
+          <span class="w-6 h-[2.5px] bg-transparent rounded-full mt-1"></span>
+        </button>
+
+      </div>
+    </nav>
+
+    <!-- 3) FULL-BLEED NIGHT TURF ANNOUNCEMENT BANNER (~280px high) -->
+    <section class="relative w-full h-[280px] bg-[#06130D] overflow-hidden -mt-2 z-10" aria-label="Turf Announcement">
+      <!-- Background night turf photo with stadium lights, goal, cone and caution tape on right -->
+      <img 
+        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyOkWVYFzyvrYvJUPmeUyVPQQ4SrBSL5zDav4h6w9vdEYgTSAOJTA_60WJ1p83QczOHfGApW334CrfqE_zp8D2VmhBZEjqvGCgza_UFvOn979rPcPFsHzam67jm_yPakZmZn5YXfTnJhxikJqPapK75TSCXNP44tZCoyCGtk5U842EQO_CsfwUqtoejMUoNIIs2mtjZG6UB-ZeyrtiNhj8nEyxgpf4jvdxDxC3QLjEK-wSOQnYK8h1eTAJQzDIrA0uLKEVJ4aw6HU" 
+        alt="Floodlit night football synthetic turf with maintenance cone and hazard tape" 
+        class="absolute inset-0 w-full h-full object-cover object-right"
+      />
+
+      <!-- Strong left-to-right dark gradient overlay ensuring clear HTML text legibility -->
+      <div class="absolute inset-0 bg-gradient-to-r from-[#06130D] via-[#06130D]/90 to-transparent w-[80%]"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#06130D]/80 via-transparent to-[#06130D]/40"></div>
+
+      <!-- HTML Content Layer on Left -->
+      <div class="relative z-10 h-full flex flex-col justify-start pt-5 pb-8 px-4 text-white max-w-[270px]">
+        
+        <!-- Red rounded pill with white megaphone and ANNOUNCEMENT -->
+        <div class="inline-flex items-center gap-1.5 bg-[#EF4444] text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wider self-start shadow-sm mb-2">
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20">
+            <path d="M18 3a1 1 0 00-1.196-.98l-10 2A1 1 0 006 5v1H4a2 2 0 00-2 2v2a2 2 0 002 2h2v1a1 1 0 00.804.98l10 2A1 1 0 0018 15V3zM4 8h2v2H4V8zm6 9a2 2 0 002-2v-1.5l-2-.4V17z"/>
+          </svg>
+          <span>ANNOUNCEMENT</span>
+        </div>
+
+        <!-- Heading: Bold white "Ground Closed" + Bold yellow "for Maintenance" -->
+        <h2 class="text-[20px] font-extrabold leading-[1.2] text-white tracking-tight">
+          Ground Closed<br>
+          <span class="text-[#FACC15]">for Maintenance</span>
+        </h2>
+
+        <!-- White calendar icon and stacked date -->
+        <div class="flex items-center gap-2 mt-2 text-white">
+          <svg class="w-4 h-4 text-white flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          <div class="text-[12px] font-bold leading-tight">
+            1st October 2026 <span class="font-normal text-white/90">(Wednesday)</span>
+          </div>
+        </div>
+
+        <!-- 3-line notice text -->
+        <p class="text-[11px] text-white/85 leading-snug mt-2 line-clamp-3">
+          The turf will be closed for maintenance. Bookings will not be available for this day. Sorry for the inconvenience.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- 4) WHITE CONTENT SHEET (Overlaps bottom of banner by ~22px, rounded upper corners 24px, padded 16px) -->
+    <section class="relative bg-white rounded-t-[24px] px-4 pt-5 pb-8 -mt-[22px] z-20 shadow-xl flex-1 flex flex-col gap-6">
+      
+      <!-- A) VERY LIGHT MINT ROUNDED UPCOMING BOOKING CARD -->
+      <article class="bg-[#F2FCF8] border border-[#C6F1E0] rounded-[20px] p-3.5 shadow-sm">
+        <!-- Card Header: dark green calendar icon + bold title + View All link -->
+        <div class="flex items-center justify-between pb-3 border-b border-[#D8F5E9]">
+          <div class="flex items-center gap-2">
+            <div class="w-7 h-7 rounded-lg bg-[#E7FAF3] flex items-center justify-center text-[#0D8A56]">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+                <path d="M9 16l2 2 4-4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="text-[14px] font-extrabold text-[#111827]">Your Upcoming Booking</h3>
+          </div>
+          <button type="button" class="text-[12px] font-bold text-[#0D8A56] hover:text-[#008B61] flex items-center gap-0.5 focus:outline-none">
+            View All <span class="text-[13px]">→</span>
+          </button>
+        </div>
+
+        <!-- Card Body Compact Horizontal Layout -->
+        <div class="flex items-center justify-between pt-3 gap-2.5">
+          <!-- Left: mint/white date tile with OCT, 12, Sun -->
+          <div class="w-[52px] bg-white border border-[#D1F2E5] rounded-xl py-1.5 flex flex-col items-center justify-center flex-shrink-0 shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
+            <span class="text-[9px] font-bold text-[#0D8A56] tracking-wider uppercase">OCT</span>
+            <span class="text-[19px] font-black text-[#111827] leading-none my-0.5">12</span>
+            <span class="text-[9px] font-semibold text-[#8790AC]">Sun</span>
+          </div>
+
+          <!-- Vertical thin separator -->
+          <div class="w-[1px] h-12 bg-[#D1F2E5] flex-shrink-0"></div>
+
+          <!-- Center Detail Stack -->
+          <div class="flex-1 min-w-0 pr-1">
+            <div class="flex items-center gap-1.5 text-[#111827]">
+              <svg class="w-3.5 h-3.5 text-[#0D8A56] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+              <h4 class="text-[13px] font-bold truncate">Panchayath Ground, Kannambra</h4>
+            </div>
+
+            <div class="flex items-center gap-1 text-[11px] text-[#4B5563] mt-1">
+              <svg class="w-3 h-3 text-[#8790AC] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+              <span class="truncate">6:00 PM – 8:00 PM • 2 Hours</span>
+            </div>
+
+            <div class="flex items-center gap-2 mt-1.5">
+              <div class="flex items-center gap-1 text-[11px] text-[#4B5563]">
+                <svg class="w-3 h-3 text-[#8790AC] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                </svg>
+                <span>8 Players</span>
+              </div>
+
+              <!-- Pale mint Confirmed pill with green check -->
+              <span class="inline-flex items-center gap-1 bg-[#E7FAF3] text-[#0D8A56] text-[10px] font-bold px-2 py-0.5 rounded-full border border-[#BFF0DD]">
+                <svg class="w-2.5 h-2.5 stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                Confirmed
+              </span>
+            </div>
+          </div>
+
+          <!-- Right compact mint "View Details →" pill -->
+          <button type="button" class="bg-[#E7FAF3] hover:bg-[#d3f7e9] active:bg-[#c0f2dd] text-[#0D8A56] text-[11px] font-bold px-2.5 py-2 rounded-xl flex items-center gap-1 flex-shrink-0 transition-colors focus:outline-none focus:ring-1 focus:ring-emerald-500">
+            <span>View</span>
+            <span class="text-[12px]">→</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- B) GALLERY SECTION (16px below) -->
+      <section aria-label="Photo and Video Gallery">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-[16px] font-extrabold text-[#111827] tracking-tight">Gallery</h3>
+          <button type="button" class="text-[12px] font-bold text-[#0D8A56] hover:text-[#008B61] flex items-center gap-0.5 focus:outline-none">
+            View All <span>→</span>
+          </button>
+        </div>
+
+        <!-- Horizontally scrollable row of four near-square rounded night-turf image cards -->
+        <div class="flex gap-2.5 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4 snap-x">
+          
+          <!-- Card 1: Turf View -->
+          <div class="snap-start relative w-[130px] h-[105px] flex-shrink-0 rounded-[14px] overflow-hidden group shadow-sm">
+            <img src="https://lh3.googleusercontent.com/aida/AEtjO1WJBaJjgcaVb2SLrnzfsxavhrEN5L7XHZ0Kp3hFXparv7HXGzAfaKdq4Mx930qtAqoyJCHTMIHOCi__ZAbS7MCLPP2PGBiEW3mhI0fcAVlziTUu2WsMMg-HenSrlNhNL4MRyw6NEXfzdZ5R7Ef8eFgbawnPcPvK6yogvl4jJQ_RnYehajFG1GIJ8nLxiHNEI9yhZCXJGIHihVbH7jRU4Q5SrswtziVIigcgUkUP5LEo_Ha4O9Fdd-_z-gc" alt="Turf View evening floodlit ground" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
+            <div class="absolute bottom-2 left-2 right-2 flex items-center gap-1 text-white">
+              <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+              </svg>
+              <span class="text-[11px] font-bold truncate">Turf View</span>
+            </div>
+          </div>
+
+          <!-- Card 2: Goal Post -->
+          <div class="snap-start relative w-[130px] h-[105px] flex-shrink-0 rounded-[14px] overflow-hidden group shadow-sm">
+            <img src="https://lh3.googleusercontent.com/aida/AEtjO1Unr9N6cmilI6Jn6fTsCdYFQ0cklYNIju0ZqPtUkIT64UAfFiK7dAAwOc-EzxUNJaxleNd9tLLSRG9KX8bWanDJos_exwbrpPSaD_k5nyZf7tAvZfGrlAXQ_3m6rfwkeIH0FYyWupnWXENClAd2XJffMsnuUKXAsCxJ6hu2ctwVJQYttNxbT5enUvuzXxFYbFWNK7KR69y9kOZhi4r1J2vzAPp1--lbgZ6oE9NpTEUo81jqP6CHFSg3aPA" alt="Goal Post save action under stadium floodlights" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
+            <div class="absolute bottom-2 left-2 right-2 flex items-center gap-1 text-white">
+              <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 6v12M20 6v12M4 12h16"/>
+              </svg>
+              <span class="text-[11px] font-bold truncate">Goal Post</span>
+            </div>
+          </div>
+
+          <!-- Card 3: Night Play -->
+          <div class="snap-start relative w-[130px] h-[105px] flex-shrink-0 rounded-[14px] overflow-hidden group shadow-sm">
+            <img src="https://lh3.googleusercontent.com/aida/AEtjO1VJLdjkcUn1f_kl7V4TrKituY9j8IrC-B9oz1QF1YgpogRSy5tZ2_vv6qvElWHJRcxTmTZz9wdvh4fLZAl3IogS3bNfFSBHXesBU8OwppqiHKapd9apQ1hKzRUOf0IXnsGMvFexAELvL-UN2DomeCJ5s3pYdycVgN3E_xKRFCAmYao-Q87rLGuCtlKcBYYVvGqQssfLjM4Jv-qUXHoBGvxZ7jlIu-CsskqT9Xg6QrYCvjaTDG8FiLCuzes" alt="Night Play competitive soccer game under bright floodlights" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
+            <div class="absolute bottom-2 left-2 right-2 flex items-center gap-1 text-white">
+              <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+              </svg>
+              <span class="text-[11px] font-bold truncate">Night Play</span>
+            </div>
+          </div>
+
+          <!-- Card 4: Facilities -->
+          <div class="snap-start relative w-[130px] h-[105px] flex-shrink-0 rounded-[14px] overflow-hidden group shadow-sm">
+            <img src="https://lh3.googleusercontent.com/aida/AEtjO1WfmTkVMynw5kWmgAPIEAinjxLGnmdQHuvTl4WpDCNOmq5h8UVwj7wSNF7Ufx9KSD1vUqyOqhQkZAwBMQdBtePPPL3YC5ecRRgap_OPKSAcmBW7sJM50tFlc9yZnqF7pLnPKm_sWbceUBPEO6dcmmsltaeEfc-IHwQZWUrt65WMLOljbNdUGw3HZ2m9UBOquG3EZJNITHxDmdJv26NWU1JfqLCHRXdh19lFz8nvyky54FDEEnBkmlVxe2M" alt="Facilities and artificial grass turf" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
+            <div class="absolute bottom-2 left-2 right-2 flex items-center gap-1 text-white">
+              <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+              </svg>
+              <span class="text-[11px] font-bold truncate">Facilities</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Centered Pagination: active green pill/dot and 3 muted gray dots -->
+        <div class="flex items-center justify-center gap-1.5 mt-3">
+          <span class="w-5 h-1.5 rounded-full bg-[#0D8A56]"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#D1D5DB]"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#D1D5DB]"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#D1D5DB]"></span>
+        </div>
+      </section>
+
+      <!-- C) QUICK ACTIONS SECTION -->
+      <section aria-label="Quick Actions">
+        <div class="mb-3">
+          <h3 class="text-[16px] font-extrabold text-[#111827] tracking-tight">Quick Actions</h3>
+          <p class="text-[12px] text-[#8790AC] font-medium leading-tight">Everything you need in one place</p>
+        </div>
+
+        <!-- Four equally spaced soft-mint vertical cards in ONE row at 390px, 8px gap -->
+        <div class="grid grid-cols-4 gap-2">
+          
+          <!-- Quick Action 1: Check Availability -->
+          <div class="bg-[#F2FCF8] border border-[#D5F4E7] rounded-xl p-2 flex flex-col justify-between h-[125px] hover:border-[#0D8A56] transition-colors relative">
+            <div>
+              <div class="w-7 h-7 rounded-lg bg-[#E7FAF3] flex items-center justify-center text-[#0D8A56] mb-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 16l2 2 4-4"/>
+                </svg>
+              </div>
+              <h4 class="text-[11px] font-bold text-[#111827] leading-tight line-clamp-2">Check Availability</h4>
+              <p class="text-[9px] text-[#8790AC] leading-tight mt-1 line-clamp-2">Find and book your slot</p>
+            </div>
+            <div class="flex justify-end">
+              <span class="text-[11px] font-bold text-[#0D8A56]">→</span>
+            </div>
+          </div>
+
+          <!-- Quick Action 2: Book for Group -->
+          <div class="bg-[#F2FCF8] border border-[#D5F4E7] rounded-xl p-2 flex flex-col justify-between h-[125px] hover:border-[#0D8A56] transition-colors relative">
+            <div>
+              <div class="w-7 h-7 rounded-lg bg-[#E7FAF3] flex items-center justify-center text-[#0D8A56] mb-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                </svg>
+              </div>
+              <h4 class="text-[11px] font-bold text-[#111827] leading-tight line-clamp-2">Book for Group</h4>
+              <p class="text-[9px] text-[#8790AC] leading-tight mt-1 line-clamp-2">Play with friends or team</p>
+            </div>
+            <div class="flex justify-end">
+              <span class="text-[11px] font-bold text-[#0D8A56]">→</span>
+            </div>
+          </div>
+
+          <!-- Quick Action 3: Saved Slots -->
+          <div class="bg-[#F2FCF8] border border-[#D5F4E7] rounded-xl p-2 flex flex-col justify-between h-[125px] hover:border-[#0D8A56] transition-colors relative">
+            <div>
+              <div class="w-7 h-7 rounded-lg bg-[#E7FAF3] flex items-center justify-center text-[#0D8A56] mb-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+                </svg>
+              </div>
+              <h4 class="text-[11px] font-bold text-[#111827] leading-tight line-clamp-2">Saved Slots</h4>
+              <p class="text-[9px] text-[#8790AC] leading-tight mt-1 line-clamp-2">Quick access to favourites</p>
+            </div>
+            <div class="flex justify-end">
+              <span class="text-[11px] font-bold text-[#0D8A56]">→</span>
+            </div>
+          </div>
+
+          <!-- Quick Action 4: Turf Rules -->
+          <div class="bg-[#F2FCF8] border border-[#D5F4E7] rounded-xl p-2 flex flex-col justify-between h-[125px] hover:border-[#0D8A56] transition-colors relative">
+            <div>
+              <div class="w-7 h-7 rounded-lg bg-[#E7FAF3] flex items-center justify-center text-[#0D8A56] mb-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                </svg>
+              </div>
+              <h4 class="text-[11px] font-bold text-[#111827] leading-tight line-clamp-2">Turf Rules</h4>
+              <p class="text-[9px] text-[#8790AC] leading-tight mt-1 line-clamp-2">Know rules before play</p>
+            </div>
+            <div class="flex justify-end">
+              <span class="text-[11px] font-bold text-[#0D8A56]">→</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </section>
+
+  </main>
+</body>
+</html>

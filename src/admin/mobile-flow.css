@@ -1123,3 +1123,414 @@ body.mobile-admin-flow {
   border-top: 1px solid #edf1ee;
 }
 .cp-app .cp-identity>div{min-width:0}.cp-app .cp-identity h2,.cp-booking-head strong,.flow-person .op-person strong{overflow-wrap:anywhere}.flow-person .op-person>span:last-child{min-width:0}
+
+/* Reference-matched booking details surface. */
+.bd-app .flow-header {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  gap: 0;
+  min-height: 66px;
+  height: auto;
+  padding: max(11px, env(safe-area-inset-top)) 14px 7px;
+}
+.bd-app .flow-header h1 {
+  margin: 0;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+}
+.bd-app .flow-header > a,
+.bd-app .flow-header > button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #0b1c1c;
+}
+.bd-app .flow-body {
+  padding: 0 12px calc(26px + env(safe-area-inset-bottom));
+}
+.bd-app .flow-detail-card {
+  padding: 14px;
+  border: 0;
+  border-radius: 16px;
+}
+.bd-app .flow-top {
+  min-height: 32px;
+}
+.bd-app .flow-top > .flow-badge {
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+}
+.bd-app .flow-top > .flow-badge.unpaid {
+  background: #ffecd7;
+  color: #e56f00;
+}
+.bd-app .flow-top > .flow-badge.paid {
+  background: #e1f7eb;
+  color: #087b4c;
+}
+.bd-app .flow-top > .flow-badge.cancelled {
+  background: #ffe8e8;
+  color: #d92d2d;
+}
+.bd-app .flow-top .flow-badge svg {
+  width: 17px;
+  height: 17px;
+  fill: #ff8400;
+  color: #ff8400;
+}
+.bd-app .flow-reference {
+  margin: 6px 0 2px;
+}
+.bd-app .flow-reference > span {
+  min-width: 0;
+}
+.bd-app .flow-reference small {
+  display: block;
+  margin-bottom: 2px;
+  color: #6c7b78;
+  font-size: 10px;
+}
+.bd-app .flow-reference strong {
+  display: block;
+  color: #0d1716;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  overflow-wrap: anywhere;
+}
+.bd-app .flow-reference .op-qr {
+  width: 72px;
+  height: 72px;
+  border: 1px solid #ebeeee;
+  border-radius: 8px;
+  padding: 4px;
+}
+.bd-app .flow-person {
+  margin: 1px 0 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #edf0ef;
+}
+.bd-app .flow-person .op-avatar {
+  width: 48px;
+  height: 48px;
+  flex-basis: 48px;
+  overflow: hidden;
+}
+.bd-app .flow-person .op-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.bd-app .flow-person .op-person strong {
+  color: #101918;
+  font-size: 15px;
+}
+.bd-app .flow-person .op-person small {
+  margin-top: 3px;
+  font-size: 12px;
+}
+.bd-app .flow-contact a {
+  width: 40px;
+  height: 40px;
+}
+.bd-app .flow-info {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+}
+.bd-app .flow-info > div {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 11px;
+  align-items: center;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  color: #11201e;
+}
+.bd-app .flow-info-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #f1f4f5;
+  color: #111d1c;
+}
+.bd-app .flow-info-icon svg {
+  width: 18px;
+  height: 18px;
+  box-shadow: none;
+}
+.bd-app .flow-info-icon.payment {
+  background: #ff8a13;
+  color: #fff;
+}
+.bd-app .flow-info-copy {
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  color: #12201f;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.bd-app .flow-info-copy strong {
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.bd-app .flow-info-copy small {
+  color: #5e7392;
+  font-size: 11px;
+}
+.bd-app .flow-payment-detail {
+  grid-template-columns: 36px minmax(0, 1fr) auto !important;
+  min-height: 46px !important;
+}
+.bd-app .flow-payment-detail .flow-info-copy {
+  display: grid;
+  align-content: center;
+  gap: 1px;
+}
+.bd-app .flow-payment-detail .flow-info-copy strong {
+  color: #d76d00;
+}
+.bd-app .flow-payment-detail .flow-info-copy strong.paid {
+  color: #087c4c;
+}
+.bd-app .flow-payment-detail > button {
+  align-self: center;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 10px;
+  border: 1px solid #ff8b2c;
+  border-radius: 9px;
+  background: #fff;
+  color: #e56f00;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+}
+.bd-app .flow-payment-detail > button svg {
+  width: 16px;
+  height: 16px;
+}
+.bd-app .flow-progress {
+  margin: 12px 0 0;
+  padding-top: 14px;
+}
+.bd-app .flow-progress-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 13px;
+}
+.bd-app .flow-progress-heading h3 {
+  margin: 0;
+  font-size: 15px;
+}
+.bd-app .flow-progress-heading span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #087d4d;
+  font-size: 11px;
+  font-weight: 700;
+}
+.bd-app .flow-progress-heading span svg {
+  width: 18px;
+  height: 18px;
+  fill: #087d4d;
+  color: #087d4d;
+}
+.bd-app .flow-progress-labels {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 64px;
+  align-items: start;
+  margin-top: 9px;
+  color: #596c80;
+  font-size: 10px;
+}
+.bd-app .flow-progress-labels > span {
+  display: grid;
+}
+.bd-app .flow-progress-labels > span:last-child {
+  text-align: right;
+}
+.bd-app .flow-progress-labels strong {
+  color: #162321;
+  font-size: 11px;
+  font-weight: 750;
+}
+.bd-app .flow-progress-labels small {
+  margin-top: 2px;
+  font-size: 9px;
+}
+.bd-app .flow-progress-labels b {
+  color: #087d4d;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+}
+.bd-app .flow-action-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 2px;
+}
+.bd-app .flow-action-grid .flow-button {
+  min-height: 50px;
+  margin: 0;
+  padding: 8px 5px;
+  border-color: #dfe7e5;
+  background: #fff;
+  color: #142220;
+  font-size: 10px;
+}
+.bd-app .flow-action-grid .flow-button.danger {
+  border-color: #ff8d8d;
+  background: #fff9f9;
+  color: #df2626;
+}
+.bd-app .flow-history {
+  margin: 12px 0 0;
+  padding: 13px;
+  border-radius: 15px;
+  background: #fff;
+}
+.bd-app .flow-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 9px;
+}
+.bd-app .flow-section-heading h2 {
+  margin: 0;
+  color: #111b1a;
+  font-size: 15px;
+  font-weight: 750;
+}
+.bd-app .flow-section-heading a,
+.bd-app .flow-section-heading button {
+  min-height: 40px;
+  padding: 7px 0;
+  border: 0;
+  background: transparent;
+  color: #066ee7;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.bd-app .flow-history-card {
+  padding: 0;
+  border-radius: 0;
+}
+.bd-app .flow-empty {
+  min-height: 62px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px;
+  border: 1px solid #e6eceb;
+  border-radius: 10px;
+  text-align: left;
+}
+.bd-app .flow-empty strong {
+  display: block;
+  color: #15211f;
+  font-size: 12px;
+}
+.bd-app .flow-empty-icon {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #ff8a13;
+  color: #fff;
+}
+.bd-app .flow-empty-icon svg {
+  width: 18px;
+  height: 18px;
+}
+.bd-app .flow-payment {
+  margin: 0;
+  padding: 10px 4px;
+  border: 0;
+  border-top: 1px solid #edf0ef;
+  border-radius: 0;
+}
+.bd-app .flow-payment:first-child {
+  border-top: 0;
+}
+.bd-app .flow-payment-mark {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #eef6f2;
+  color: #087d4d;
+}
+.bd-app .flow-payment > svg {
+  width: 16px;
+  height: 16px;
+}
+.bd-app .flow-customer-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.bd-app .flow-customer-stats > div {
+  min-width: 0;
+  padding: 8px 4px;
+  border-right: 1px solid #e6eceb;
+  text-align: center;
+}
+.bd-app .flow-customer-stats > div:last-child {
+  border: 0;
+}
+.bd-app .flow-customer-stats strong {
+  display: block;
+  color: #111b1a;
+  font-size: 16px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.bd-app .flow-customer-stats small {
+  display: block;
+  margin-top: 4px;
+  color: #647773;
+  font-size: 9px;
+  line-height: 1.25;
+}
+.bd-app :where(a, button):focus-visible {
+  outline: 3px solid #5bb7ff;
+  outline-offset: 2px;
+}
+@media (max-width: 374px) {
+  .bd-app .flow-body {
+    padding-inline: 9px;
+  }
+  .bd-app .flow-detail-card {
+    padding-inline: 11px;
+  }
+  .bd-app .flow-payment-detail {
+    grid-template-columns: 34px minmax(0, 1fr) !important;
+  }
+  .bd-app .flow-payment-detail > button {
+    grid-column: 2;
+    justify-self: start;
+  }
+}

@@ -12,7 +12,7 @@ const storage = {
     localStorage.removeItem(k);
   },
 };
-export const db = createClient(
+export const db = import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ? createClient(
   import.meta.env.VITE_SUPABASE_URL,
   import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
   {
@@ -26,13 +26,14 @@ export const db = createClient(
       }),
     },
   },
-);
+) : null;
 export async function result(query) {
   const { data, error } = await query;
   if (error) throw error;
   return data;
 }
 export async function access() {
+  if (!db) return null;
   const { data, error } = await db.auth.getUser();
   if (error || !data.user) return null;
   return result(db.rpc('my_access'));
